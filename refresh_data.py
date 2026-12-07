@@ -16,7 +16,7 @@ from pathlib import Path
 
 API = "https://educationtocareer.data.mass.gov/resource/t8td-gens.json"
 DISTRICT_CODE = "00350000"  # Boston
-SCHOOL_START = 2016
+SCHOOL_START = 2021
 GRADES = ["pk", "k"] + [f"g{i}" for i in range(1, 13)]
 DATA = Path(__file__).resolve().parent.parent / "data"
 

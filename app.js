@@ -8,7 +8,7 @@
 
   const API = "https://educationtocareer.data.mass.gov/resource/t8td-gens.json";
   const DISTRICT_CODE = "00350000";
-  const SCHOOL_START = 2016;
+  const SCHOOL_START = 2021;
   const GRADE_KEYS = ["pk", "k", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12"];
   const GRADE_LABELS = ["PK", "K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
   const BANDS = [
