@@ -33,7 +33,7 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
   - **Serves:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls.
   - **Full now:** under 60%, 60–85%, 85–100%, over 100%.
   - **Type:** open enrollment, special application (including the three exam schools), in-district charter, and day school.
-- **School profile:** full now, BPS's 5-year average and projected utilization; Building Experience Score; whether the building can serve all students (BPS's continuum-of-services rating); and the shares of students with disabilities, multilingual learners and students living nearby, each compared with the district or school-level average. Next to it, a chart of enrollment against the building's seats, with the projection.
+- **School profile:** full now, BPS's 5-year average and projected utilization; Building Experience Score; whether the building can serve all students (BPS's continuum-of-services rating); and the shares of students with disabilities, multilingual learners and students living nearby, each compared with the district or school-level average. Next to it, a chart of the school's last five years of state enrollment counts: total, students with disabilities and English learners.
 
 ## Data
 

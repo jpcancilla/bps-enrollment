@@ -537,22 +537,24 @@
       compareTile("Multilingual learners", s.el, DIST_AVG.el, "district", "Share of English learners (state count), compared with the district-wide share") +
       compareTile("Students living nearby", f ? f.nearby : null, f && FAC.nearby_avg ? FAC.nearby_avg[f.level] : null, lvlName,
         "Share of students living within 1 mile of the school (2 miles for secondary schools), from BPS’s facilities planning metrics, compared with the average for this school level");
-    const allYears = s.proj != null ? [...years, ...Array.from({ length: PROJ_YEARS }, (_, i) => s.lastY + i + 1)] : years;
-    const actual = allYears.map((y) => (s.years.has(y) ? num(s.years.get(y), "total_cnt") : null));
-    const ds = [line("Students (state count)", actual, t.s[0], { pointRadius: 3 })];
-    if (s.bpsCount != null) {
-      ds.push(line("BPS count", allYears.map((y) => (y === s.lastY ? s.bpsCount : null)), t.s[1],
-        { pointRadius: 5, pointStyle: "rectRot", showLine: false }));
-    }
-    if (s.proj != null) {
-      ds.push(line("Projected", allYears.map((y) => (y === s.lastY ? s.latest : y === s.lastY + PROJ_YEARS ? s.proj : null)), t.s[0],
-        { borderDash: [5, 4], pointRadius: (c) => (c.dataIndex === allYears.length - 1 ? 3 : 0), spanGaps: true }));
-    }
-    if (s.capacity) ds.push(line("Seats", allYears.map(() => s.capacity), t.text2, { borderDash: [2, 3], borderWidth: 1.5, pointRadius: 0 }));
+    // Last 5 years of the state's counts: total, students with disabilities, English learners.
+    const yrs = years.filter((y) => y > s.lastY - 5);
+    const series = (k) => yrs.map((y) => num(s.years.get(y), k));
     const o1 = baseOptions(t, {});
     o1.scales.y.beginAtZero = true;
-    o1.plugins.tooltip.filter = (c) => c.parsed.y != null;
-    draw("c-school", { type: "line", data: { labels: allYears, datasets: ds }, options: o1 });
+    o1.plugins.tooltip.callbacks.title = (items) => `${schoolYear(Number(items[0].label))} school year`;
+    draw("c-school", {
+      type: "line",
+      data: {
+        labels: yrs,
+        datasets: [
+          line("Total enrollment", series("total_cnt"), t.s[0], { pointRadius: 3 }),
+          line("With disabilities", series("swd_cnt"), t.s[2], { pointRadius: 3 }),
+          line("English learners", series("el_cnt"), t.s[1], { pointRadius: 3 }),
+        ],
+      },
+      options: o1,
+    });
   }
 
   function escapeHtml(s) {
