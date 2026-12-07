@@ -32,7 +32,7 @@
   let schools = [];
   let trendRange = "all";
   let sortKey = "now";
-  let sortDir = -1;
+  let sortDir = 1;
   let selectedCode = null;
   // Multi-select filters: an empty set means "All". Within a filter, any selected option matches;
   // across the two filters, a school must match both.
@@ -187,28 +187,32 @@
 
   function renderHeadline() {
     const latest = district[district.length - 1];
-    const prev = district[district.length - 2];
-    const base = district.find((r) => r.year === latest.year - 10);
     const peak = district.reduce((m, r) => (r.total > m.total ? r : m));
     const sincePeak = latest.total / peak.total - 1;
-    const tenYr = latest.total / base.total - 1;
-    const oneYr = latest.total / prev.total - 1;
-    const swdNow = latest.swd / latest.total, swdThen = base.swd / base.total;
-
-    $("headline").textContent = `Boston Public Schools has ${Math.round(Math.abs(sincePeak) * 100)}% fewer students than in ${peak.year}`;
-    $("lede").textContent =
-      `Enrollment fell from ${fmt.format(peak.total)} in ${schoolYear(peak.year)}, the highest count in state data going back to ${district[0].year}, to ${fmt.format(latest.total)} in ${schoolYear(latest.year)}. ` +
-      `Elementary grades are shrinking fastest. The share of students with disabilities has risen, from ${pct(swdThen)} to ${pct(swdNow)} over the last decade, ` +
-      `which matters for staffing, space and budgets.`;
-
+    // Building figures: BPS facilities file, students in buildings with a listed capacity.
+    const rated = Object.values(FAC.schools || {}).filter((v) => v.capacity && v.enrollment_rated != null);
+    const seats = rated.reduce((t, v) => t + v.capacity, 0);
+    const kids = rated.reduce((t, v) => t + v.enrollment_rated, 0);
+    const over = rated.filter((v) => v.enrollment_rated / v.capacity > 1).length;
+    const under = rated.filter((v) => v.enrollment_rated / v.capacity < 0.6).length;
+    const round = (n) => fmt.format(Math.round(n / 100) * 100);
     const kpi = (label, value, ctx, cls = "") =>
       `<div class="kpi"><p class="label">${label}</p><p class="value ${cls}">${value}</p><p class="ctx">${ctx}</p></div>`;
-    $("kpis").innerHTML =
-      kpi(`Students, ${schoolYear(latest.year)}`, fmt.format(latest.total), `October 1 count`) +
-      kpi("Change in one year", signedPct(oneYr), `${signedNum(latest.total - prev.total)} students`, oneYr < 0 ? "down" : "up") +
-      kpi("Change in 10 years", signedPct(tenYr), `since ${schoolYear(base.year)}`, tenYr < 0 ? "down" : "up") +
-      kpi("Students with disabilities", pct(swdNow), `up from ${pct(swdThen)} in ${schoolYear(base.year)}`);
+    if (rated.length) {
+      $("headline").textContent = `BPS has about ${round(seats)} seats for ${round(kids)} students, but the seats aren’t where the students are`;
+      $("lede").textContent =
+        `${over} school buildings are over capacity while ${under} are less than 60% full. Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, fastest in the elementary grades. ` +
+        `This site combines BPS facilities planning data with three decades of state enrollment records to show where buildings and students don’t fit, and why.`;
+      $("kpis").innerHTML =
+        kpi("Empty seats", fmt.format(seats - kids), `fall 2026, across ${rated.length} school buildings`) +
+        kpi("Buildings over capacity", fmt.format(over), `more students than seats`) +
+        kpi("Buildings under 60% full", fmt.format(under), `fall 2026 utilization`) +
+        kpi(`Enrollment since ${schoolYear(peak.year)}`, signedPct(sincePeak, 0), `${fmt.format(peak.total)} → ${fmt.format(latest.total)} (state count, ${schoolYear(latest.year)})`, "down");
+    } else {
+      $("lede").textContent = `Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, from ${fmt.format(peak.total)} to ${fmt.format(latest.total)} in ${schoolYear(latest.year)}.`;
+    }
   }
+
 
   function renderTrend() {
     const t = theme();
@@ -423,7 +427,6 @@
       (noData ? `${noData} listed ${noData === 1 ? "school has" : "schools have"} no capacity on record and ${noData === 1 ? "is" : "are"} left out of the totals. ` : "") +
       (closing.length ? `Not listed: ${andList(closing)}, which ${closing.length === 1 ? "has" : "have"} closed and ${closing.length === 1 ? "has" : "have"} no BPS building record, and other schools that closed or merged since ${schoolYear(SCHOOL_START)}.`
         : `Schools that closed or merged since ${schoolYear(SCHOOL_START)} are not listed.`);
-    $("th-proj").textContent = `${projYear} (proj.)`;
   }
 
   function chip(attr, id, label, pressed, n) {
@@ -473,9 +476,8 @@
         <td class="num">${s.latest != null ? fmt.format(s.latest) : "—"}</td>
         <td class="num">${s.capacity != null ? fmt.format(s.capacity) : "—"}</td>
         <td>${utilBar(s.now)}</td>
-        <td>${utilBar(s.projUtil, true)}</td>
       </tr>`).join("");
-    if (!rows.length) tbody.innerHTML = `<tr><td colspan="6">No schools match.</td></tr>`;
+    if (!rows.length) tbody.innerHTML = `<tr><td colspan="5">No schools match.</td></tr>`;
     document.querySelectorAll("#t-schools-table th").forEach((th) => {
       th.removeAttribute("aria-sort");
       if (th.dataset.sort === sortKey) th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
