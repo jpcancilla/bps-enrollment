@@ -1,2464 +1,2568 @@
 {
-  "_about": "Building metrics from Boston Public Schools Long-Term Facilities Planning, Decision-Making Metrics (last updated 11/2/2026), https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data. Keyed by DESE school code. Schools with more than one building are combined: capacity is summed, utilization and Building Experience Score are weighted by building capacity, and continuum of services is 1 if any building provides it. 'nearby' is the share of students living within 1 mile (2 miles for secondary schools), combined across buildings by enrollment; nearby_avg is the enrollment-weighted average for each school level. 'enrollment' is BPS's October snapshot count from the same file, summed across buildings.",
-  "updated": "2026-11-02",
-  "source_url": "https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data",
-  "schools": {
-    "00350302": {
-      "capacity": 236.0,
-      "util5": 1.0034,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Adams Elementary School",
-          "address": "165 Webster St., East Boston, MA 02128",
-          "grades": "K0-6",
-          "capacity": 236.0,
-          "util5": 1.0034,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 225
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5867,
-      "enrollment": 225
-    },
-    "00350525": {
-      "capacity": 688.0,
-      "util5": 0.673,
-      "neighborhood": "Dorchester",
-      "region": 8.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Albert Holland School of Technology",
-          "address": "60 Washington St, Dorchester, MA 02121",
-          "grades": "7-12",
-          "capacity": 688.0,
-          "util5": 0.673,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 556
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.8507,
-      "enrollment": 556
-    },
-    "00350066": {
-      "capacity": 80.0,
-      "util5": 1.325,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Alighieri Dante Montessori School",
-          "address": "37 Gove St., East Boston, MA 02128",
-          "grades": "K0-6",
-          "capacity": 80.0,
-          "util5": 1.325,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 104
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.7212,
-      "enrollment": 104
-    },
-    "00350541": {
-      "capacity": 392.0,
-      "util5": 0.5505,
-      "neighborhood": "Hyde Park",
-      "region": 7.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Another Course to College",
-          "address": "612 Metropolitan Avenue., Hyde Park, MA 02136",
-          "grades": "9-12",
-          "capacity": 392.0,
-          "util5": 0.5505,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 91
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.6154,
-      "enrollment": 91
-    },
-    "00350003": {
-      "capacity": 246.0,
-      "util5": 0.6846,
-      "neighborhood": "Allston/Brighton",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Baldwin Early Learning Pilot Academy",
-          "address": "121 Corey Rd., Brighton, MA 02135",
-          "grades": "K0-1",
-          "capacity": 246.0,
-          "util5": 0.6846,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 156
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4872,
-      "enrollment": 156
-    },
-    "00350278": {
-      "capacity": 164.0,
-      "util5": 1.7366,
-      "neighborhood": "Roslindale",
-      "region": 5.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Bates Elementary School",
-          "address": "426 Beech St., Roslindale, MA 02131",
-          "grades": "K0-6",
-          "capacity": 164.0,
-          "util5": 1.7366,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 292
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5377,
-      "enrollment": 292
-    },
-    "00350021": {
-      "capacity": 237.0,
-      "util5": 1.1595,
-      "neighborhood": "West Roxbury",
-      "region": 5.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Beethoven Elementary School",
-          "address": "5125 Washington St., West Roxbury, MA 02132",
-          "grades": "K0-2",
-          "capacity": 237.0,
-          "util5": 1.1595,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 269
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.3457,
-      "enrollment": 269
-    },
-    "00350390": {
-      "capacity": 803.0,
-      "util5": 0.7076,
-      "neighborhood": "South End",
-      "region": 2.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Blackstone Elementary School",
-          "address": "380 Shawmut Ave, South End, MA 02118",
-          "grades": "K0-6",
-          "capacity": 803.0,
-          "util5": 0.7076,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 497
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5533,
-      "enrollment": 497
-    },
-    "00350548": {
-      "capacity": 117.0,
-      "util5": 1.3641,
-      "neighborhood": "Downtown",
-      "region": 7.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston Adult Tech Academy",
-          "address": "20 Church Street, Boston, MA 02116",
-          "grades": "11-12",
-          "capacity": 117.0,
-          "util5": 1.3641,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 101
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.2574,
-      "enrollment": 101
-    },
-    "00350546": {
-      "capacity": 500.0,
-      "util5": 0.9904,
-      "neighborhood": "Fenway/Kenmore",
-      "region": 7.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Boston Arts Academy",
-          "address": "174 Ipswich St, Boston, MA 02215",
-          "grades": "9-12",
-          "capacity": 500.0,
-          "util5": 0.9904,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 499
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.1824,
-      "enrollment": 499
-    },
-    "00350755": {
-      "capacity": 506.0,
-      "util5": 0.4526,
-      "neighborhood": "South Boston",
-      "region": 7.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston Collaborative High School",
-          "address": "215 Dorchester St, South Boston, MA 02127",
-          "grades": "9-12",
-          "capacity": 506.0,
-          "util5": 0.4526,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 191
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.356,
-      "enrollment": 191
-    },
-    "04240505": {
-      "capacity": 240.0,
-      "util5": 1.3075,
-      "neighborhood": "Roxbury",
-      "region": 8.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston Day-Evening Academy",
-          "address": "20 Kearsarge Ave, Roxbury, MA 02119",
-          "grades": "9-12",
-          "capacity": 240.0,
-          "util5": 1.3075,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 306
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.5163,
-      "enrollment": 306
-    },
-    "04110305": {
-      "capacity": 546.0,
-      "util5": 0.8205,
-      "neighborhood": "Allston/Brighton",
-      "region": 7.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston Green Academy",
-          "address": "20 Warren Street, Brighton, MA 02135",
-          "grades": "7-12",
-          "capacity": 546.0,
-          "util5": 0.8205,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 430
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.4698,
-      "enrollment": 430
-    },
-    "00350507": {
-      "capacity": 618.0,
-      "util5": 0.7589,
-      "neighborhood": "Dorchester",
-      "region": 8.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston International Newcomers Academy",
-          "address": "100 Maxwell St, Dorchester, MA 02124",
-          "grades": "9-12",
-          "capacity": 618.0,
-          "util5": 0.7589,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 405
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.5877,
-      "enrollment": 405
-    },
-    "00350545": {
-      "capacity": 1645.0,
-      "util5": 1.0276,
-      "neighborhood": "Roxbury",
-      "region": 8.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston Latin Academy",
-          "address": "205 Townsend St, Boston, MA 02121",
-          "grades": "7-12",
-          "capacity": 1645.0,
-          "util5": 1.0276,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 1652
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.4534,
-      "enrollment": 1652
-    },
-    "00350560": {
-      "capacity": 2154.0,
-      "util5": 1.1266,
-      "neighborhood": "Fenway/Kenmore",
-      "region": 8.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Boston Latin School",
-          "address": "78 Avenue Louis Pasteur., Boston, MA 02115",
-          "grades": "7-12",
-          "capacity": 2154.0,
-          "util5": 1.1266,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 2454
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.209,
-      "enrollment": 2454
-    },
-    "00350012": {
-      "capacity": 282.0,
-      "util5": 0.8865,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 6.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Boston Teachers Union K-6 Pilot",
-          "address": "25 Walk Hill St, Jamaica Plain, MA 02130",
-          "grades": "K0-6",
-          "capacity": 282.0,
-          "util5": 0.8865,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 212
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4906,
-      "enrollment": 212
-    },
-    "00350215": {
-      "capacity": 297.0,
-      "util5": 0.9939,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Bradley Elementary School",
-          "address": "110 Beachview Rd, East Boston, MA 02128",
-          "grades": "K0-6",
-          "capacity": 297.0,
-          "util5": 0.9939,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 300
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5133,
-      "enrollment": 300
-    },
-    "00350505": {
-      "capacity": 1095.0,
-      "util5": 0.5405,
-      "neighborhood": "Allston/Brighton",
-      "region": 7.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Brighton High School",
-          "address": "25 Warren St, Brighton, MA 02135",
-          "grades": "7-12",
-          "capacity": 1095.0,
-          "util5": 0.5405,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 516
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.3895,
-      "enrollment": 516
-    },
-    "00350036": {
-      "capacity": 60.0,
-      "util5": 0.68,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": null,
-      "continuum": null,
-      "buildings": [
-        {
-          "name": "Carter School",
-          "address": "396 Northampton St, Boston, MA 02118",
-          "grades": "K0-12",
-          "capacity": 60.0,
-          "util5": 0.68,
-          "bes": null,
-          "continuum": null,
-          "enrollment": 60
-        }
-      ],
-      "level": "Elementary/Secondary",
-      "nearby": 0.35,
-      "enrollment": 60
-    },
-    "00350360": {
-      "capacity": 207.0,
-      "util5": 0.9391,
-      "neighborhood": "Hyde Park",
-      "region": 5.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Channing Elementary School",
-          "address": "35 Sunnyside St, Hyde Park, MA 02136",
-          "grades": "K0-6",
-          "capacity": 207.0,
-          "util5": 0.9391,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 195
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4872,
-      "enrollment": 195
-    },
-    "00350515": {
-      "capacity": 1046.0,
-      "util5": 0.6883,
-      "neighborhood": "Charlestown",
-      "region": 1.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Charlestown High School",
-          "address": "240 Medford St, Charlestown, MA 02129",
-          "grades": "7-12",
-          "capacity": 1046.0,
-          "util5": 0.6883,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 559
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.3792,
-      "enrollment": 559
-    },
-    "00350154": {
-      "capacity": 248.0,
-      "util5": 1.0234,
-      "neighborhood": "Hyde Park",
-      "region": 6.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Chittick Elementary School",
-          "address": "154 Ruskindale Rd, Hyde Park, MA 02136",
-          "grades": "K0-6",
-          "capacity": 248.0,
-          "util5": 1.0234,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 279
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4373,
-      "enrollment": 279
-    },
-    "00350581": {
-      "capacity": 692.0,
-      "util5": 0.4832,
-      "neighborhood": "Dorchester",
-      "region": 8.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Community Academy of Science and Health",
-          "address": "11 Charles St, Dorchester, MA 02122",
-          "grades": "9-12",
-          "capacity": 692.0,
-          "util5": 0.4832,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 185
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.7081,
-      "enrollment": 185
-    },
-    "00350146": {
-      "capacity": 913.0,
-      "util5": 0.5847,
-      "neighborhood": "South Boston",
-      "region": 2.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Condon K-8 School",
-          "address": "200 D St, South Boston, MA 02127",
-          "grades": "K0-8",
-          "capacity": 913.0,
-          "util5": 0.5847,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 454
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6211,
-      "enrollment": 454
-    },
-    "00350122": {
-      "capacity": 160.0,
-      "util5": 1.015,
-      "neighborhood": "Roslindale",
-      "region": 5.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Conley Elementary School",
-          "address": "450 Poplar St, Roslindale, MA 02131",
-          "grades": "K0-6",
-          "capacity": 160.0,
-          "util5": 1.015,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 190
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4526,
-      "enrollment": 190
-    },
-    "00350020": {
-      "capacity": 780.0,
-      "util5": 1.1985,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Curley K-8 School",
-          "address": "40 Pershing Rd, Jamaica Plain, MA 02130",
-          "grades": "K0-8",
-          "capacity": 780.0,
-          "util5": 1.1985,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 939
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5612,
-      "enrollment": 939
-    },
-    "00350074": {
-      "capacity": 600.0,
-      "util5": 0.9417,
-      "neighborhood": "Roxbury",
-      "region": 8.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Dearborn 7-12 STEM Academy",
-          "address": "36 Winthrop St, Roxbury, MA 02119",
-          "grades": "7-12",
-          "capacity": 600.0,
-          "util5": 0.9417,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 578
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.8356,
-      "enrollment": 578
-    },
-    "04070405": {
-      "capacity": 266.0,
-      "util5": 1.0504,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Dudley Street Neighborhood Charter School",
-          "address": "6 Shirley St, Roxbury, MA 02119",
-          "grades": "K1-5",
-          "capacity": 266.0,
-          "util5": 1.0504,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 261
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4406,
-      "enrollment": 261
-    },
-    "00350009": {
-      "capacity": 180.0,
-      "util5": 0.9033,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "East Boston Early Education Center",
-          "address": "135 Gove St, East Boston, MA 02128",
-          "grades": "K0-1",
-          "capacity": 180.0,
-          "util5": 0.9033,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 114
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8246,
-      "enrollment": 114
-    },
-    "00350530": {
-      "capacity": 1234.0,
-      "util5": 0.9947,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "East Boston High School",
-          "address": "86 White St, East Boston, MA 02128",
-          "grades": "7-12",
-          "capacity": 1234.0,
-          "util5": 0.9947,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 1102
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.9129,
-      "enrollment": 1102
-    },
-    "00350375": {
-      "capacity": 741.0,
-      "util5": 0.6999,
-      "neighborhood": "Allston/Brighton",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Edison Elementary School",
-          "address": "60 Glenmont Rd, Brighton, MA 02135",
-          "grades": "K1-6",
-          "capacity": 741.0,
-          "util5": 0.6999,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 417
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.3981,
-      "enrollment": 417
-    },
-    "00350096": {
-      "capacity": 740.0,
-      "util5": 1.0665,
-      "neighborhood": "Downtown",
-      "region": 1.0,
-      "bes": 2.99,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Eliot K-8 Innovation School - Intermediate",
-          "address": "173 Salem Street, North End, MA 02113",
-          "grades": "2-4",
-          "capacity": 243.0,
-          "util5": 1.07,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 265
-        },
-        {
-          "name": "Eliot K-8 Innovation School - Lower",
-          "address": "16 Charter St, North End, MA 02113",
-          "grades": "K0-1",
-          "capacity": 168.0,
-          "util5": 1.4214,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 255
-        },
-        {
-          "name": "Eliot K-8 Innovation School - Upper",
-          "address": "585 Commercial St, North End, MA 02113",
-          "grades": "5-8",
-          "capacity": 329.0,
-          "util5": 0.8827,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 248
-        }
-      ],
-      "level": "Elementary",
-      "nearby": null,
-      "enrollment": 768
-    },
-    "00350072": {
-      "capacity": 377.0,
-      "util5": 0.9963,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Ellis Elementary School",
-          "address": "302 Walnut Ave, Roxbury, MA 02119",
-          "grades": "K0-6",
-          "capacity": 377.0,
-          "util5": 0.9963,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 394
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.566,
-      "enrollment": 394
-    },
-    "00350008": {
-      "capacity": 227.0,
-      "util5": 0.8238,
-      "neighborhood": "Mattapan",
-      "region": 6.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Ellison-Parks Early Education School",
-          "address": "108 Babson St, Mattapan, MA 02126",
-          "grades": "K0-3",
-          "capacity": 227.0,
-          "util5": 0.8238,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 180
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.3889,
-      "enrollment": 180
-    },
-    "00350535": {
-      "capacity": 965.0,
-      "util5": 0.7061,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 8.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "English High School",
-          "address": "144 McBride St, Jamaica Plain, MA 02130",
-          "grades": "7-12",
-          "capacity": 965.0,
-          "util5": 0.7061,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 642
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.5234,
-      "enrollment": 642
-    },
-    "00350088": {
-      "capacity": 249.0,
-      "util5": 1.1382,
-      "neighborhood": "Dorchester",
-      "region": 2.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Everett Elementary School",
-          "address": "71 Pleasant St, Dorchester, MA 02125",
-          "grades": "K0-6",
-          "capacity": 249.0,
-          "util5": 1.1382,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 288
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6632,
-      "enrollment": 288
-    },
-    "00350540": {
-      "capacity": 408.0,
-      "util5": 0.8975,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 7.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Fenway High School",
-          "address": "67 Alleghany Street, Boston, MA 02120",
-          "grades": "9-12",
-          "capacity": 408.0,
-          "util5": 0.8975,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 369
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.336,
-      "enrollment": 369
-    },
-    "00350326": {
-      "capacity": 414.0,
-      "util5": 0.8232,
-      "neighborhood": "Allston/Brighton",
-      "region": 4.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Gardner Pilot Academy",
-          "address": "30 Athol St, Allston, MA 02134",
-          "grades": "K0-6",
-          "capacity": 414.0,
-          "util5": 0.8232,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 288
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.7049,
-      "enrollment": 288
-    },
-    "00350543": {
-      "capacity": 166.0,
-      "util5": 0.4651,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 8.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Greater Egleston High School",
-          "address": "80 School St, Boston, MA 02119",
-          "grades": "9-12",
-          "capacity": 166.0,
-          "util5": 0.4651,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 76
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.5789,
-      "enrollment": 76
-    },
-    "00350308": {
-      "capacity": 228.0,
-      "util5": 1.6307,
-      "neighborhood": "Dorchester",
-      "region": 3.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Greenwood Sarah K-8 School",
-          "address": "186 Glenway Street, Dorchester, MA 02121",
-          "grades": "K1-8",
-          "capacity": 228.0,
-          "util5": 1.6307,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 378
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6772,
-      "enrollment": 378
-    },
-    "00350135": {
-      "capacity": 238.0,
-      "util5": 0.8655,
-      "neighborhood": "Hyde Park",
-      "region": 6.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Grew Elementary School",
-          "address": "40 Gordon Ave, Hyde Park, MA 02136",
-          "grades": "K0-6",
-          "capacity": 238.0,
-          "util5": 0.8655,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 220
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5182,
-      "enrollment": 220
-    },
-    "00350062": {
-      "capacity": 280.0,
-      "util5": 0.88,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Guild Elementary School",
-          "address": "195 Leyden St, East Boston, MA 02128",
-          "grades": "K0-6",
-          "capacity": 280.0,
-          "util5": 0.88,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 227
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6652,
-      "enrollment": 227
-    },
-    "00350243": {
-      "capacity": 142.0,
-      "util5": 1.1972,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Hale Elementary School",
-          "address": "51 Cedar St, Roxbury, MA 02119",
-          "grades": "K0-6",
-          "capacity": 142.0,
-          "util5": 1.1972,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 174
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8448,
-      "enrollment": 174
-    },
-    "00350077": {
-      "capacity": 398.0,
-      "util5": 0.9141,
-      "neighborhood": "Roslindale",
-      "region": 5.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Haley Pilot School",
-          "address": "570 Amer Legion Hwy, Roslindale, MA 02131",
-          "grades": "K0-6",
-          "capacity": 398.0,
-          "util5": 0.9141,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 338
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4112,
-      "enrollment": 338
-    },
-    "00350200": {
-      "capacity": 450.0,
-      "util5": 0.7453,
-      "neighborhood": "Charlestown",
-      "region": 1.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Harvard-Kent Elementary School",
-          "address": "50 Bunker Hill St, Charlestown, MA 02129",
-          "grades": "K0-6",
-          "capacity": 450.0,
-          "util5": 0.7453,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 330
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8,
-      "enrollment": 330
-    },
-    "00350010": {
-      "capacity": 212.0,
-      "util5": 0.8906,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Haynes Early Education Center",
-          "address": "263 Blue Hill Ave, Roxbury, MA 02119",
-          "grades": "K0-1",
-          "capacity": 212.0,
-          "util5": 0.8906,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 181
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.7017,
-      "enrollment": 181
-    },
-    "00350266": {
-      "capacity": 160.0,
-      "util5": 1.2225,
-      "neighborhood": "Dorchester",
-      "region": 6.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Henderson K-12 Inclusion School Lower",
-          "address": "1669 Dorchester Ave, Dorchester, MA 02122",
-          "grades": "K0-1",
-          "capacity": 160.0,
-          "util5": 1.2225,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 187
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6952,
-      "enrollment": 187
-    },
-    "00350426": {
-      "capacity": 640.0,
-      "util5": 0.9234,
-      "neighborhood": "Dorchester",
-      "region": 6.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Henderson K-12 Inclusion School Upper",
-          "address": "18 Croftland Ave, Dorchester, MA 02124",
-          "grades": "2-12",
-          "capacity": 640.0,
-          "util5": 0.9234,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 396
-        }
-      ],
-      "level": "Elementary/Secondary",
-      "nearby": 0.5732,
-      "enrollment": 396
-    },
-    "00350153": {
-      "capacity": 587.0,
-      "util5": 0.7588,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Hennigan Elementary School",
-          "address": "200 Heath St, Jamaica Plain, MA 02130",
-          "grades": "K0-6",
-          "capacity": 587.0,
-          "util5": 0.7588,
-          "bes": 2.0,
-          "continuum": 1.0,
-          "enrollment": 349
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5587,
-      "enrollment": 349
-    },
-    "00350691": {
-      "capacity": 398.0,
-      "util5": 0.9487,
-      "neighborhood": "Roxbury",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Hernandez Elementary School",
-          "address": "61 School St, Roxbury, MA 02119",
-          "grades": "K1-6",
-          "capacity": 398.0,
-          "util5": 0.9487,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 345
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.3217,
-      "enrollment": 345
-    },
-    "00350015": {
-      "capacity": 96.0,
-      "util5": 1.5646,
-      "neighborhood": "Roxbury",
-      "region": 4.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Higginson Inclusion K0-2 School",
-          "address": "160 Harrishof Street, Roxbury, MA 02119",
-          "grades": "K0-2",
-          "capacity": 96.0,
-          "util5": 1.5646,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 153
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.732,
-      "enrollment": 153
-    },
-    "00350377": {
-      "capacity": 316.0,
-      "util5": 0.6772,
-      "neighborhood": "Roxbury",
-      "region": 4.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Higginson-Lewis 3-8 School",
-          "address": "131 Walnut Ave, Roxbury, MA 02119",
-          "grades": "3-8",
-          "capacity": 316.0,
-          "util5": 0.6772,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 255
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.7765,
-      "enrollment": 255
-    },
-    "00350167": {
-      "capacity": 627.0,
-      "util5": 0.9758,
-      "neighborhood": "Dorchester",
-      "region": 3.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Holland Elementary School",
-          "address": "85 Olney St, Dorchester, MA 02121",
-          "grades": "K1-6",
-          "capacity": 627.0,
-          "util5": 0.9758,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 571
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.7461,
-      "enrollment": 571
-    },
-    "00350138": {
-      "capacity": 329.0,
-      "util5": 0.8863,
-      "neighborhood": "Dorchester",
-      "region": 2.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Holmes Elementary School",
-          "address": "40 School St, Dorchester, MA 02124",
-          "grades": "K0-6",
-          "capacity": 329.0,
-          "util5": 0.8863,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 297
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.697,
-      "enrollment": 297
-    },
-    "00350750": {
-      "capacity": 365.0,
-      "util5": 0.2099,
-      "neighborhood": "Charlestown",
-      "region": 4.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Horace Mann School for the Deaf Hard of Hearing (Shared with Warren Prescott)",
-          "address": "28 Walker Street, Boston, MA 02129",
-          "grades": "K0-12",
-          "capacity": 365.0,
-          "util5": 0.2099,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 84
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.0476,
-      "enrollment": 84
-    },
-    "00350182": {
-      "capacity": 408.0,
-      "util5": 0.8422,
-      "neighborhood": "South End",
-      "region": 2.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Hurley K-8 School",
-          "address": "70 Worcester St, South End, MA 02118",
-          "grades": "K0-8",
-          "capacity": 408.0,
-          "util5": 0.8422,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 332
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6596,
-      "enrollment": 332
-    },
-    "00350565": {
-      "capacity": 650.0,
-      "util5": 0.8588,
-      "neighborhood": "Downtown",
-      "region": 7.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Josiah Quincy Upper School",
-          "address": "900 Washington Street, Boston, MA 02116",
-          "grades": "6-12",
-          "capacity": 650.0,
-          "util5": 0.8588,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 576
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.6076,
-      "enrollment": 576
-    },
-    "04520505": {
-      "capacity": 227.0,
-      "util5": 1.212,
-      "neighborhood": "Roxbury",
-      "region": 7.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Kennedy Academy for Health Careers (12)",
-          "address": "384 Warren St, Roxbury, MA 02119",
-          "grades": "11-12",
-          "capacity": null,
-          "util5": null,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 77
-        },
-        {
-          "name": "Kennedy Academy for Health Careers (9-11)",
-          "address": "152 Arlington Street, Boston, MA 02116",
-          "grades": "9-10",
-          "capacity": 227.0,
-          "util5": 1.212,
-          "bes": null,
-          "continuum": null,
-          "enrollment": 432
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.3202,
-      "enrollment": 509
-    },
-    "00350166": {
-      "capacity": 403.0,
-      "util5": 0.9469,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Kennedy John F Elementary School",
-          "address": "7 Bolster St, Jamaica Plain, MA 02130",
-          "grades": "K0-6",
-          "capacity": 403.0,
-          "util5": 0.9469,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 361
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6094,
-      "enrollment": 361
-    },
-    "00350264": {
-      "capacity": 186.0,
-      "util5": 1.4978,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Kennedy Patrick J Elementary School",
-          "address": "343 Saratoga St, East Boston, MA 02128",
-          "grades": "K0-6",
-          "capacity": 186.0,
-          "util5": 1.4978,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 296
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.9054,
-      "enrollment": 296
-    },
-    "00350328": {
-      "capacity": 193.0,
-      "util5": 1.7016,
-      "neighborhood": "Dorchester",
-      "region": 6.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Kenny Elementary School",
-          "address": "19 Oakton Ave, Dorchester, MA 02122",
-          "grades": "K0-6",
-          "capacity": 193.0,
-          "util5": 1.7016,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 326
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5245,
-      "enrollment": 326
-    },
-    "00350190": {
-      "capacity": 357.0,
-      "util5": 1.1076,
-      "neighborhood": "West Roxbury",
-      "region": 5.0,
-      "bes": 2.52,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Kilmer K-8 School (4-8)",
-          "address": "140 Russett Rd, West Roxbury, MA 02132",
-          "grades": "4-8",
-          "capacity": 187.0,
-          "util5": 0.9957,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 200
-        },
-        {
-          "name": "Kilmer K-8 School (K-3)",
-          "address": "35 Baker St, West Roxbury, MA 02132",
-          "grades": "K0-3",
-          "capacity": 170.0,
-          "util5": 1.2306,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 209
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4205,
-      "enrollment": 409
-    },
-    "00350376": {
-      "capacity": 437.0,
-      "util5": 1.0558,
-      "neighborhood": "Dorchester",
-      "region": 3.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "King School",
-          "address": "77 Lawrence Ave, Dorchester, MA 02121",
-          "grades": "K0-6",
-          "capacity": 437.0,
-          "util5": 1.0558,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 464
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.7069,
-      "enrollment": 464
-    },
-    "00350001": {
-      "capacity": 167.0,
-      "util5": 1.079,
-      "neighborhood": "Dorchester",
-      "region": 6.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Lee Academy",
-          "address": "25 Dunbar Av, Dorchester, MA 02124",
-          "grades": "K0-3",
-          "capacity": 167.0,
-          "util5": 1.079,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 105
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5619,
-      "enrollment": 105
-    },
-    "00350183": {
-      "capacity": 651.0,
-      "util5": 0.8618,
-      "neighborhood": "Dorchester",
-      "region": 6.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Lee K-8 School",
-          "address": "155 Talbot Ave, Dorchester, MA 02124",
-          "grades": "K0-8",
-          "capacity": 651.0,
-          "util5": 0.8618,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 574
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.73,
-      "enrollment": 574
-    },
-    "00350262": {
-      "capacity": 418.0,
-      "util5": 1.2962,
-      "neighborhood": "West Roxbury",
-      "region": 5.0,
-      "bes": 2.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Lyndon K-8 School",
-          "address": "20 Mt Vernon St, West Roxbury, MA 02132",
-          "grades": "K0-8",
-          "capacity": 418.0,
-          "util5": 1.2962,
-          "bes": 2.0,
-          "continuum": 1.0,
-          "enrollment": 549
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6521,
-      "enrollment": 549
-    },
-    "00350004": {
-      "capacity": 108.0,
-      "util5": 1.1685,
-      "neighborhood": "Allston/Brighton",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Lyon K-6 School",
-          "address": "50 Beechcroft St, Brighton, MA 02135",
-          "grades": "K0; K2-6",
-          "capacity": 108.0,
-          "util5": 1.1685,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 133
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6015,
-      "enrollment": 133
-    },
-    "00350537": {
-      "capacity": 1348.0,
-      "util5": 0.7757,
-      "neighborhood": "Roxbury",
-      "region": 8.0,
-      "bes": 2.0,
-      "continuum": null,
-      "buildings": [
-        {
-          "name": "Madison Park Technical Vocational High School",
-          "address": "75 Malcolm X Blvd, Roxbury, MA 02120",
-          "grades": "9-12",
-          "capacity": 1348.0,
-          "util5": 0.7757,
-          "bes": 2.0,
-          "continuum": null,
-          "enrollment": 919
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.4625,
-      "enrollment": 919
-    },
-    "00350184": {
-      "capacity": 174.0,
-      "util5": 0.9161,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 5.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Manning Elementary School",
-          "address": "130 Louders Lane, Jamaica Plain, MA 02130",
-          "grades": "K0-6",
-          "capacity": 174.0,
-          "util5": 0.9161,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 157
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.3694,
-      "enrollment": 157
-    },
-    "00350549": {
-      "capacity": null,
-      "util5": null,
-      "neighborhood": "Mission Hill/Jamaica Plain",
-      "region": 7.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Margarita Muñiz Academy",
-          "address": "20 Child St, Jamaica Plain, MA 02130",
-          "grades": "7-12",
-          "capacity": null,
-          "util5": 1.0765,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 455
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.4725,
-      "enrollment": 455
-    },
-    "00350656": {
-      "capacity": 492.0,
-      "util5": 1.2102,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Mario Umana Academy",
-          "address": "312 Border St, East Boston, MA 02128",
-          "grades": "K0-8",
-          "capacity": 492.0,
-          "util5": 1.2102,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 524
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8454,
-      "enrollment": 524
-    },
-    "00350304": {
-      "capacity": 215.0,
-      "util5": 0.9684,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Mason Elementary School",
-          "address": "150 Norfolk Ave, Roxbury, MA 02119",
-          "grades": "K0-5",
-          "capacity": 215.0,
-          "util5": 0.9684,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 224
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5714,
-      "enrollment": 224
-    },
-    "00350227": {
-      "capacity": 430.0,
-      "util5": 1.1158,
-      "neighborhood": "Dorchester",
-      "region": 2.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Mather Elementary School",
-          "address": "24 Parish St, Dorchester, MA 02122",
-          "grades": "K0-6",
-          "capacity": 430.0,
-          "util5": 1.1158,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 501
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6747,
-      "enrollment": 501
-    },
-    "00350016": {
-      "capacity": 668.0,
-      "util5": 0.829,
-      "neighborhood": "Mattapan",
-      "region": 6.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Mattahunt Elementary School",
-          "address": "123 Alabama St, Mattapan, MA 02126",
-          "grades": "K0-6",
-          "capacity": 668.0,
-          "util5": 0.829,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 603
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.403,
-      "enrollment": 603
-    },
-    "00350080": {
-      "capacity": 614.0,
-      "util5": 1.015,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "McKay K-8 School",
-          "address": "122 Cottage St, East Boston, MA 02128",
-          "grades": "K0-8",
-          "capacity": 614.0,
-          "util5": 1.015,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 523
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8241,
-      "enrollment": 523
-    },
-    "00350363": {
-      "capacity": 236.0,
-      "util5": 0.1008,
-      "neighborhood": "South End",
-      "region": 7.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Melvin H. King South End Academy",
-          "address": "90 Warren Ave, Back Bay, MA 02116",
-          "grades": "5-12",
-          "capacity": 236.0,
-          "util5": 0.1008,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 11
-        }
-      ],
-      "level": "Elementary/Secondary",
-      "nearby": 0.2727,
-      "enrollment": 11
-    },
-    "00350100": {
-      "capacity": 185.0,
-      "util5": 1.693,
-      "neighborhood": "Roxbury",
-      "region": 4.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Mendell Elementary School",
-          "address": "164 School St, Roxbury, MA 02119",
-          "grades": "K0-6",
-          "capacity": 185.0,
-          "util5": 1.693,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 319
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6614,
-      "enrollment": 319
-    },
-    "00350378": {
-      "capacity": 734.0,
-      "util5": 0.8019,
-      "neighborhood": "Mattapan",
-      "region": 6.0,
-      "bes": 2.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Mildred Avenue K-8 School",
-          "address": "5 Mildred Ave, Mattapan, MA 02126",
-          "grades": "K0-8",
-          "capacity": 734.0,
-          "util5": 0.8019,
-          "bes": 2.0,
-          "continuum": 1.0,
-          "enrollment": 554
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6986,
-      "enrollment": 554
-    },
-    "00350237": {
-      "capacity": 130.0,
-      "util5": 1.26,
-      "neighborhood": "Roslindale",
-      "region": 6.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Mozart Elementary School",
-          "address": "236 Beech St, Roslindale, MA 02131",
-          "grades": "K0-6",
-          "capacity": 130.0,
-          "util5": 1.26,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 154
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.526,
-      "enrollment": 154
-    },
-    "00350240": {
-      "capacity": 928.0,
-      "util5": 0.905,
-      "neighborhood": "Dorchester",
-      "region": 3.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Murphy K-8 School",
-          "address": "1 Worrell St, Dorchester, MA 02122",
-          "grades": "K0-8",
-          "capacity": 928.0,
-          "util5": 0.905,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 813
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6408,
-      "enrollment": 813
-    },
-    "00350542": {
-      "capacity": 948.0,
-      "util5": 0.7447,
-      "neighborhood": "Hyde Park",
-      "region": 7.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "New Mission High School",
-          "address": "655 Metropolitan Avenue, Hyde Park, MA 02136",
-          "grades": "7-12",
-          "capacity": 948.0,
-          "util5": 0.7447,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 773
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.5563,
-      "enrollment": 773
-    },
-    "00350575": {
-      "capacity": 1484.0,
-      "util5": 1.0345,
-      "neighborhood": "Roxbury",
-      "region": 8.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "O'Bryant School of Math & Science",
-          "address": "55 Malcolm X Blvd, Roxbury, MA 02120",
-          "grades": "7-12",
-          "capacity": 1484.0,
-          "util5": 1.0345,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 1513
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.3371,
-      "enrollment": 1513
-    },
-    "00350141": {
-      "capacity": 174.0,
-      "util5": 1.4897,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 3.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "O'Donnell Elementary School",
-          "address": "33 Trenton St, East Boston, MA 02128",
-          "grades": "K1-6",
-          "capacity": 174.0,
-          "util5": 1.4897,
-          "bes": 3.0,
-          "continuum": 0.0,
-          "enrollment": 228
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8596,
-      "enrollment": 228
-    },
-    "00350258": {
-      "capacity": 540.0,
-      "util5": 0.8533,
-      "neighborhood": "West Roxbury",
-      "region": 5.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Ohrenberger School (3-8)",
-          "address": "175 W Boundary Rd, West Roxbury, MA 02132",
-          "grades": "3-8",
-          "capacity": 540.0,
-          "util5": 0.8533,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 447
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.3691,
-      "enrollment": 447
-    },
-    "00350257": {
-      "capacity": 944.0,
-      "util5": 0.7428,
-      "neighborhood": "Roxbury",
-      "region": 2.0,
-      "bes": 4.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Orchard Gardens K-8 School",
-          "address": "906 Albany St, Roxbury, MA 02119",
-          "grades": "K0-8",
-          "capacity": 944.0,
-          "util5": 0.7428,
-          "bes": 4.0,
-          "continuum": 1.0,
-          "enrollment": 691
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6556,
-      "enrollment": 691
-    },
-    "00350156": {
-      "capacity": 333.0,
-      "util5": 1.2336,
-      "neighborhood": "East Boston",
-      "region": 1.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Otis Elementary School",
-          "address": "218 Marion St, East Boston, MA 02128",
-          "grades": "K1-6",
-          "capacity": 333.0,
-          "util5": 1.2336,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 399
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8722,
-      "enrollment": 399
-    },
-    "00350231": {
-      "capacity": 204.0,
-      "util5": 0.8627,
-      "neighborhood": "South Boston",
-      "region": 2.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Perkins Elementary School",
-          "address": "50 Rev Burke St, South Boston, MA 02127",
-          "grades": "K0-6",
-          "capacity": 204.0,
-          "util5": 0.8627,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 198
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.4192,
-      "enrollment": 198
-    },
-    "00350255": {
-      "capacity": 169.0,
-      "util5": 1.2402,
-      "neighborhood": "South Boston",
-      "region": 2.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Perry Elementary School",
-          "address": "745 E Seventh St, South Boston, MA 02127",
-          "grades": "K0-6",
-          "capacity": 169.0,
-          "util5": 1.2402,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 240
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5083,
-      "enrollment": 240
-    },
-    "00350286": {
-      "capacity": 785.0,
-      "util5": 0.9371,
-      "neighborhood": "Downtown",
-      "region": 2.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Quincy Elementary School",
-          "address": "885 Washington St, Boston, MA 02111",
-          "grades": "K0-5",
-          "capacity": 785.0,
-          "util5": 0.9371,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 739
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6035,
-      "enrollment": 739
-    },
-    "00350116": {
-      "capacity": 354.0,
-      "util5": 1.013,
-      "neighborhood": "Hyde Park",
-      "region": 6.0,
-      "bes": 1.53,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Roosevelt K-8 School (2-8)",
-          "address": "95 Needham Rd, Hyde Park, MA 02136",
-          "grades": "2-8",
-          "capacity": 260.0,
-          "util5": 0.96,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 253
-        },
-        {
-          "name": "Roosevelt K-8 School (K1-1)",
-          "address": "30 Millstone Rd, Hyde Park, MA 02136",
-          "grades": "K0-1",
-          "capacity": 94.0,
-          "util5": 1.1596,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 98
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6382,
-      "enrollment": 351
-    },
-    "00350366": {
-      "capacity": 415.0,
-      "util5": 0.8429,
-      "neighborhood": "Dorchester",
-      "region": 2.0,
-      "bes": 1.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Russell Elementary School",
-          "address": "750 Columbia Rd, Dorchester, MA 02125",
-          "grades": "K0-6",
-          "capacity": 415.0,
-          "util5": 0.8429,
-          "bes": 1.0,
-          "continuum": 1.0,
-          "enrollment": 335
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6806,
-      "enrollment": 335
-    },
-    "00350558": {
-      "capacity": 556.0,
-      "util5": 0.9338,
-      "neighborhood": "Dorchester",
-      "region": 7.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Ruth Batson Academy",
-          "address": "315 Mt Vernon St, Dorchester, MA 02125",
-          "grades": "7-12",
-          "capacity": 556.0,
-          "util5": 0.9338,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 570
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.5421,
-      "enrollment": 570
-    },
-    "00350017": {
-      "capacity": 755.0,
-      "util5": 0.9146,
-      "neighborhood": "Roslindale",
-      "region": 5.0,
-      "bes": null,
-      "continuum": null,
-      "buildings": [
-        {
-          "name": "Sarah Roberts Elementary School",
-          "address": "105 Cummins Hwy, Roslindale, MA 02131",
-          "grades": "K0-6",
-          "capacity": 755.0,
-          "util5": 0.9146,
-          "bes": null,
-          "continuum": null,
-          "enrollment": 693
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6638,
-      "enrollment": 693
-    },
-    "00350014": {
-      "capacity": 616.0,
-      "util5": 0.8185,
-      "neighborhood": "Mattapan",
-      "region": 6.0,
-      "bes": 1.64,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Shaw-Taylor Elementary (2-6)",
-          "address": "1060 Morton St, Mattapan, MA 02126",
-          "grades": "2-6",
-          "capacity": 397.0,
-          "util5": 0.8065,
-          "bes": 2.0,
-          "continuum": 1.0,
-          "enrollment": 269
-        },
-        {
-          "name": "Shaw-Taylor Elementary (K0-1)",
-          "address": "429 Norfolk St, Dorchester, MA 02124",
-          "grades": "K0-1",
-          "capacity": 219.0,
-          "util5": 0.8402,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 156
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5529,
-      "enrollment": 425
-    },
-    "00350690": {
-      "capacity": 227.0,
-      "util5": 1.7524,
-      "neighborhood": "Back Bay/Beacon Hill",
-      "region": 7.0,
-      "bes": 0.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Snowden International High School",
-          "address": "140 Clarendon St, Back Bay, MA 02116",
-          "grades": "9-12",
-          "capacity": 227.0,
-          "util5": 1.7524,
-          "bes": 0.0,
-          "continuum": 0.0,
-          "enrollment": 415
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.2048,
-      "enrollment": 415
-    },
-    "00350657": {
-      "capacity": 1037.0,
-      "util5": 0.8345,
-      "neighborhood": "Dorchester",
-      "region": 8.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "TechBoston Academy",
-          "address": "9 Peacevale Rd, Dorchester, MA 02124",
-          "grades": "7-12",
-          "capacity": 1037.0,
-          "util5": 0.8345,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 838
-        }
-      ],
-      "level": "Secondary",
-      "nearby": 0.7482,
-      "enrollment": 838
-    },
-    "00350229": {
-      "capacity": 405.0,
-      "util5": 0.917,
-      "neighborhood": "Roxbury",
-      "region": 4.0,
-      "bes": 2.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Tobin K-8 School",
-          "address": "40 Smith St, Roxbury, MA 02120",
-          "grades": "K0-8",
-          "capacity": 405.0,
-          "util5": 0.917,
-          "bes": 2.0,
-          "continuum": 0.0,
-          "enrollment": 324
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6358,
-      "enrollment": 324
-    },
-    "00350370": {
-      "capacity": 577.0,
-      "util5": 0.5858,
-      "neighborhood": "Roxbury",
-      "region": 3.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Trotter Elementary School",
-          "address": "135 Humboldt Ave, Boston, MA 02121",
-          "grades": "K0-6",
-          "capacity": 577.0,
-          "util5": 0.5858,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 371
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6469,
-      "enrollment": 371
-    },
-    "00350181": {
-      "capacity": 297.0,
-      "util5": 0.7279,
-      "neighborhood": "South Boston",
-      "region": 2.0,
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "Tynan Elementary School",
-          "address": "650 E Fourth St, South Boston, MA 02127",
-          "grades": "K0-6",
-          "capacity": 297.0,
-          "util5": 0.7279,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 225
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.2711,
-      "enrollment": 225
-    },
-    "35050405": {
-      "capacity": 743.0,
-      "util5": 0.8447,
-      "neighborhood": "Dorchester",
-      "region": "UP",
-      "bes": 3.0,
-      "continuum": 1.0,
-      "buildings": [
-        {
-          "name": "UP Academy Dorchester",
-          "address": "35 Westville St 02124, Dorchester, MA 02121",
-          "grades": "K1-8",
-          "capacity": 743.0,
-          "util5": 0.8447,
-          "bes": 3.0,
-          "continuum": 1.0,
-          "enrollment": 649
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5686,
-      "enrollment": 649
-    },
-    "00350346": {
-      "capacity": 539.0,
-      "util5": 0.9814,
-      "neighborhood": "Charlestown",
-      "region": 1.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Warren-Prescott K-8 School",
-          "address": "50 School St, Charlestown, MA 02129",
-          "grades": "K0-8",
-          "capacity": 539.0,
-          "util5": 0.9814,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 563
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.8615,
-      "enrollment": 563
-    },
-    "00350374": {
-      "capacity": 159.0,
-      "util5": 2.1849,
-      "neighborhood": "Allston/Brighton",
-      "region": 4.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Winship Elementary School",
-          "address": "54 Dighton St, Brighton, MA 02135",
-          "grades": "K0-6",
-          "capacity": 159.0,
-          "util5": 2.1849,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 347
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.6801,
-      "enrollment": 347
-    },
-    "00350380": {
-      "capacity": 470.0,
-      "util5": 0.9604,
-      "neighborhood": "Mattapan",
-      "region": 5.0,
-      "bes": 1.0,
-      "continuum": 0.0,
-      "buildings": [
-        {
-          "name": "Young Achievers K-6 School",
-          "address": "20 Outlook Rd, Mattapan, MA 02126",
-          "grades": "K0-6",
-          "capacity": 470.0,
-          "util5": 0.9604,
-          "bes": 1.0,
-          "continuum": 0.0,
-          "enrollment": 349
-        }
-      ],
-      "level": "Elementary",
-      "nearby": 0.5244,
-      "enrollment": 349
+ "_about": "Building metrics from Boston Public Schools Long-Term Facilities Planning, Decision-Making Metrics (last updated 11/2/2026), https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data. Keyed by DESE school code. Schools with more than one building are combined: capacity is summed, utilization and Building Experience Score are weighted by building capacity, and continuum of services is 1 if any building provides it. 'nearby' is the share of students living within 1 mile (2 miles for secondary schools), combined across buildings by enrollment; nearby_avg is the enrollment-weighted average for each school level. 'enrollment' is BPS's October snapshot count from the same file, summed across buildings. 'enrollment_rated' counts only students in buildings with a listed capacity, for utilization.",
+ "updated": "2026-11-02",
+ "source_url": "https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data",
+ "schools": {
+  "00350302": {
+   "capacity": 236.0,
+   "util5": 1.0034,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Adams Elementary School",
+     "address": "165 Webster St., East Boston, MA 02128",
+     "grades": "K0-6",
+     "capacity": 236.0,
+     "util5": 1.0034,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 225
     }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5867,
+   "enrollment": 225,
+   "enrollment_rated": 225
   },
-  "nearby_avg": {
-    "Elementary": 0.6122,
-    "Secondary": 0.476,
-    "Elementary/Secondary": 0.5375
+  "00350525": {
+   "capacity": 688.0,
+   "util5": 0.673,
+   "neighborhood": "Dorchester",
+   "region": 8.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Albert Holland School of Technology",
+     "address": "60 Washington St, Dorchester, MA 02121",
+     "grades": "7-12",
+     "capacity": 688.0,
+     "util5": 0.673,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 556
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.8507,
+   "enrollment": 556,
+   "enrollment_rated": 556
+  },
+  "00350066": {
+   "capacity": 80.0,
+   "util5": 1.325,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Alighieri Dante Montessori School",
+     "address": "37 Gove St., East Boston, MA 02128",
+     "grades": "K0-6",
+     "capacity": 80.0,
+     "util5": 1.325,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 104
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.7212,
+   "enrollment": 104,
+   "enrollment_rated": 104
+  },
+  "00350541": {
+   "capacity": 392.0,
+   "util5": 0.5505,
+   "neighborhood": "Hyde Park",
+   "region": 7.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Another Course to College",
+     "address": "612 Metropolitan Avenue., Hyde Park, MA 02136",
+     "grades": "9-12",
+     "capacity": 392.0,
+     "util5": 0.5505,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 91
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.6154,
+   "enrollment": 91,
+   "enrollment_rated": 91
+  },
+  "00350003": {
+   "capacity": 246.0,
+   "util5": 0.6846,
+   "neighborhood": "Allston/Brighton",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Baldwin Early Learning Pilot Academy",
+     "address": "121 Corey Rd., Brighton, MA 02135",
+     "grades": "K0-1",
+     "capacity": 246.0,
+     "util5": 0.6846,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 156
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4872,
+   "enrollment": 156,
+   "enrollment_rated": 156
+  },
+  "00350278": {
+   "capacity": 164.0,
+   "util5": 1.7366,
+   "neighborhood": "Roslindale",
+   "region": 5.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Bates Elementary School",
+     "address": "426 Beech St., Roslindale, MA 02131",
+     "grades": "K0-6",
+     "capacity": 164.0,
+     "util5": 1.7366,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 292
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5377,
+   "enrollment": 292,
+   "enrollment_rated": 292
+  },
+  "00350021": {
+   "capacity": 237.0,
+   "util5": 1.1595,
+   "neighborhood": "West Roxbury",
+   "region": 5.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Beethoven Elementary School",
+     "address": "5125 Washington St., West Roxbury, MA 02132",
+     "grades": "K0-2",
+     "capacity": 237.0,
+     "util5": 1.1595,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 269
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.3457,
+   "enrollment": 269,
+   "enrollment_rated": 269
+  },
+  "00350390": {
+   "capacity": 803.0,
+   "util5": 0.7076,
+   "neighborhood": "South End",
+   "region": 2.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Blackstone Elementary School",
+     "address": "380 Shawmut Ave, South End, MA 02118",
+     "grades": "K0-6",
+     "capacity": 803.0,
+     "util5": 0.7076,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 497
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5533,
+   "enrollment": 497,
+   "enrollment_rated": 497
+  },
+  "00350548": {
+   "capacity": 117.0,
+   "util5": 1.3641,
+   "neighborhood": "Downtown",
+   "region": 7.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston Adult Tech Academy",
+     "address": "20 Church Street, Boston, MA 02116",
+     "grades": "11-12",
+     "capacity": 117.0,
+     "util5": 1.3641,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 101
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.2574,
+   "enrollment": 101,
+   "enrollment_rated": 101
+  },
+  "00350546": {
+   "capacity": 500.0,
+   "util5": 0.9904,
+   "neighborhood": "Fenway/Kenmore",
+   "region": 7.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Boston Arts Academy",
+     "address": "174 Ipswich St, Boston, MA 02215",
+     "grades": "9-12",
+     "capacity": 500.0,
+     "util5": 0.9904,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 499
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.1824,
+   "enrollment": 499,
+   "enrollment_rated": 499
+  },
+  "00350755": {
+   "capacity": 506.0,
+   "util5": 0.4526,
+   "neighborhood": "South Boston",
+   "region": 7.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston Collaborative High School",
+     "address": "215 Dorchester St, South Boston, MA 02127",
+     "grades": "9-12",
+     "capacity": 506.0,
+     "util5": 0.4526,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 191
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.356,
+   "enrollment": 191,
+   "enrollment_rated": 191
+  },
+  "04240505": {
+   "capacity": 240.0,
+   "util5": 1.3075,
+   "neighborhood": "Roxbury",
+   "region": 8.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston Day-Evening Academy",
+     "address": "20 Kearsarge Ave, Roxbury, MA 02119",
+     "grades": "9-12",
+     "capacity": 240.0,
+     "util5": 1.3075,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 306
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.5163,
+   "enrollment": 306,
+   "enrollment_rated": 306
+  },
+  "04110305": {
+   "capacity": 546.0,
+   "util5": 0.8205,
+   "neighborhood": "Allston/Brighton",
+   "region": 7.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston Green Academy",
+     "address": "20 Warren Street, Brighton, MA 02135",
+     "grades": "7-12",
+     "capacity": 546.0,
+     "util5": 0.8205,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 430
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.4698,
+   "enrollment": 430,
+   "enrollment_rated": 430
+  },
+  "00350507": {
+   "capacity": 618.0,
+   "util5": 0.7589,
+   "neighborhood": "Dorchester",
+   "region": 8.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston International Newcomers Academy",
+     "address": "100 Maxwell St, Dorchester, MA 02124",
+     "grades": "9-12",
+     "capacity": 618.0,
+     "util5": 0.7589,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 405
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.5877,
+   "enrollment": 405,
+   "enrollment_rated": 405
+  },
+  "00350545": {
+   "capacity": 1645.0,
+   "util5": 1.0276,
+   "neighborhood": "Roxbury",
+   "region": 8.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston Latin Academy",
+     "address": "205 Townsend St, Boston, MA 02121",
+     "grades": "7-12",
+     "capacity": 1645.0,
+     "util5": 1.0276,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 1652
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.4534,
+   "enrollment": 1652,
+   "enrollment_rated": 1652
+  },
+  "00350560": {
+   "capacity": 2154.0,
+   "util5": 1.1266,
+   "neighborhood": "Fenway/Kenmore",
+   "region": 8.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Boston Latin School",
+     "address": "78 Avenue Louis Pasteur., Boston, MA 02115",
+     "grades": "7-12",
+     "capacity": 2154.0,
+     "util5": 1.1266,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 2454
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.209,
+   "enrollment": 2454,
+   "enrollment_rated": 2454
+  },
+  "00350012": {
+   "capacity": 282.0,
+   "util5": 0.8865,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 6.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Boston Teachers Union K-6 Pilot",
+     "address": "25 Walk Hill St, Jamaica Plain, MA 02130",
+     "grades": "K0-6",
+     "capacity": 282.0,
+     "util5": 0.8865,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 212
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4906,
+   "enrollment": 212,
+   "enrollment_rated": 212
+  },
+  "00350215": {
+   "capacity": 297.0,
+   "util5": 0.9939,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Bradley Elementary School",
+     "address": "110 Beachview Rd, East Boston, MA 02128",
+     "grades": "K0-6",
+     "capacity": 297.0,
+     "util5": 0.9939,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 300
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5133,
+   "enrollment": 300,
+   "enrollment_rated": 300
+  },
+  "00350505": {
+   "capacity": 1095.0,
+   "util5": 0.5405,
+   "neighborhood": "Allston/Brighton",
+   "region": 7.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Brighton High School",
+     "address": "25 Warren St, Brighton, MA 02135",
+     "grades": "7-12",
+     "capacity": 1095.0,
+     "util5": 0.5405,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 516
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.3895,
+   "enrollment": 516,
+   "enrollment_rated": 516
+  },
+  "00350036": {
+   "capacity": 60.0,
+   "util5": 0.68,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": null,
+   "continuum": null,
+   "buildings": [
+    {
+     "name": "Carter School",
+     "address": "396 Northampton St, Boston, MA 02118",
+     "grades": "K0-12",
+     "capacity": 60.0,
+     "util5": 0.68,
+     "bes": null,
+     "continuum": null,
+     "enrollment": 60
+    }
+   ],
+   "level": "Elementary/Secondary",
+   "nearby": 0.35,
+   "enrollment": 60,
+   "enrollment_rated": 60
+  },
+  "00350360": {
+   "capacity": 207.0,
+   "util5": 0.9391,
+   "neighborhood": "Hyde Park",
+   "region": 5.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Channing Elementary School",
+     "address": "35 Sunnyside St, Hyde Park, MA 02136",
+     "grades": "K0-6",
+     "capacity": 207.0,
+     "util5": 0.9391,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 195
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4872,
+   "enrollment": 195,
+   "enrollment_rated": 195
+  },
+  "00350515": {
+   "capacity": 1046.0,
+   "util5": 0.6883,
+   "neighborhood": "Charlestown",
+   "region": 1.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Charlestown High School",
+     "address": "240 Medford St, Charlestown, MA 02129",
+     "grades": "7-12",
+     "capacity": 1046.0,
+     "util5": 0.6883,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 559
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.3792,
+   "enrollment": 559,
+   "enrollment_rated": 559
+  },
+  "00350154": {
+   "capacity": 248.0,
+   "util5": 1.0234,
+   "neighborhood": "Hyde Park",
+   "region": 6.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Chittick Elementary School",
+     "address": "154 Ruskindale Rd, Hyde Park, MA 02136",
+     "grades": "K0-6",
+     "capacity": 248.0,
+     "util5": 1.0234,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 279
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4373,
+   "enrollment": 279,
+   "enrollment_rated": 279
+  },
+  "00350581": {
+   "capacity": 692.0,
+   "util5": 0.4832,
+   "neighborhood": "Dorchester",
+   "region": 8.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Community Academy of Science and Health",
+     "address": "11 Charles St, Dorchester, MA 02122",
+     "grades": "9-12",
+     "capacity": 692.0,
+     "util5": 0.4832,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 185
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.7081,
+   "enrollment": 185,
+   "enrollment_rated": 185
+  },
+  "00350146": {
+   "capacity": 913.0,
+   "util5": 0.5847,
+   "neighborhood": "South Boston",
+   "region": 2.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Condon K-8 School",
+     "address": "200 D St, South Boston, MA 02127",
+     "grades": "K0-8",
+     "capacity": 913.0,
+     "util5": 0.5847,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 454
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6211,
+   "enrollment": 454,
+   "enrollment_rated": 454
+  },
+  "00350122": {
+   "capacity": 160.0,
+   "util5": 1.015,
+   "neighborhood": "Roslindale",
+   "region": 5.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Conley Elementary School",
+     "address": "450 Poplar St, Roslindale, MA 02131",
+     "grades": "K0-6",
+     "capacity": 160.0,
+     "util5": 1.015,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 190
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4526,
+   "enrollment": 190,
+   "enrollment_rated": 190
+  },
+  "00350020": {
+   "capacity": 780.0,
+   "util5": 1.1985,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Curley K-8 School",
+     "address": "40 Pershing Rd, Jamaica Plain, MA 02130",
+     "grades": "K0-8",
+     "capacity": 780.0,
+     "util5": 1.1985,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 939
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5612,
+   "enrollment": 939,
+   "enrollment_rated": 939
+  },
+  "00350074": {
+   "capacity": 600.0,
+   "util5": 0.9417,
+   "neighborhood": "Roxbury",
+   "region": 8.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Dearborn 7-12 STEM Academy",
+     "address": "36 Winthrop St, Roxbury, MA 02119",
+     "grades": "7-12",
+     "capacity": 600.0,
+     "util5": 0.9417,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 578
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.8356,
+   "enrollment": 578,
+   "enrollment_rated": 578
+  },
+  "04070405": {
+   "capacity": 266.0,
+   "util5": 1.0504,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Dudley Street Neighborhood Charter School",
+     "address": "6 Shirley St, Roxbury, MA 02119",
+     "grades": "K1-5",
+     "capacity": 266.0,
+     "util5": 1.0504,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 261
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4406,
+   "enrollment": 261,
+   "enrollment_rated": 261
+  },
+  "00350009": {
+   "capacity": 180.0,
+   "util5": 0.9033,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "East Boston Early Education Center",
+     "address": "135 Gove St, East Boston, MA 02128",
+     "grades": "K0-1",
+     "capacity": 180.0,
+     "util5": 0.9033,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 114
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8246,
+   "enrollment": 114,
+   "enrollment_rated": 114
+  },
+  "00350530": {
+   "capacity": 1234.0,
+   "util5": 0.9947,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "East Boston High School",
+     "address": "86 White St, East Boston, MA 02128",
+     "grades": "7-12",
+     "capacity": 1234.0,
+     "util5": 0.9947,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 1102
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.9129,
+   "enrollment": 1102,
+   "enrollment_rated": 1102
+  },
+  "00350375": {
+   "capacity": 741.0,
+   "util5": 0.6999,
+   "neighborhood": "Allston/Brighton",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Edison Elementary School",
+     "address": "60 Glenmont Rd, Brighton, MA 02135",
+     "grades": "K1-6",
+     "capacity": 741.0,
+     "util5": 0.6999,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 417
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.3981,
+   "enrollment": 417,
+   "enrollment_rated": 417
+  },
+  "00350096": {
+   "capacity": 740.0,
+   "util5": 1.0665,
+   "neighborhood": "Downtown",
+   "region": 1.0,
+   "bes": 2.99,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Eliot K-8 Innovation School - Intermediate",
+     "address": "173 Salem Street, North End, MA 02113",
+     "grades": "2-4",
+     "capacity": 243.0,
+     "util5": 1.07,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 265
+    },
+    {
+     "name": "Eliot K-8 Innovation School - Lower",
+     "address": "16 Charter St, North End, MA 02113",
+     "grades": "K0-1",
+     "capacity": 168.0,
+     "util5": 1.4214,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 255
+    },
+    {
+     "name": "Eliot K-8 Innovation School - Upper",
+     "address": "585 Commercial St, North End, MA 02113",
+     "grades": "5-8",
+     "capacity": 329.0,
+     "util5": 0.8827,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 248
+    }
+   ],
+   "level": "Elementary",
+   "nearby": null,
+   "enrollment": 768,
+   "enrollment_rated": 768
+  },
+  "00350072": {
+   "capacity": 377.0,
+   "util5": 0.9963,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Ellis Elementary School",
+     "address": "302 Walnut Ave, Roxbury, MA 02119",
+     "grades": "K0-6",
+     "capacity": 377.0,
+     "util5": 0.9963,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 394
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.566,
+   "enrollment": 394,
+   "enrollment_rated": 394
+  },
+  "00350008": {
+   "capacity": 227.0,
+   "util5": 0.8238,
+   "neighborhood": "Mattapan",
+   "region": 6.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Ellison-Parks Early Education School",
+     "address": "108 Babson St, Mattapan, MA 02126",
+     "grades": "K0-3",
+     "capacity": 227.0,
+     "util5": 0.8238,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 180
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.3889,
+   "enrollment": 180,
+   "enrollment_rated": 180
+  },
+  "00350535": {
+   "capacity": 965.0,
+   "util5": 0.7061,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 8.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "English High School",
+     "address": "144 McBride St, Jamaica Plain, MA 02130",
+     "grades": "7-12",
+     "capacity": 965.0,
+     "util5": 0.7061,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 642
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.5234,
+   "enrollment": 642,
+   "enrollment_rated": 642
+  },
+  "00350088": {
+   "capacity": 249.0,
+   "util5": 1.1382,
+   "neighborhood": "Dorchester",
+   "region": 2.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Everett Elementary School",
+     "address": "71 Pleasant St, Dorchester, MA 02125",
+     "grades": "K0-6",
+     "capacity": 249.0,
+     "util5": 1.1382,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 288
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6632,
+   "enrollment": 288,
+   "enrollment_rated": 288
+  },
+  "00350540": {
+   "capacity": 408.0,
+   "util5": 0.8975,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 7.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Fenway High School",
+     "address": "67 Alleghany Street, Boston, MA 02120",
+     "grades": "9-12",
+     "capacity": 408.0,
+     "util5": 0.8975,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 369
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.336,
+   "enrollment": 369,
+   "enrollment_rated": 369
+  },
+  "00350326": {
+   "capacity": 414.0,
+   "util5": 0.8232,
+   "neighborhood": "Allston/Brighton",
+   "region": 4.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Gardner Pilot Academy",
+     "address": "30 Athol St, Allston, MA 02134",
+     "grades": "K0-6",
+     "capacity": 414.0,
+     "util5": 0.8232,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 288
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.7049,
+   "enrollment": 288,
+   "enrollment_rated": 288
+  },
+  "00350543": {
+   "capacity": 166.0,
+   "util5": 0.4651,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 8.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Greater Egleston High School",
+     "address": "80 School St, Boston, MA 02119",
+     "grades": "9-12",
+     "capacity": 166.0,
+     "util5": 0.4651,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 76
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.5789,
+   "enrollment": 76,
+   "enrollment_rated": 76
+  },
+  "00350308": {
+   "capacity": 228.0,
+   "util5": 1.6307,
+   "neighborhood": "Dorchester",
+   "region": 3.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Greenwood Sarah K-8 School",
+     "address": "186 Glenway Street, Dorchester, MA 02121",
+     "grades": "K1-8",
+     "capacity": 228.0,
+     "util5": 1.6307,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 378
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6772,
+   "enrollment": 378,
+   "enrollment_rated": 378
+  },
+  "00350135": {
+   "capacity": 238.0,
+   "util5": 0.8655,
+   "neighborhood": "Hyde Park",
+   "region": 6.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Grew Elementary School",
+     "address": "40 Gordon Ave, Hyde Park, MA 02136",
+     "grades": "K0-6",
+     "capacity": 238.0,
+     "util5": 0.8655,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 220
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5182,
+   "enrollment": 220,
+   "enrollment_rated": 220
+  },
+  "00350062": {
+   "capacity": 280.0,
+   "util5": 0.88,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Guild Elementary School",
+     "address": "195 Leyden St, East Boston, MA 02128",
+     "grades": "K0-6",
+     "capacity": 280.0,
+     "util5": 0.88,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 227
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6652,
+   "enrollment": 227,
+   "enrollment_rated": 227
+  },
+  "00350243": {
+   "capacity": 142.0,
+   "util5": 1.1972,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Hale Elementary School",
+     "address": "51 Cedar St, Roxbury, MA 02119",
+     "grades": "K0-6",
+     "capacity": 142.0,
+     "util5": 1.1972,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 174
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8448,
+   "enrollment": 174,
+   "enrollment_rated": 174
+  },
+  "00350077": {
+   "capacity": 398.0,
+   "util5": 0.9141,
+   "neighborhood": "Roslindale",
+   "region": 5.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Haley Pilot School",
+     "address": "570 Amer Legion Hwy, Roslindale, MA 02131",
+     "grades": "K0-6",
+     "capacity": 398.0,
+     "util5": 0.9141,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 338
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4112,
+   "enrollment": 338,
+   "enrollment_rated": 338
+  },
+  "00350200": {
+   "capacity": 450.0,
+   "util5": 0.7453,
+   "neighborhood": "Charlestown",
+   "region": 1.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Harvard-Kent Elementary School",
+     "address": "50 Bunker Hill St, Charlestown, MA 02129",
+     "grades": "K0-6",
+     "capacity": 450.0,
+     "util5": 0.7453,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 330
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8,
+   "enrollment": 330,
+   "enrollment_rated": 330
+  },
+  "00350010": {
+   "capacity": 212.0,
+   "util5": 0.8906,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Haynes Early Education Center",
+     "address": "263 Blue Hill Ave, Roxbury, MA 02119",
+     "grades": "K0-1",
+     "capacity": 212.0,
+     "util5": 0.8906,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 181
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.7017,
+   "enrollment": 181,
+   "enrollment_rated": 181
+  },
+  "00350266": {
+   "capacity": 160.0,
+   "util5": 1.2225,
+   "neighborhood": "Dorchester",
+   "region": 6.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Henderson K-12 Inclusion School Lower",
+     "address": "1669 Dorchester Ave, Dorchester, MA 02122",
+     "grades": "K0-1",
+     "capacity": 160.0,
+     "util5": 1.2225,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 187
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6952,
+   "enrollment": 187,
+   "enrollment_rated": 187
+  },
+  "00350426": {
+   "capacity": 640.0,
+   "util5": 0.9234,
+   "neighborhood": "Dorchester",
+   "region": 6.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Henderson K-12 Inclusion School Upper",
+     "address": "18 Croftland Ave, Dorchester, MA 02124",
+     "grades": "2-12",
+     "capacity": 640.0,
+     "util5": 0.9234,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 396
+    }
+   ],
+   "level": "Elementary/Secondary",
+   "nearby": 0.5732,
+   "enrollment": 396,
+   "enrollment_rated": 396
+  },
+  "00350153": {
+   "capacity": 587.0,
+   "util5": 0.7588,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Hennigan Elementary School",
+     "address": "200 Heath St, Jamaica Plain, MA 02130",
+     "grades": "K0-6",
+     "capacity": 587.0,
+     "util5": 0.7588,
+     "bes": 2.0,
+     "continuum": 1.0,
+     "enrollment": 349
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5587,
+   "enrollment": 349,
+   "enrollment_rated": 349
+  },
+  "00350691": {
+   "capacity": 398.0,
+   "util5": 0.9487,
+   "neighborhood": "Roxbury",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Hernandez Elementary School",
+     "address": "61 School St, Roxbury, MA 02119",
+     "grades": "K1-6",
+     "capacity": 398.0,
+     "util5": 0.9487,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 345
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.3217,
+   "enrollment": 345,
+   "enrollment_rated": 345
+  },
+  "00350015": {
+   "capacity": 96.0,
+   "util5": 1.5646,
+   "neighborhood": "Roxbury",
+   "region": 4.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Higginson Inclusion K0-2 School",
+     "address": "160 Harrishof Street, Roxbury, MA 02119",
+     "grades": "K0-2",
+     "capacity": 96.0,
+     "util5": 1.5646,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 153
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.732,
+   "enrollment": 153,
+   "enrollment_rated": 153
+  },
+  "00350377": {
+   "capacity": 316.0,
+   "util5": 0.6772,
+   "neighborhood": "Roxbury",
+   "region": 4.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Higginson-Lewis 3-8 School",
+     "address": "131 Walnut Ave, Roxbury, MA 02119",
+     "grades": "3-8",
+     "capacity": 316.0,
+     "util5": 0.6772,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 255
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.7765,
+   "enrollment": 255,
+   "enrollment_rated": 255
+  },
+  "00350167": {
+   "capacity": 627.0,
+   "util5": 0.9758,
+   "neighborhood": "Dorchester",
+   "region": 3.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Holland Elementary School",
+     "address": "85 Olney St, Dorchester, MA 02121",
+     "grades": "K1-6",
+     "capacity": 627.0,
+     "util5": 0.9758,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 571
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.7461,
+   "enrollment": 571,
+   "enrollment_rated": 571
+  },
+  "00350138": {
+   "capacity": 329.0,
+   "util5": 0.8863,
+   "neighborhood": "Dorchester",
+   "region": 2.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Holmes Elementary School",
+     "address": "40 School St, Dorchester, MA 02124",
+     "grades": "K0-6",
+     "capacity": 329.0,
+     "util5": 0.8863,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 297
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.697,
+   "enrollment": 297,
+   "enrollment_rated": 297
+  },
+  "00350750": {
+   "capacity": 365.0,
+   "util5": 0.2099,
+   "neighborhood": "Charlestown",
+   "region": 4.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Horace Mann School for the Deaf Hard of Hearing (Shared with Warren Prescott)",
+     "address": "28 Walker Street, Boston, MA 02129",
+     "grades": "K0-12",
+     "capacity": 365.0,
+     "util5": 0.2099,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 84
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.0476,
+   "enrollment": 84,
+   "enrollment_rated": 84
+  },
+  "00350182": {
+   "capacity": 408.0,
+   "util5": 0.8422,
+   "neighborhood": "South End",
+   "region": 2.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Hurley K-8 School",
+     "address": "70 Worcester St, South End, MA 02118",
+     "grades": "K0-8",
+     "capacity": 408.0,
+     "util5": 0.8422,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 332
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6596,
+   "enrollment": 332,
+   "enrollment_rated": 332
+  },
+  "00350565": {
+   "capacity": 650.0,
+   "util5": 0.8588,
+   "neighborhood": "Downtown",
+   "region": 7.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Josiah Quincy Upper School",
+     "address": "900 Washington Street, Boston, MA 02116",
+     "grades": "6-12",
+     "capacity": 650.0,
+     "util5": 0.8588,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 576
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.6076,
+   "enrollment": 576,
+   "enrollment_rated": 576
+  },
+  "04520505": {
+   "capacity": 227.0,
+   "util5": 1.212,
+   "neighborhood": "Roxbury",
+   "region": 7.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Kennedy Academy for Health Careers (12)",
+     "address": "384 Warren St, Roxbury, MA 02119",
+     "grades": "11-12",
+     "capacity": null,
+     "util5": null,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 77
+    },
+    {
+     "name": "Kennedy Academy for Health Careers (9-11)",
+     "address": "152 Arlington Street, Boston, MA 02116",
+     "grades": "9-10",
+     "capacity": 227.0,
+     "util5": 1.212,
+     "bes": null,
+     "continuum": null,
+     "enrollment": 432
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.3202,
+   "enrollment": 509,
+   "enrollment_rated": 432
+  },
+  "00350166": {
+   "capacity": 403.0,
+   "util5": 0.9469,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Kennedy John F Elementary School",
+     "address": "7 Bolster St, Jamaica Plain, MA 02130",
+     "grades": "K0-6",
+     "capacity": 403.0,
+     "util5": 0.9469,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 361
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6094,
+   "enrollment": 361,
+   "enrollment_rated": 361
+  },
+  "00350264": {
+   "capacity": 186.0,
+   "util5": 1.4978,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Kennedy Patrick J Elementary School",
+     "address": "343 Saratoga St, East Boston, MA 02128",
+     "grades": "K0-6",
+     "capacity": 186.0,
+     "util5": 1.4978,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 296
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.9054,
+   "enrollment": 296,
+   "enrollment_rated": 296
+  },
+  "00350328": {
+   "capacity": 193.0,
+   "util5": 1.7016,
+   "neighborhood": "Dorchester",
+   "region": 6.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Kenny Elementary School",
+     "address": "19 Oakton Ave, Dorchester, MA 02122",
+     "grades": "K0-6",
+     "capacity": 193.0,
+     "util5": 1.7016,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 326
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5245,
+   "enrollment": 326,
+   "enrollment_rated": 326
+  },
+  "00350190": {
+   "capacity": 357.0,
+   "util5": 1.1076,
+   "neighborhood": "West Roxbury",
+   "region": 5.0,
+   "bes": 2.52,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Kilmer K-8 School (4-8)",
+     "address": "140 Russett Rd, West Roxbury, MA 02132",
+     "grades": "4-8",
+     "capacity": 187.0,
+     "util5": 0.9957,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 200
+    },
+    {
+     "name": "Kilmer K-8 School (K-3)",
+     "address": "35 Baker St, West Roxbury, MA 02132",
+     "grades": "K0-3",
+     "capacity": 170.0,
+     "util5": 1.2306,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 209
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4205,
+   "enrollment": 409,
+   "enrollment_rated": 409
+  },
+  "00350376": {
+   "capacity": 437.0,
+   "util5": 1.0558,
+   "neighborhood": "Dorchester",
+   "region": 3.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "King School",
+     "address": "77 Lawrence Ave, Dorchester, MA 02121",
+     "grades": "K0-6",
+     "capacity": 437.0,
+     "util5": 1.0558,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 464
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.7069,
+   "enrollment": 464,
+   "enrollment_rated": 464
+  },
+  "00350001": {
+   "capacity": 167.0,
+   "util5": 1.079,
+   "neighborhood": "Dorchester",
+   "region": 6.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Lee Academy",
+     "address": "25 Dunbar Av, Dorchester, MA 02124",
+     "grades": "K0-3",
+     "capacity": 167.0,
+     "util5": 1.079,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 105
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5619,
+   "enrollment": 105,
+   "enrollment_rated": 105
+  },
+  "00350183": {
+   "capacity": 651.0,
+   "util5": 0.8618,
+   "neighborhood": "Dorchester",
+   "region": 6.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Lee K-8 School",
+     "address": "155 Talbot Ave, Dorchester, MA 02124",
+     "grades": "K0-8",
+     "capacity": 651.0,
+     "util5": 0.8618,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 574
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.73,
+   "enrollment": 574,
+   "enrollment_rated": 574
+  },
+  "00350262": {
+   "capacity": 418.0,
+   "util5": 1.2962,
+   "neighborhood": "West Roxbury",
+   "region": 5.0,
+   "bes": 2.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Lyndon K-8 School",
+     "address": "20 Mt Vernon St, West Roxbury, MA 02132",
+     "grades": "K0-8",
+     "capacity": 418.0,
+     "util5": 1.2962,
+     "bes": 2.0,
+     "continuum": 1.0,
+     "enrollment": 549
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6521,
+   "enrollment": 549,
+   "enrollment_rated": 549
+  },
+  "00350004": {
+   "capacity": 108.0,
+   "util5": 1.1685,
+   "neighborhood": "Allston/Brighton",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Lyon K-6 School",
+     "address": "50 Beechcroft St, Brighton, MA 02135",
+     "grades": "K0; K2-6",
+     "capacity": 108.0,
+     "util5": 1.1685,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 133
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6015,
+   "enrollment": 133,
+   "enrollment_rated": 133
+  },
+  "00350537": {
+   "capacity": 1348.0,
+   "util5": 0.7757,
+   "neighborhood": "Roxbury",
+   "region": 8.0,
+   "bes": 2.0,
+   "continuum": null,
+   "buildings": [
+    {
+     "name": "Madison Park Technical Vocational High School",
+     "address": "75 Malcolm X Blvd, Roxbury, MA 02120",
+     "grades": "9-12",
+     "capacity": 1348.0,
+     "util5": 0.7757,
+     "bes": 2.0,
+     "continuum": null,
+     "enrollment": 919
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.4625,
+   "enrollment": 919,
+   "enrollment_rated": 919
+  },
+  "00350184": {
+   "capacity": 174.0,
+   "util5": 0.9161,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 5.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Manning Elementary School",
+     "address": "130 Louders Lane, Jamaica Plain, MA 02130",
+     "grades": "K0-6",
+     "capacity": 174.0,
+     "util5": 0.9161,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 157
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.3694,
+   "enrollment": 157,
+   "enrollment_rated": 157
+  },
+  "00350549": {
+   "capacity": null,
+   "util5": null,
+   "neighborhood": "Mission Hill/Jamaica Plain",
+   "region": 7.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Margarita Muñiz Academy",
+     "address": "20 Child St, Jamaica Plain, MA 02130",
+     "grades": "7-12",
+     "capacity": null,
+     "util5": 1.0765,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 455
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.4725,
+   "enrollment": 455,
+   "enrollment_rated": null
+  },
+  "00350656": {
+   "capacity": 492.0,
+   "util5": 1.2102,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Mario Umana Academy",
+     "address": "312 Border St, East Boston, MA 02128",
+     "grades": "K0-8",
+     "capacity": 492.0,
+     "util5": 1.2102,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 524
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8454,
+   "enrollment": 524,
+   "enrollment_rated": 524
+  },
+  "00350304": {
+   "capacity": 215.0,
+   "util5": 0.9684,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Mason Elementary School",
+     "address": "150 Norfolk Ave, Roxbury, MA 02119",
+     "grades": "K0-5",
+     "capacity": 215.0,
+     "util5": 0.9684,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 224
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5714,
+   "enrollment": 224,
+   "enrollment_rated": 224
+  },
+  "00350227": {
+   "capacity": 430.0,
+   "util5": 1.1158,
+   "neighborhood": "Dorchester",
+   "region": 2.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Mather Elementary School",
+     "address": "24 Parish St, Dorchester, MA 02122",
+     "grades": "K0-6",
+     "capacity": 430.0,
+     "util5": 1.1158,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 501
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6747,
+   "enrollment": 501,
+   "enrollment_rated": 501
+  },
+  "00350016": {
+   "capacity": 668.0,
+   "util5": 0.829,
+   "neighborhood": "Mattapan",
+   "region": 6.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Mattahunt Elementary School",
+     "address": "123 Alabama St, Mattapan, MA 02126",
+     "grades": "K0-6",
+     "capacity": 668.0,
+     "util5": 0.829,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 603
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.403,
+   "enrollment": 603,
+   "enrollment_rated": 603
+  },
+  "00350080": {
+   "capacity": 614.0,
+   "util5": 1.015,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "McKay K-8 School",
+     "address": "122 Cottage St, East Boston, MA 02128",
+     "grades": "K0-8",
+     "capacity": 614.0,
+     "util5": 1.015,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 523
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8241,
+   "enrollment": 523,
+   "enrollment_rated": 523
+  },
+  "00350363": {
+   "capacity": 236.0,
+   "util5": 0.1008,
+   "neighborhood": "South End",
+   "region": 7.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Melvin H. King South End Academy",
+     "address": "90 Warren Ave, Back Bay, MA 02116",
+     "grades": "5-12",
+     "capacity": 236.0,
+     "util5": 0.1008,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 11
+    }
+   ],
+   "level": "Elementary/Secondary",
+   "nearby": 0.2727,
+   "enrollment": 11,
+   "enrollment_rated": 11
+  },
+  "00350100": {
+   "capacity": 185.0,
+   "util5": 1.693,
+   "neighborhood": "Roxbury",
+   "region": 4.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Mendell Elementary School",
+     "address": "164 School St, Roxbury, MA 02119",
+     "grades": "K0-6",
+     "capacity": 185.0,
+     "util5": 1.693,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 319
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6614,
+   "enrollment": 319,
+   "enrollment_rated": 319
+  },
+  "00350378": {
+   "capacity": 734.0,
+   "util5": 0.8019,
+   "neighborhood": "Mattapan",
+   "region": 6.0,
+   "bes": 2.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Mildred Avenue K-8 School",
+     "address": "5 Mildred Ave, Mattapan, MA 02126",
+     "grades": "K0-8",
+     "capacity": 734.0,
+     "util5": 0.8019,
+     "bes": 2.0,
+     "continuum": 1.0,
+     "enrollment": 554
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6986,
+   "enrollment": 554,
+   "enrollment_rated": 554
+  },
+  "00350237": {
+   "capacity": 130.0,
+   "util5": 1.26,
+   "neighborhood": "Roslindale",
+   "region": 6.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Mozart Elementary School",
+     "address": "236 Beech St, Roslindale, MA 02131",
+     "grades": "K0-6",
+     "capacity": 130.0,
+     "util5": 1.26,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 154
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.526,
+   "enrollment": 154,
+   "enrollment_rated": 154
+  },
+  "00350240": {
+   "capacity": 928.0,
+   "util5": 0.905,
+   "neighborhood": "Dorchester",
+   "region": 3.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Murphy K-8 School",
+     "address": "1 Worrell St, Dorchester, MA 02122",
+     "grades": "K0-8",
+     "capacity": 928.0,
+     "util5": 0.905,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 813
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6408,
+   "enrollment": 813,
+   "enrollment_rated": 813
+  },
+  "00350542": {
+   "capacity": 948.0,
+   "util5": 0.7447,
+   "neighborhood": "Hyde Park",
+   "region": 7.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "New Mission High School",
+     "address": "655 Metropolitan Avenue, Hyde Park, MA 02136",
+     "grades": "7-12",
+     "capacity": 948.0,
+     "util5": 0.7447,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 773
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.5563,
+   "enrollment": 773,
+   "enrollment_rated": 773
+  },
+  "00350575": {
+   "capacity": 1484.0,
+   "util5": 1.0345,
+   "neighborhood": "Roxbury",
+   "region": 8.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "O'Bryant School of Math & Science",
+     "address": "55 Malcolm X Blvd, Roxbury, MA 02120",
+     "grades": "7-12",
+     "capacity": 1484.0,
+     "util5": 1.0345,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 1513
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.3371,
+   "enrollment": 1513,
+   "enrollment_rated": 1513
+  },
+  "00350141": {
+   "capacity": 174.0,
+   "util5": 1.4897,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 3.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "O'Donnell Elementary School",
+     "address": "33 Trenton St, East Boston, MA 02128",
+     "grades": "K1-6",
+     "capacity": 174.0,
+     "util5": 1.4897,
+     "bes": 3.0,
+     "continuum": 0.0,
+     "enrollment": 228
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8596,
+   "enrollment": 228,
+   "enrollment_rated": 228
+  },
+  "00350258": {
+   "capacity": 540.0,
+   "util5": 0.8533,
+   "neighborhood": "West Roxbury",
+   "region": 5.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Ohrenberger School (3-8)",
+     "address": "175 W Boundary Rd, West Roxbury, MA 02132",
+     "grades": "3-8",
+     "capacity": 540.0,
+     "util5": 0.8533,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 447
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.3691,
+   "enrollment": 447,
+   "enrollment_rated": 447
+  },
+  "00350257": {
+   "capacity": 944.0,
+   "util5": 0.7428,
+   "neighborhood": "Roxbury",
+   "region": 2.0,
+   "bes": 4.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Orchard Gardens K-8 School",
+     "address": "906 Albany St, Roxbury, MA 02119",
+     "grades": "K0-8",
+     "capacity": 944.0,
+     "util5": 0.7428,
+     "bes": 4.0,
+     "continuum": 1.0,
+     "enrollment": 691
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6556,
+   "enrollment": 691,
+   "enrollment_rated": 691
+  },
+  "00350156": {
+   "capacity": 333.0,
+   "util5": 1.2336,
+   "neighborhood": "East Boston",
+   "region": 1.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Otis Elementary School",
+     "address": "218 Marion St, East Boston, MA 02128",
+     "grades": "K1-6",
+     "capacity": 333.0,
+     "util5": 1.2336,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 399
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8722,
+   "enrollment": 399,
+   "enrollment_rated": 399
+  },
+  "00350231": {
+   "capacity": 204.0,
+   "util5": 0.8627,
+   "neighborhood": "South Boston",
+   "region": 2.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Perkins Elementary School",
+     "address": "50 Rev Burke St, South Boston, MA 02127",
+     "grades": "K0-6",
+     "capacity": 204.0,
+     "util5": 0.8627,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 198
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.4192,
+   "enrollment": 198,
+   "enrollment_rated": 198
+  },
+  "00350255": {
+   "capacity": 169.0,
+   "util5": 1.2402,
+   "neighborhood": "South Boston",
+   "region": 2.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Perry Elementary School",
+     "address": "745 E Seventh St, South Boston, MA 02127",
+     "grades": "K0-6",
+     "capacity": 169.0,
+     "util5": 1.2402,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 240
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5083,
+   "enrollment": 240,
+   "enrollment_rated": 240
+  },
+  "00350286": {
+   "capacity": 785.0,
+   "util5": 0.9371,
+   "neighborhood": "Downtown",
+   "region": 2.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Quincy Elementary School",
+     "address": "885 Washington St, Boston, MA 02111",
+     "grades": "K0-5",
+     "capacity": 785.0,
+     "util5": 0.9371,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 739
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6035,
+   "enrollment": 739,
+   "enrollment_rated": 739
+  },
+  "00350116": {
+   "capacity": 354.0,
+   "util5": 1.013,
+   "neighborhood": "Hyde Park",
+   "region": 6.0,
+   "bes": 1.53,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Roosevelt K-8 School (2-8)",
+     "address": "95 Needham Rd, Hyde Park, MA 02136",
+     "grades": "2-8",
+     "capacity": 260.0,
+     "util5": 0.96,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 253
+    },
+    {
+     "name": "Roosevelt K-8 School (K1-1)",
+     "address": "30 Millstone Rd, Hyde Park, MA 02136",
+     "grades": "K0-1",
+     "capacity": 94.0,
+     "util5": 1.1596,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 98
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6382,
+   "enrollment": 351,
+   "enrollment_rated": 351
+  },
+  "00350366": {
+   "capacity": 415.0,
+   "util5": 0.8429,
+   "neighborhood": "Dorchester",
+   "region": 2.0,
+   "bes": 1.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Russell Elementary School",
+     "address": "750 Columbia Rd, Dorchester, MA 02125",
+     "grades": "K0-6",
+     "capacity": 415.0,
+     "util5": 0.8429,
+     "bes": 1.0,
+     "continuum": 1.0,
+     "enrollment": 335
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6806,
+   "enrollment": 335,
+   "enrollment_rated": 335
+  },
+  "00350558": {
+   "capacity": 556.0,
+   "util5": 0.9338,
+   "neighborhood": "Dorchester",
+   "region": 7.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Ruth Batson Academy",
+     "address": "315 Mt Vernon St, Dorchester, MA 02125",
+     "grades": "7-12",
+     "capacity": 556.0,
+     "util5": 0.9338,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 570
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.5421,
+   "enrollment": 570,
+   "enrollment_rated": 570
+  },
+  "00350017": {
+   "capacity": 755.0,
+   "util5": 0.9146,
+   "neighborhood": "Roslindale",
+   "region": 5.0,
+   "bes": null,
+   "continuum": null,
+   "buildings": [
+    {
+     "name": "Sarah Roberts Elementary School",
+     "address": "105 Cummins Hwy, Roslindale, MA 02131",
+     "grades": "K0-6",
+     "capacity": 755.0,
+     "util5": 0.9146,
+     "bes": null,
+     "continuum": null,
+     "enrollment": 693
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6638,
+   "enrollment": 693,
+   "enrollment_rated": 693
+  },
+  "00350014": {
+   "capacity": 616.0,
+   "util5": 0.8185,
+   "neighborhood": "Mattapan",
+   "region": 6.0,
+   "bes": 1.64,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Shaw-Taylor Elementary (2-6)",
+     "address": "1060 Morton St, Mattapan, MA 02126",
+     "grades": "2-6",
+     "capacity": 397.0,
+     "util5": 0.8065,
+     "bes": 2.0,
+     "continuum": 1.0,
+     "enrollment": 269
+    },
+    {
+     "name": "Shaw-Taylor Elementary (K0-1)",
+     "address": "429 Norfolk St, Dorchester, MA 02124",
+     "grades": "K0-1",
+     "capacity": 219.0,
+     "util5": 0.8402,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 156
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5529,
+   "enrollment": 425,
+   "enrollment_rated": 425
+  },
+  "00350690": {
+   "capacity": 227.0,
+   "util5": 1.7524,
+   "neighborhood": "Back Bay/Beacon Hill",
+   "region": 7.0,
+   "bes": 0.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Snowden International High School",
+     "address": "140 Clarendon St, Back Bay, MA 02116",
+     "grades": "9-12",
+     "capacity": 227.0,
+     "util5": 1.7524,
+     "bes": 0.0,
+     "continuum": 0.0,
+     "enrollment": 415
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.2048,
+   "enrollment": 415,
+   "enrollment_rated": 415
+  },
+  "00350657": {
+   "capacity": 1037.0,
+   "util5": 0.8345,
+   "neighborhood": "Dorchester",
+   "region": 8.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "TechBoston Academy",
+     "address": "9 Peacevale Rd, Dorchester, MA 02124",
+     "grades": "7-12",
+     "capacity": 1037.0,
+     "util5": 0.8345,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 838
+    }
+   ],
+   "level": "Secondary",
+   "nearby": 0.7482,
+   "enrollment": 838,
+   "enrollment_rated": 838
+  },
+  "00350229": {
+   "capacity": 405.0,
+   "util5": 0.917,
+   "neighborhood": "Roxbury",
+   "region": 4.0,
+   "bes": 2.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Tobin K-8 School",
+     "address": "40 Smith St, Roxbury, MA 02120",
+     "grades": "K0-8",
+     "capacity": 405.0,
+     "util5": 0.917,
+     "bes": 2.0,
+     "continuum": 0.0,
+     "enrollment": 324
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6358,
+   "enrollment": 324,
+   "enrollment_rated": 324
+  },
+  "00350370": {
+   "capacity": 577.0,
+   "util5": 0.5858,
+   "neighborhood": "Roxbury",
+   "region": 3.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Trotter Elementary School",
+     "address": "135 Humboldt Ave, Boston, MA 02121",
+     "grades": "K0-6",
+     "capacity": 577.0,
+     "util5": 0.5858,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 371
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6469,
+   "enrollment": 371,
+   "enrollment_rated": 371
+  },
+  "00350181": {
+   "capacity": 297.0,
+   "util5": 0.7279,
+   "neighborhood": "South Boston",
+   "region": 2.0,
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "Tynan Elementary School",
+     "address": "650 E Fourth St, South Boston, MA 02127",
+     "grades": "K0-6",
+     "capacity": 297.0,
+     "util5": 0.7279,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 225
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.2711,
+   "enrollment": 225,
+   "enrollment_rated": 225
+  },
+  "35050405": {
+   "capacity": 743.0,
+   "util5": 0.8447,
+   "neighborhood": "Dorchester",
+   "region": "UP",
+   "bes": 3.0,
+   "continuum": 1.0,
+   "buildings": [
+    {
+     "name": "UP Academy Dorchester",
+     "address": "35 Westville St 02124, Dorchester, MA 02121",
+     "grades": "K1-8",
+     "capacity": 743.0,
+     "util5": 0.8447,
+     "bes": 3.0,
+     "continuum": 1.0,
+     "enrollment": 649
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5686,
+   "enrollment": 649,
+   "enrollment_rated": 649
+  },
+  "00350346": {
+   "capacity": 539.0,
+   "util5": 0.9814,
+   "neighborhood": "Charlestown",
+   "region": 1.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Warren-Prescott K-8 School",
+     "address": "50 School St, Charlestown, MA 02129",
+     "grades": "K0-8",
+     "capacity": 539.0,
+     "util5": 0.9814,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 563
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.8615,
+   "enrollment": 563,
+   "enrollment_rated": 563
+  },
+  "00350374": {
+   "capacity": 159.0,
+   "util5": 2.1849,
+   "neighborhood": "Allston/Brighton",
+   "region": 4.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Winship Elementary School",
+     "address": "54 Dighton St, Brighton, MA 02135",
+     "grades": "K0-6",
+     "capacity": 159.0,
+     "util5": 2.1849,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 347
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.6801,
+   "enrollment": 347,
+   "enrollment_rated": 347
+  },
+  "00350380": {
+   "capacity": 470.0,
+   "util5": 0.9604,
+   "neighborhood": "Mattapan",
+   "region": 5.0,
+   "bes": 1.0,
+   "continuum": 0.0,
+   "buildings": [
+    {
+     "name": "Young Achievers K-6 School",
+     "address": "20 Outlook Rd, Mattapan, MA 02126",
+     "grades": "K0-6",
+     "capacity": 470.0,
+     "util5": 0.9604,
+     "bes": 1.0,
+     "continuum": 0.0,
+     "enrollment": 349
+    }
+   ],
+   "level": "Elementary",
+   "nearby": 0.5244,
+   "enrollment": 349,
+   "enrollment_rated": 349
   }
+ },
+ "nearby_avg": {
+  "Elementary": 0.6122,
+  "Secondary": 0.476,
+  "Elementary/Secondary": 0.5375
+ }
 }
