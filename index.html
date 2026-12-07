@@ -3,21 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boston Public Schools Enrollment Trends</title>
-  <meta name="description" content="An interactive look at three decades of Boston Public Schools enrollment, by grade, student group and school, built on Massachusetts DESE open data.">
+  <title>Do Boston’s school buildings fit their students? · BPS Enrollment &amp; Facilities Explorer</title>
+  <meta name="description" content="An interactive look at seats versus students in every Boston Public Schools building, with three decades of enrollment trends. Built on BPS facilities planning data and Massachusetts DESE open data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jpcancilla.github.io/bps-enrollment/">
+  <meta property="og:title" content="Do Boston’s school buildings fit their students?">
+  <meta property="og:description" content="BPS has about 50,100 seats for 43,600 students, but the seats aren’t where the students are. An interactive look at every school building, by John Cancilla.">
+  <meta property="og:image" content="https://jpcancilla.github.io/bps-enrollment/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="John Cancilla">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">Boston Public Schools · Enrollment Trends</p>
-      <h1 id="headline">Boston Public Schools enrollment</h1>
+      <p class="eyebrow">Boston Public Schools · Enrollment &amp; Facilities</p>
+      <h1 id="headline">Do Boston’s school buildings fit their students?</h1>
       <p class="lede" id="lede">Loading…</p>
+      <p class="hero-by">An analysis by John Cancilla · <a href="https://www.linkedin.com/in/john-cancilla/" rel="noopener">LinkedIn</a></p>
+      <nav class="hero-nav" aria-label="Sections"><a href="#explorer">School explorer</a><a href="#trends">Enrollment trends</a><a href="#about">About the data</a></nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+    <section class="card" id="explorer" aria-labelledby="t-schools">
+      <h2 id="t-schools">School explorer: do buildings fit their students?</h2>
+      <p class="sub">Seats versus students in every open BPS school, including in-district charters, today and if each school’s recent enrollment trend continues three more years. Select a school to see its profile.</p>
+      <div id="school-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
+      <div id="exp-body" hidden>
+        <div class="kpis exp-kpis" id="exp-kpis" aria-live="polite"></div>
+        <p class="exp-line" id="exp-line"></p>
+        <div class="controls">
+          <input type="search" id="school-search" placeholder="Search schools…" aria-label="Search schools">
+        </div>
+        <p class="filter-hint">Select one or more options in each row.</p>
+        <div class="filter-row"><span class="filter-label">Serves</span><div class="chips" id="level-chips" role="group" aria-label="Filter by grade band served"></div></div>
+        <div class="filter-row"><span class="filter-label">Full now</span><div class="chips" id="util-chips" role="group" aria-label="Filter by how full the building is now"></div></div>
+        <div class="filter-row"><span class="filter-label">Type</span><div class="chips" id="type-chips" role="group" aria-label="Filter by school type"></div></div>
+        <div class="table-scroll schools-scroll">
+          <table id="t-schools-table" class="schools">
+            <thead>
+              <tr>
+                <th scope="col" data-sort="name">School</th>
+                <th scope="col" data-sort="gradeSort">Grades</th>
+                <th scope="col" data-sort="latest" class="num" title="BPS’s October enrollment count, from its facilities planning file">Students</th>
+                <th scope="col" data-sort="capacity" class="num">Seats</th>
+                <th scope="col" data-sort="now" class="bar-col" aria-sort="descending" title="BPS’s fall 2026 enrollment count ÷ building capacity">Fall 2026 Utilization</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="util-legend" aria-hidden="true">
+          <span><i class="sw u-under"></i>Under 60%</span>
+          <span><i class="sw u-mid"></i>60–100%</span>
+          <span><i class="sw u-over"></i>Over 100%</span>
+          <span><i class="tick"></i>100% of capacity (bars run to 150%)</span>
+        </div>
+        <p class="note" id="exp-foot"></p>
+        <div id="school-detail" class="detail" hidden>
+          <div class="detail-head">
+            <div>
+              <h3 id="detail-name"></h3>
+              <p class="sub" id="detail-sub"></p>
+            </div>
+            <button type="button" id="detail-close" class="link">Close</button>
+          </div>
+          <div class="detail-grid">
+            <div class="tiles" id="detail-tiles"></div>
+            <div>
+              <h4>Enrollment, last 5 years (state counts)</h4>
+              <div class="chart small"><canvas id="c-school" role="img" aria-label="Line chart of this school's total enrollment, students with disabilities and English learners over the last five years"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-intro" id="trends">
+      <h2>Why it’s happening: three decades of enrollment decline</h2>
+      <p class="sub">Statewide records show where BPS has lost students and who is still enrolled. These charts use the state’s October 1 counts through 2025–26.</p>
+    </div>
 
     <section class="card" aria-labelledby="t-trend">
       <div class="card-head">
@@ -51,62 +121,8 @@
       <p class="note">Break in definitions: the state changed how it counts English learners in 2011, so earlier years are not shown here.</p>
     </section>
 
-    <section class="card" aria-labelledby="t-schools">
-      <h2 id="t-schools">School explorer: do buildings fit their students?</h2>
-      <p class="sub">Seats versus students in every open BPS school, including in-district charters, today and if each school’s recent enrollment trend continues three more years. Select a school to see its profile.</p>
-      <div id="school-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
-      <div id="exp-body" hidden>
-        <div class="kpis exp-kpis" id="exp-kpis" aria-live="polite"></div>
-        <p class="exp-line" id="exp-line"></p>
-        <div class="controls">
-          <input type="search" id="school-search" placeholder="Search schools…" aria-label="Search schools">
-        </div>
-        <p class="filter-hint">Select one or more options in each row.</p>
-        <div class="filter-row"><span class="filter-label">Serves</span><div class="chips" id="level-chips" role="group" aria-label="Filter by grade band served"></div></div>
-        <div class="filter-row"><span class="filter-label">Full now</span><div class="chips" id="util-chips" role="group" aria-label="Filter by how full the building is now"></div></div>
-        <div class="filter-row"><span class="filter-label">Type</span><div class="chips" id="type-chips" role="group" aria-label="Filter by school type"></div></div>
-        <div class="table-scroll schools-scroll">
-          <table id="t-schools-table" class="schools">
-            <thead>
-              <tr>
-                <th scope="col" data-sort="name">School</th>
-                <th scope="col" data-sort="gradeSort">Grades</th>
-                <th scope="col" data-sort="latest" class="num" title="BPS’s October enrollment count, from its facilities planning file">Students</th>
-                <th scope="col" data-sort="capacity" class="num">Seats</th>
-                <th scope="col" data-sort="now" class="bar-col" aria-sort="descending" title="BPS’s October enrollment count ÷ building capacity">Full now</th>
-                <th scope="col" data-sort="projUtil" class="bar-col" id="th-proj" title="Projected enrollment ÷ capacity, if the school’s recent trend continues">Projected</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <div class="util-legend" aria-hidden="true">
-          <span><i class="sw u-under"></i>Under 60%</span>
-          <span><i class="sw u-mid"></i>60–100%</span>
-          <span><i class="sw u-over"></i>Over 100%</span>
-          <span><i class="tick"></i>100% of capacity (bars run to 150%)</span>
-        </div>
-        <p class="note" id="exp-foot"></p>
-        <div id="school-detail" class="detail" hidden>
-          <div class="detail-head">
-            <div>
-              <h3 id="detail-name"></h3>
-              <p class="sub" id="detail-sub"></p>
-            </div>
-            <button type="button" id="detail-close" class="link">Close</button>
-          </div>
-          <div class="detail-grid">
-            <div class="tiles" id="detail-tiles"></div>
-            <div>
-              <h4>Enrollment, last 5 years (state counts)</h4>
-              <div class="chart small"><canvas id="c-school" role="img" aria-label="Line chart of this school's total enrollment, students with disabilities and English learners over the last five years"></canvas></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="card methods" aria-labelledby="t-methods">
+    <section class="card methods" id="about" aria-labelledby="t-methods">
       <h2 id="t-methods">About the data</h2>
       <ul>
         <li><strong>Source:</strong> Massachusetts Department of Elementary and Secondary Education (DESE), “Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations,” published on the state’s <a href="https://educationtocareer.data.mass.gov/" rel="noopener">Education-to-Career data hub</a>. Counts are as of October 1 of each school year.</li>

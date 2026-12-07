@@ -1,4 +1,6 @@
-# Boston Public Schools Enrollment & Facilities Explorer
+# Do Boston's school buildings fit their students?
+
+**Boston Public Schools Enrollment & Facilities Explorer**
 
 An interactive web app that puts three decades of Boston Public Schools (BPS) enrollment next to the buildings students learn in. It shows where enrollment is falling, which students are still enrolled, and how full each school building is now and may be in three years.
 
@@ -69,6 +71,7 @@ data/facilities.json     BPS building metrics, keyed by state school code
 data/school_types.json   School type lookup (edit to reclassify a school)
 scripts/refresh_data.py  Downloads fresh enrollment data from the state
 vendor/chart.umd.min.js  Chart.js
+social-card.png          Preview image for LinkedIn and other link previews
 ```
 
 ## Run it locally

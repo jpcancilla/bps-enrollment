@@ -155,7 +155,7 @@ th { font-size: 12px; color: var(--text-secondary); font-weight: 600; text-trans
 .kpi .ctx.tone-under, .kpi .ctx.tone-mid, .kpi .ctx.tone-over { font-weight: 600; margin-top: 6px; }
 .exp-line { font-size: 14px; color: var(--text-secondary); margin: 0 0 14px; }
 .muted { color: var(--text-secondary); }
-th.bar-col { min-width: 190px; }
+th.bar-col { min-width: 220px; }
 .ubar { display: flex; align-items: center; gap: 10px; }
 .ubar-track { position: relative; flex: 1; height: 10px; background: var(--track); border-radius: 5px; }
 .ubar-track.mini { height: 8px; flex: none; margin-top: 2px; }
@@ -218,6 +218,18 @@ th.bar-col { min-width: 190px; }
   .schools { table-layout: fixed; width: 100%; }
   .schools th { font-size: 10px; letter-spacing: 0; white-space: normal; }
   .ubar-val { width: 30px; }
-  .schools th:nth-child(1) { width: 29%; }
+  .schools th:nth-child(1) { width: 42%; }
   .schools th:nth-child(3) { width: 22%; }
 }
+
+/* header byline, section menu, section intro */
+.hero-by { margin: 14px 0 0; color: var(--hero-sub); font-size: 14px; }
+.hero-by a { color: var(--hero-text); }
+.hero-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero-nav a { color: var(--hero-text); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; }
+.hero-nav a:hover { background: rgba(255,255,255,.12); }
+.section-intro { margin: 36px 0 4px; }
+.section-intro h2 { margin: 0 0 4px; font-size: 22px; }
+html { scroll-behavior: smooth; }
+section[id], .section-intro { scroll-margin-top: 16px; }
+.hero h1 { max-width: 26ch; }
