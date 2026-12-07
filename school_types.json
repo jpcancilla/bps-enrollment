@@ -1,0 +1,82 @@
+{
+  "_about": "School type lookup for the School explorer. Every school not listed here is 'open' (open enrollment). Edit this file to reclassify a school; codes are DESE school codes. Sources: BPS High School choice page (Special Application Schools, 2025-26; Exam Schools); BPS School Types page (Horace Mann in-district charters); BPS special education day schools.",
+  "types": {
+    "open": {
+      "label": "Open enrollment",
+      "adj": "open-enrollment"
+    },
+    "special": {
+      "label": "Special application",
+      "adj": "special application"
+    },
+    "charter": {
+      "label": "In-district charter",
+      "adj": "in-district charter"
+    },
+    "day": {
+      "label": "Day school",
+      "adj": "day"
+    }
+  },
+  "charter_districts": {
+    "04070000": "Dudley Street Neighborhood Charter School",
+    "04110000": "Boston Green Academy",
+    "04240000": "Boston Day and Evening Academy",
+    "04520000": "Edward M. Kennedy Academy for Health Careers",
+    "04800000": "UP Academy Charter School of Boston",
+    "35050000": "UP Academy Charter School of Dorchester"
+  },
+  "schools": {
+    "00350546": {
+      "type": "special",
+      "name": "Boston Arts Academy",
+      "note": "Audition"
+    },
+    "00350537": {
+      "type": "special",
+      "name": "Madison Park Technical Vocational High School"
+    },
+    "00350560": {
+      "type": "special",
+      "name": "Boston Latin School",
+      "note": "Exam school"
+    },
+    "00350545": {
+      "type": "special",
+      "name": "Boston Latin Academy",
+      "note": "Exam school"
+    },
+    "00350575": {
+      "type": "special",
+      "name": "O'Bryant School of Math & Science",
+      "note": "Exam school"
+    },
+    "00350036": {
+      "type": "day",
+      "name": "Carter School"
+    },
+    "00350363": {
+      "type": "day",
+      "name": "Melvin H. King South End Academy"
+    },
+    "00350750": {
+      "type": "day",
+      "name": "Horace Mann School for the Deaf Hard of Hearing"
+    },
+    "04240505": {
+      "type": "charter",
+      "name": "Boston Day and Evening Academy",
+      "note": "Special application"
+    },
+    "04110305": {
+      "type": "charter",
+      "name": "Boston Green Academy",
+      "note": "Special application"
+    },
+    "04520505": {
+      "type": "charter",
+      "name": "Edward M. Kennedy Academy for Health Careers",
+      "note": "Special application"
+    }
+  }
+}
