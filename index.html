@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boston Public Schools Enrollment Trends</title>
+  <meta name="description" content="An interactive look at three decades of Boston Public Schools enrollment, by grade, student group and school, built on Massachusetts DESE open data.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Boston Public Schools · Enrollment Trends</p>
+      <h1 id="headline">Boston Public Schools enrollment</h1>
+      <p class="lede" id="lede">Loading…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+    <section class="card" aria-labelledby="t-trend">
+      <div class="card-head">
+        <div>
+          <h2 id="t-trend">Three decades of enrollment</h2>
+          <p class="sub" id="trend-sub">Total students enrolled on October 1 each year, pre-K through grade 12.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Time range">
+          <button type="button" data-range="all" aria-pressed="true">Since 1994</button>
+          <button type="button" data-range="10" aria-pressed="false">Last 10 years</button>
+        </div>
+      </div>
+      <div class="chart"><canvas id="c-trend" role="img" aria-label="Line chart of total BPS enrollment by year"></canvas></div>
+      <details class="table-toggle">
+        <summary>View as table</summary>
+        <div class="table-scroll"><table id="t-district"></table></div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="t-grades">
+      <h2 id="t-grades">Where the losses are: grade levels</h2>
+      <p class="sub">Enrollment in each grade band, indexed so the starting year = 100. A line below 100 means fewer students than in that year.</p>
+      <p class="callout" id="grade-callout"></p>
+      <div class="chart"><canvas id="c-grades" role="img" aria-label="Line chart of enrollment index by grade band"></canvas></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-groups">
+      <h2 id="t-groups">Who is enrolled: a shrinking district with growing needs</h2>
+      <p class="sub">Share of all students in each group. Students can belong to more than one group.</p>
+      <p class="callout" id="group-callout"></p>
+      <div class="chart"><canvas id="c-groups" role="img" aria-label="Line chart of student group shares by year"></canvas></div>
+      <p class="note">Breaks in definitions: “High needs” is first reported in 2013, and its 2015 drop reflects the state’s new low-income measure, not fewer students in need. The state changed how it counts English learners in 2011, so earlier years are not shown here.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t-schools">
+      <h2 id="t-schools">School explorer</h2>
+      <p class="sub" id="school-sub">Every BPS school reported to the state since 2016. Select a school to see its trend.</p>
+      <p class="callout" id="school-callout"></p>
+      <div class="controls">
+        <input type="search" id="school-search" placeholder="Search schools…" aria-label="Search schools">
+        <label class="check"><input type="checkbox" id="open-only" checked> Open schools only</label>
+      </div>
+      <div id="school-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
+      <div class="table-scroll schools-scroll">
+        <table id="t-schools-table" class="schools" hidden>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="name">School</th>
+              <th scope="col" data-sort="grades">Grades</th>
+              <th scope="col" data-sort="base" class="num" id="th-base">2016</th>
+              <th scope="col" data-sort="latest" class="num" id="th-latest">Latest</th>
+              <th scope="col" data-sort="chg" class="num" aria-sort="ascending">Change</th>
+              <th scope="col" data-sort="swd" class="num">With disabilities</th>
+              <th scope="col" data-sort="el" class="num">English learners</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="school-detail" class="detail" hidden>
+        <div class="detail-head">
+          <h3 id="detail-name"></h3>
+          <button type="button" id="detail-close" class="link">Close</button>
+        </div>
+        <p class="sub" id="detail-sub"></p>
+        <div class="detail-grid">
+          <div>
+            <h4>Total enrollment</h4>
+            <div class="chart small"><canvas id="c-school" role="img" aria-label="Line chart of this school's enrollment"></canvas></div>
+          </div>
+          <div>
+            <h4>Share of students</h4>
+            <div class="chart small"><canvas id="c-school-groups" role="img" aria-label="Line chart of this school's student group shares"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card methods" aria-labelledby="t-methods">
+      <h2 id="t-methods">About the data</h2>
+      <ul>
+        <li><strong>Source:</strong> Massachusetts Department of Elementary and Secondary Education (DESE), “Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations,” published on the state’s <a href="https://educationtocareer.data.mass.gov/" rel="noopener">Education-to-Career data hub</a>. Counts are as of October 1 of each school year.</li>
+        <li><strong>Years:</strong> labeled by the spring year, so “2026” means the 2025–26 school year.</li>
+        <li><strong>Scope:</strong> the Boston school district as reported by DESE (district code 00350000). Commonwealth charter schools in Boston are separate districts and are not included. Figures BPS publishes can run slightly higher because they may count in-district charter schools.</li>
+        <li><strong>School changes:</strong> schools that closed, merged or were renamed with a new state code appear as separate records. “Open schools only” shows schools that reported in the latest year.</li>
+        <li><strong>Definitions change:</strong> English learner counts shift in 2011; “high needs” begins in 2013; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>
+        <li><strong>Live data:</strong> district history is bundled with the site. School records load from the state’s API when the page opens, so they update when the state publishes a new year.</li>
+      </ul>
+      <p class="byline">Built by <span id="author">[Your Name]</span> · <a href="https://github.com/" id="repo-link" rel="noopener">View the code</a></p>
+    </section>
+  </main>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
