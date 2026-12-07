@@ -58,11 +58,10 @@
 
     <section class="card" aria-labelledby="t-groups">
       <h2 id="t-groups">Who is enrolled: a shrinking district with growing needs</h2>
-      <p class="sub">Share of all students in each group. Students can belong to more than one group.</p>
+      <p class="sub">Number of students enrolled overall, with disabilities, and learning English. Students can be in both groups.</p>
       <p class="callout" id="group-callout"></p>
-      <div class="chart"><canvas id="c-groups" role="img" aria-label="Line chart of student group shares by year"></canvas></div>
-      <p class="note">General education means students who are neither English learners nor students with disabilities. The state does not publish how many students are both, so this line subtracts each group in full. That makes it a minimum: the true share is higher by the share of English learners who also have disabilities.</p>
-      <p class="note">Breaks in definitions: “High needs” is first reported in 2013, and its 2015 drop reflects the state’s new low-income measure, not fewer students in need. The state changed how it counts English learners in 2011, so earlier years are not shown here.</p>
+      <div class="chart"><canvas id="c-groups" role="img" aria-label="Line chart of total enrollment, students with disabilities and English learners by year"></canvas></div>
+      <p class="note">Break in definitions: the state changed how it counts English learners in 2011, so earlier years are not shown here.</p>
     </section>
 
     <section class="card" aria-labelledby="t-schools">
@@ -122,7 +121,7 @@
         <li><strong>Grade bands:</strong> the explorer uses the same bands as the grade-level chart (K0–K1, K2–6, 7–8, 9–12). A school counts under every band it enrolls students in, based on its latest year, so a PK–8 school appears under K0–K1, K2–6 and 7–8.</li>
         <li><strong>School types:</strong> special application schools are Boston Arts Academy, Madison Park and the three exam schools (labeled in the table). In-district (Horace Mann) charters are part of BPS but report to the state as their own districts, so the explorer adds them separately. Boston Day and Evening Academy, Boston Green Academy and Kennedy Academy are in-district charters that also require an application. Day schools are BPS’s separate special education day schools. All other schools are open enrollment. The full list is in <code>data/school_types.json</code>.</li>
         <li><strong>School changes:</strong> schools that closed, merged or were renamed with a new state code appear as separate records. “Open schools only” shows schools that reported in the latest year.</li>
-        <li><strong>Definitions change:</strong> English learner counts shift in 2011; “high needs” begins in 2013; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>
+        <li><strong>Definitions change:</strong> English learner counts shift in 2011; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>
         <li><strong>Live data:</strong> district history is bundled with the site. School records load from the state’s API when the page opens, so they update when the state publishes a new year.</li>
       </ul>
       <p class="byline">Built by <span id="author">John Cancilla</span> · <a href="https://github.com/jpcancilla/bps-enrollment" id="repo-link" rel="noopener">View the code</a></p>
