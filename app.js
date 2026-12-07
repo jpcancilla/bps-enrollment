@@ -31,6 +31,15 @@
   let district = [];
   let schools = [];
   let trendRange = "all";
+  // Open schools the Boston School Committee has voted to close (state school codes).
+  const CLOSING = {
+    "00350001": { when: "June 2027", vote: "December 2025" }, // Lee Academy Pilot School
+    "00350541": { when: "June 2027", vote: "December 2025" }, // Another Course to College
+    "00350581": { when: "June 2027", vote: "December 2025" }, // Community Academy of Science and Health
+    "00350515": { when: "June 2028", vote: "December 2026" }, // Charlestown High School
+    "00350009": { when: "June 2028", vote: "December 2026" }, // East Boston Early Education Center
+    "00350543": { when: "June 2028", vote: "December 2026" }, // Greater Egleston High School
+  };
   let sortKey = "now";
   let sortDir = 1;
   let selectedCode = null;
@@ -43,7 +52,7 @@
   const utilSel = new Set();
   let FAC = { schools: {} };
   const PROJ_YEARS = 3;
-  // "Full now" = this year's state enrollment ÷ BPS building capacity.
+  // "Current utilization" = this year's state enrollment ÷ BPS building capacity.
   const UTIL_BINS = [
     { id: "u60", label: "Under 60%", test: (u) => u != null && u < 0.6 },
     { id: "u85", label: "60–85%", test: (u) => u != null && u >= 0.6 && u < 0.85 },
@@ -231,7 +240,7 @@
       },
       options: opts,
     });
-    document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === trendRange)));
+    document.querySelectorAll(".seg button[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === trendRange)));
   }
 
   function renderDistrictTable() {
@@ -421,12 +430,10 @@
       ? `Of ${withCap.length} ${withCap.length === 1 ? "school" : "schools"} with building data, ${under} ${under === 1 ? "is" : "are"} under 60% full and ${over} ${over === 1 ? "is" : "are"} over 100%. ` +
         `If each school’s recent trend continues, ${withCap.filter((x) => x.projUtil != null && x.projUtil < 0.6).length} would be under 60% by ${projYear}.`
       : "No schools with building data match these filters.";
-    const noData = pool.length - withCap.length;
-    const closing = closingSchools().map((x) => x.name.replace(/ (Elementary|High) School$| School$/, "")).sort();
+    const noCap = pool.filter((x) => !(x.capacity > 0)).map((x) => x.name).sort();
     $("exp-foot").textContent = `Students are BPS’s October count from its facilities planning file. ` +
-      (noData ? `${noData} listed ${noData === 1 ? "school has" : "schools have"} no capacity on record and ${noData === 1 ? "is" : "are"} left out of the totals. ` : "") +
-      (closing.length ? `Not listed: ${andList(closing)}, which ${closing.length === 1 ? "has" : "have"} closed and ${closing.length === 1 ? "has" : "have"} no BPS building record, and other schools that closed or merged since ${schoolYear(SCHOOL_START)}.`
-        : `Schools that closed or merged since ${schoolYear(SCHOOL_START)} are not listed.`);
+      `Recently closed schools, including Clap, Community Academy, Dever, Excel, Lyon and Winthrop, are not listed.` +
+      (noCap.length ? ` BPS has not provided the capacity of ${andList(noCap)}, so ${noCap.length === 1 ? "it is" : "they are"} left out of the totals.` : "");
   }
 
   function chip(attr, id, label, pressed, n) {
@@ -471,7 +478,7 @@
       });
     const tbody = document.querySelector("#t-schools-table tbody");
     tbody.innerHTML = rows.map((s) => `<tr tabindex="0" data-code="${s.code}" class="${s.code === selectedCode ? "selected" : ""}">
-        <td class="name">${escapeHtml(s.name)}</td>
+        <td class="name">${escapeHtml(s.name)}${CLOSING[s.code] ? `<span class="tag tag-closing" title="The School Committee voted in ${CLOSING[s.code].vote} to close this school">Closing ${CLOSING[s.code].when}</span>` : ""}</td>
         <td>${s.grades}</td>
         <td class="num">${s.latest != null ? fmt.format(s.latest) : "—"}</td>
         <td class="num">${s.capacity != null ? fmt.format(s.capacity) : "—"}</td>
@@ -525,12 +532,15 @@
     const f = s.fac;
     const years = [...s.years.keys()].sort((a, b) => a - b);
     $("detail-name").textContent = s.name;
+    const cl = CLOSING[s.code];
+    $("detail-closing").hidden = !cl;
+    if (cl) $("detail-closing").textContent = `Scheduled to close in ${cl.when} (Boston School Committee vote, ${cl.vote}).`;
     $("detail-sub").textContent = [`Grades ${s.grades}`, f && f.neighborhood, typeLabel(s.type) + (s.typeNote ? ` (${s.typeNote.toLowerCase()})` : ""),
       `${fmt.format(s.latest)} students (${s.bpsCount != null ? "BPS count" : "state count"})`, f && f.capacity ? `${fmt.format(f.capacity)} seats` : "no building record",
       f && f.buildings.length > 1 ? `${f.buildings.length} buildings` + (f.buildings.some((b) => !b.capacity) ? `, capacity listed for ${f.buildings.filter((b) => b.capacity).length}` : "") : null].filter(Boolean).join(" · ");
     const lvlName = f && f.level === "Secondary" ? "secondary avg" : f && f.level === "Elementary" ? "elementary avg" : "K–12 avg";
     $("detail-tiles").innerHTML =
-      utilTile("Full now", s.now, "BPS’s October enrollment count ÷ building capacity") +
+      utilTile("Current utilization", s.now, "BPS’s October enrollment count ÷ building capacity") +
       utilTile("5-year average", s.util5, "BPS’s 5-year average utilization") +
       utilTile(`${schoolYear(schoolLatestYear + PROJ_YEARS)} (proj.)`, s.projUtil, "Projected enrollment ÷ capacity, if the recent trend continues") +
       besTile(f ? f.bes : null) +
@@ -570,12 +580,139 @@
     $("school-detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+
+  // ---------- students with disabilities: one dot per school ----------
+  const SWD_TYPES = [
+    { id: "open", name: "Open enrollment", color: "--type-open" },
+    { id: "charter", name: "In-district charter", color: "--type-charter" },
+    { id: "special", name: "Special application", color: "--type-special" },
+  ];
+  const EXAM_CODES = ["00350560", "00350545", "00350575"];
+  function renderSwarm(cfg) {
+    const box = $(cfg.id + "-swarm");
+    if (!box || !schools.length) return;
+    const pool = schools.filter((x) => x.open && x.fac && x[cfg.key] != null && SWD_TYPES.some((t) => t.id === x.type));
+    if (!pool.length) return;
+    $(cfg.id).hidden = false;
+    const year = schoolYear(schoolLatestYear);
+    const share = (list) => {
+      const tot = list.reduce((t, x) => t + x.stateLatest, 0);
+      return tot ? list.reduce((t, x) => t + x[cfg.key] * x.stateLatest, 0) / tot : null;
+    };
+    const avg = {}, count = {};
+    SWD_TYPES.forEach((t) => { const l = pool.filter((x) => x.type === t.id); avg[t.id] = share(l); count[t.id] = l.length; });
+    const all = share(pool);
+    const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
+    $(cfg.id + "-legend").innerHTML = SWD_TYPES.filter((t) => count[t.id]).map((t) =>
+      `<span><span class="dot" style="background:${css(t.color)}"></span><strong>${t.name}</strong> · ${count[t.id]} ${count[t.id] === 1 ? "school" : "schools"} · avg ${pct(avg[t.id])}</span>`).join("");
+    $(cfg.id + "-all").textContent = `All schools shown: ${pct(all)}`;
+    const days = schools.filter((x) => x.open && x.fac && x.type === "day");
+    $(cfg.id + "-note").textContent = `State enrollment counts, ${year}. Special application includes the three exam schools, Boston Arts Academy and Madison Park. ` +
+      (days.length ? cfg.dayNote(andList(days.map((x) => x.name).sort())) : "") +
+      `Closed schools are not shown.`;
+
+    // Layout: a beeswarm along one axis.
+    const W = box.clientWidth || 800, narrow = W < 560;
+    const r = narrow ? 3.8 : 5.5, gap = narrow ? 0.8 : 1.2;
+    const maxV = Math.max(...pool.map((x) => x[cfg.key]));
+    const MAX = Math.ceil((maxV * 100 + 3) / 5) * 5 / 100;
+    const padL = 8, padR = 8, plotW = W - padL - padR;
+    const X = (v) => padL + (v / MAX) * plotW;
+    const order = pool.slice().sort((a, b) => (a.type === "open") - (b.type === "open") || a[cfg.key] - b[cfg.key]);
+    const placed = [];
+    order.forEach((x) => {
+      const cx = X(x[cfg.key]);
+      let cy = 0;
+      for (let i = 0; i < 400; i++) {
+        const dy = Math.ceil(i / 2) * (i % 2 ? 1 : -1) * 2;
+        if (placed.every((p) => (cx - p.cx) ** 2 + (dy - p.cy) ** 2 >= (2 * r + gap) ** 2)) { cy = dy; break; }
+      }
+      placed.push({ x, cx, cy });
+    });
+    const top = Math.min(...placed.map((p) => p.cy)) - r, bot = Math.max(...placed.map((p) => p.cy)) + r;
+    const labelH = narrow ? 6 : 22;
+    const off = -top + labelH + 6, swarmH = bot - top + 2 * labelH + 12;
+    const axisY = swarmH + 2, H = axisY + 34;
+    const t = theme();
+    const color = (id) => css(SWD_TYPES.find((k) => k.id === id).color);
+
+    // Labels for the extremes (desktop only).
+    const labels = [];
+    if (!narrow) {
+      const exam = placed.filter((p) => EXAM_CODES.includes(p.x.code));
+      if (exam.length) {
+        const lo = Math.min(...exam.map((p) => p.x[cfg.key])), hi = Math.max(...exam.map((p) => p.x[cfg.key]));
+        labels.push({ x: Math.min(...exam.map((p) => p.cx)) - r, y: swarmH - 4, anchor: "start", text: `Exam schools ${lo < 0.005 ? "<1" : Math.round(lo * 100)}–${Math.round(hi * 100)}%` });
+      }
+      const top1 = placed.reduce((a, b) => (b.x[cfg.key] > a.x[cfg.key] ? b : a));
+      labels.push({ x: top1.cx + r, y: 14, anchor: "end", text: `${top1.x.name} ${Math.round(top1.x[cfg.key] * 100)}%` });
+      const second = placed.filter((p) => p !== top1).reduce((a, b) => (b.x[cfg.key] > a.x[cfg.key] ? b : a));
+      labels.push({ x: second.cx + r, y: swarmH - 4, anchor: "end", text: `${second.x.name.replace(/ Elementary School$| School$/, "")} ${Math.round(second.x[cfg.key] * 100)}%` });
+      const mp = cfg.label537 ? placed.find((p) => p.x.code === "00350537") : null;
+      if (mp) labels.push({ x: mp.cx, y: swarmH - 4, anchor: "middle", text: `Madison Park ${Math.round(mp.x[cfg.key] * 100)}%` });
+    }
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const ticks = [];
+    const step = plotW / (MAX / 0.1) < 42 ? 0.2 : 0.1;
+    for (let v = 0; v <= MAX + 1e-9; v += step) ticks.push(v);
+    const typeName = (id) => SWD_TYPES.find((k) => k.id === id).name;
+    box.innerHTML =
+      `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Dot plot of ${pool.length} schools by share of ${cfg.noun}. ` +
+      SWD_TYPES.filter((k) => count[k.id]).map((k) => `${k.name} average ${pct(avg[k.id])}`).join("; ") + `.">` +
+      `<line x1="${X(all)}" x2="${X(all)}" y1="0" y2="${axisY}" stroke="${t.text2}" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/>` +
+      placed.map((p) => `<circle tabindex="0" data-code="${p.x.code}" cx="${p.cx.toFixed(1)}" cy="${(p.cy + off).toFixed(1)}" r="${r}" fill="${color(p.x.type)}" stroke="${t.surface}" stroke-width="1.5"><title>${esc(p.x.name)}: ${pct(p.x[cfg.key])}</title></circle>`).join("") +
+      labels.map((l) => `<text x="${l.x.toFixed(1)}" y="${l.y}" text-anchor="${l.anchor}" font-size="12" fill="${t.text2}">${esc(l.text)}</text>`).join("") +
+      `<line x1="${padL}" x2="${W - padR}" y1="${axisY}" y2="${axisY}" stroke="${t.grid}" stroke-width="1"/>` +
+      SWD_TYPES.filter((k) => avg[k.id] != null).map((k) => { const ax = X(avg[k.id]); return `<path d="M${ax - 7},${axisY + 12} L${ax + 7},${axisY + 12} L${ax},${axisY + 2} Z" fill="${color(k.id)}"><title>${k.name} average: ${pct(avg[k.id])}</title></path>`; }).join("") +
+      ticks.map((v, i) => `<text x="${X(v).toFixed(1)}" y="${axisY + 28}" text-anchor="${i === 0 ? "start" : "middle"}" font-size="12" fill="${t.text2}">${Math.round(v * 100)}%</text>`).join("") +
+      `</svg><div class="swarm-tip" hidden></div>`;
+
+    const tip = box.querySelector(".swarm-tip");
+    const show = (c) => {
+      const x = schools.find((k) => k.code === c.dataset.code);
+      if (!x) return;
+      const n = num(x.years.get(x.lastY), cfg.cnt);
+      tip.innerHTML = `<strong>${esc(x.name)}</strong>${pct(x[cfg.key])} ${cfg.short}<br><span>${fmt.format(n)} of ${fmt.format(x.stateLatest)} students · ${typeName(x.type)}</span>`;
+      tip.style.left = Math.min(Math.max(+c.getAttribute("cx"), 110), W - 110) + "px";
+      tip.style.top = c.getAttribute("cy") + "px";
+      tip.hidden = false;
+    };
+    box.querySelectorAll("circle").forEach((c) => {
+      c.addEventListener("pointerenter", () => show(c));
+      c.addEventListener("focus", () => show(c));
+      c.addEventListener("pointerleave", () => { tip.hidden = true; });
+      c.addEventListener("blur", () => { tip.hidden = true; });
+      c.addEventListener("click", () => selectSchool(c.dataset.code));
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectSchool(c.dataset.code); } });
+    });
+  }
+
+  const SWARMS = [
+    { id: "swd", key: "swd", cnt: "swd_cnt", noun: "students with disabilities", short: "with disabilities", label537: true,
+      title: "Who serves students with disabilities?",
+      sub: "Each dot is a school, placed by its share of students with disabilities and colored by type. Select a dot to open the school’s profile.",
+      dayNote: (names) => `Day schools (${names}), where nearly every student has a disability, are left out so the scale stays readable. ` },
+    { id: "swd", key: "el", cnt: "el_cnt", noun: "English language learners", short: "English language learners", label537: false,
+      title: "Who serves English language learners?",
+      sub: "Each dot is a school, placed by its share of English language learners (the state’s English learner count) and colored by type. Select a dot to open the school’s profile.",
+      dayNote: () => `Day schools are left out to match the students with disabilities view. ` },
+  ];
+  let swarmGroup = "swd";
+  const renderSwarms = () => {
+    const cfg = SWARMS.find((c) => c.key === swarmGroup);
+    $("t-swd").textContent = cfg.title;
+    $("swd-sub").textContent = cfg.sub;
+    document.querySelectorAll("#swd-toggle button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.group === swarmGroup)));
+    renderSwarm(cfg);
+  };
+
   // ---------- wiring ----------
   function renderAll() {
     renderTrend();
     renderGrades();
     renderGroups();
     if (selectedCode) renderSchoolDetail();
+    renderSwarms();
   }
 
   async function init() {
@@ -591,7 +728,7 @@
     renderDistrictTable();
     renderAll();
 
-    document.querySelectorAll(".seg button").forEach((b) =>
+    document.querySelectorAll(".seg button[data-range]").forEach((b) =>
       b.addEventListener("click", () => { trendRange = b.dataset.range; renderTrend(); }));
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
     window.matchMedia("(max-width: 599px)").addEventListener("change", renderAll);
@@ -612,6 +749,9 @@
       $("school-status").textContent = "";
       $("exp-body").hidden = false;
       renderSchoolTable();
+      renderSwarms();
+      document.querySelectorAll("#swd-toggle button").forEach((b) => b.addEventListener("click", () => { swarmGroup = b.dataset.group; renderSwarms(); }));
+      let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderSwarms, 150); });
     } catch (err) {
       console.error(err);
       $("school-status").innerHTML =

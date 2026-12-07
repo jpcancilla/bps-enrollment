@@ -70,6 +70,7 @@
             <div>
               <h3 id="detail-name"></h3>
               <p class="sub" id="detail-sub"></p>
+              <p class="closing-note" id="detail-closing" hidden></p>
             </div>
             <button type="button" id="detail-close" class="link">Close</button>
           </div>
@@ -82,6 +83,26 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="card" id="swd" aria-labelledby="t-swd" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="t-swd">Who serves students with disabilities?</h2>
+          <p class="sub" id="swd-sub"></p>
+        </div>
+        <div class="seg" id="swd-toggle" role="group" aria-label="Student group">
+          <button type="button" data-group="swd" aria-pressed="true">Students with disabilities</button>
+          <button type="button" data-group="el" aria-pressed="false">English language learners</button>
+        </div>
+      </div>
+      <div class="swd-legend" id="swd-legend"></div>
+      <div class="swarm" id="swd-swarm"></div>
+      <div class="swd-keys">
+        <span><span class="key-tri" aria-hidden="true"></span>Type average</span>
+        <span><span class="key-dash" aria-hidden="true"></span><span id="swd-all"></span></span>
+      </div>
+      <p class="note" id="swd-note"></p>
     </section>
 
     <div class="section-intro" id="trends">
@@ -131,8 +152,8 @@
         <li><strong>Grade bands:</strong> the explorer uses the same bands as the grade-level chart (K0–K1, K2–6, 7–8, 9–12). A school counts under every band it enrolls students in, based on its latest year, so a PK–8 school appears under K0–K1, K2–6 and 7–8.</li>
         <li><strong>School types:</strong> special application schools are Boston Arts Academy, Madison Park and the three exam schools (labeled in the table). In-district (Horace Mann) charters are part of BPS but report to the state as their own districts, so the explorer adds them separately. Boston Day and Evening Academy, Boston Green Academy and Kennedy Academy are in-district charters that also require an application. Day schools are BPS’s separate special education day schools. All other schools are open enrollment. The full list is in <code>data/school_types.json</code>.</li>
         <li><strong>Buildings:</strong> capacity, 5-year average utilization, Building Experience Score and continuum of services come from BPS’s <a href="https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data" rel="noopener">Long-Term Facilities Planning decision-making metrics</a> (updated November 2, 2026). The file lists buildings, so schools with more than one building are combined: capacity is added up and utilization is weighted by building size. Schools without a building record show “—”.</li>
-        <li><strong>Explorer enrollment and projections:</strong> the explorer’s student counts are BPS’s own October enrollment snapshot from the facilities planning file, and “Full now” divides that count by building capacity. Schools without a BPS building record have closed and are not listed. The projection starts from the BPS count and follows the school’s straight-line trend in the state’s yearly counts since 2020–21 for three years, then divides by capacity. It is a simple trend line, not a forecast: it does not account for closures, mergers, grade changes, new housing or assignment policy. The 5-year average in each school’s profile is BPS’s own utilization measure. The charts above the explorer use the state’s counts, which run slightly higher than BPS’s.</li><li><strong>School profiles:</strong> students with disabilities and multilingual learners (the state’s English learner count) are compared with the district-wide share across the schools listed in the explorer; “students living nearby” (within 1 mile, or 2 miles for secondary schools) is compared with the average for the school’s level. Gray means within 3 points of the average; lighter and stronger shades mean 3–10 and more than 10 points above (violet) or below (slate).</li>
-        <li><strong>School changes:</strong> the explorer lists schools that are open and in BPS’s facilities file. Schools that closed, merged or were renamed with a new state code since 2020–21, and the schools that have since closed (Clap, Community Academy, Dever, Excel High, Lyon High and Winthrop, which have no BPS building record), are left out of it and out of the district averages in school profiles.</li>
+        <li><strong>Explorer enrollment and projections:</strong> the explorer’s student counts are BPS’s own October enrollment snapshot from the facilities planning file, and “Current utilization” divides that count by building capacity. Schools without a BPS building record have closed and are not listed. The projection starts from the BPS count and follows the school’s straight-line trend in the state’s yearly counts since 2020–21 for three years, then divides by capacity. It is a simple trend line, not a forecast: it does not account for closures, mergers, grade changes, new housing or assignment policy. The 5-year average in each school’s profile is BPS’s own utilization measure. The charts above the explorer use the state’s counts, which run slightly higher than BPS’s.</li><li><strong>School profiles:</strong> students with disabilities and multilingual learners (the state’s English learner count) are compared with the district-wide share across the schools listed in the explorer; “students living nearby” (within 1 mile, or 2 miles for secondary schools) is compared with the average for the school’s level. Gray means within 3 points of the average; lighter and stronger shades mean 3–10 and more than 10 points above (violet) or below (slate).</li>
+        <li><strong>School changes:</strong> the explorer lists schools that are open and in BPS’s facilities file. Schools that closed, merged or were renamed with a new state code since 2020–21, and the schools that have since closed (Clap, Community Academy, Dever, Excel High, Lyon High and Winthrop, which have no BPS building record), are left out of it and out of the district averages in school profiles.</li><li><strong>Students with disabilities and English learners by school type:</strong> each school’s share uses the state’s latest October count. Type averages weight schools by enrollment. Day schools are left out of the dot chart because nearly all of their students have disabilities.</li><li><strong>Scheduled closures:</strong> schools the Boston School Committee has voted to close are still listed, with a “Closing” tag. Lee Academy, Another Course to College and the Community Academy of Science and Health close in June 2027 (December 2025 vote); Charlestown High, East Boston Early Education Center and Greater Egleston High close in June 2028 (December 2026 vote). Their seats are counted in today’s totals but will not all remain available.</li>
         <li><strong>Definitions change:</strong> English learner counts shift in 2011; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>
         <li><strong>Live data:</strong> district history is bundled with the site. School records load from the state’s API when the page opens, so they update when the state publishes a new year.</li>
       </ul>

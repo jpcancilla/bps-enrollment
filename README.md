@@ -30,12 +30,15 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 ### School explorer
 
 - **Headline numbers** for whatever is selected: seats, students, empty seats, and how full the buildings are now and projected, plus how many schools are under 60% or over 100% full.
-- **Table:** school, grades, students, seats, and color-coded bars for "full now" and the 2028–29 projection, with a mark at 100% of capacity. Orange is under 60%, blue 60–100%, purple over 100%.
+- **Table:** school, grades, students, seats, and a color-coded "Fall 2026 Utilization" bar, with a mark at 100% of capacity. Orange is under 60%, blue 60–100%, purple over 100%.
 - **Filters** (choose more than one in each row; the rows work together):
   - **Serves:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls.
   - **Full now:** under 60%, 60–85%, 85–100%, over 100%.
   - **Type:** open enrollment, special application (including the three exam schools), in-district charter, and day school.
-- **School profile:** full now, BPS's 5-year average and projected utilization; Building Experience Score; whether the building can serve all students (BPS's continuum-of-services rating); and the shares of students with disabilities, multilingual learners and students living nearby, each compared with the district or school-level average. Next to it, a chart of the school's last five years of state enrollment counts: total, students with disabilities and English learners.
+- **Who serves students with disabilities?** A dot chart under the explorer: one dot per open school, placed by its share of students with disabilities (state count) and colored by school type, with each type's enrollment-weighted average. Selecting a dot opens the school's profile. Day schools are left out.
+  A toggle switches the same chart to English language learners.
+- **Scheduled closures:** schools the Boston School Committee has voted to close carry a "Closing June 2027" or "Closing June 2028" tag in the table and a note in their profile.
+- **School profile:** current utilization, BPS's 5-year average and projected utilization; Building Experience Score; whether the building can serve all students (BPS's continuum-of-services rating); and the shares of students with disabilities, multilingual learners and students living nearby, each compared with the district or school-level average. Next to it, a chart of the school's last five years of state enrollment counts: total, students with disabilities and English learners.
 
 ## Data
 
@@ -43,7 +46,7 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 |---|---|---|
 | District enrollment, 1994–present | Massachusetts DESE, *Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations* ([Education-to-Career data hub](https://educationtocareer.data.mass.gov/), dataset `t8td-gens`) | Stored in `data/district.json` |
 | School enrollment, 2020–21–present | Same DESE dataset, for BPS and its six in-district (Horace Mann) charter schools | Loaded live from the state's open data API; used for each school's enrollment trend and profile chart |
-| School enrollment used in the explorer | BPS Long-Term Facilities Planning decision-making metrics (October snapshot) | Stored in `data/facilities.json`; used for students, "full now" and the starting point of projections |
+| School enrollment used in the explorer | BPS Long-Term Facilities Planning decision-making metrics (October snapshot) | Stored in `data/facilities.json`; used for students, "current utilization" and the starting point of projections |
 | Building capacity, utilization, Building Experience Score, continuum of services | BPS Long-Term Facilities Planning [decision-making metrics](https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data), updated November 2, 2026 | Stored in `data/facilities.json`, matched to state school codes |
 | School types | BPS high school choice list (special application and exam schools), BPS school types page (in-district charters), BPS special education day schools | Stored in `data/school_types.json` and editable |
 
@@ -52,7 +55,7 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 - **Years** are labeled by the spring year, so "2026" means the 2025–26 school year. Counts are as of October 1.
 - **In-district charters** are part of BPS but report to the state as separate districts. The school explorer adds them back. District-level charts use the state's Boston district count, which does not include them.
 - **Buildings vs. schools:** the facilities file lists buildings. Schools with more than one building (Eliot, Kilmer, Roosevelt, Shaw-Taylor, Kennedy Academy) are combined: capacity is added up, and utilization and Building Experience Score are weighted by building capacity.
-- **Explorer enrollment** is BPS's own October count from the facilities planning file, and **Full now** divides it by building capacity. **Projected utilization** starts from the BPS count and follows the school's straight-line trend in the state's yearly counts since 2020–21 for three years, then divides by building capacity. It is a trend line, not a forecast, and does not account for closures, mergers, grade reconfigurations, new housing or assignment policy.
+- **Explorer enrollment** is BPS's own October count from the facilities planning file, and **Current utilization** divides it by building capacity. **Projected utilization** starts from the BPS count and follows the school's straight-line trend in the state's yearly counts since 2020–21 for three years, then divides by building capacity. It is a trend line, not a forecast, and does not account for closures, mergers, grade reconfigurations, new housing or assignment policy.
 - **Matching gaps:** Frederick Elementary appears in the facilities file but not in the state's 2025–26 records. Clap, Community Academy, Dever, Excel High, Lyon High and Winthrop have state records but no building record because they have closed, so the explorer leaves them out and they don't count toward district averages. Margarita Muñiz Academy has no listed capacity.
 - **Definitions change over time:** English learner counts shift in 2011, and low-income counts are missing from 2015 to 2021, when the state used a different measure.
 
