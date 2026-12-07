@@ -204,3 +204,20 @@ th.bar-col { min-width: 190px; }
 .tile.cmp-below2 { background: var(--below2-bg); border-color: var(--below-bd); } .cmp-below2 .cmp-dot { background: var(--below2); }
 .cmp-above1 .cmp-text, .cmp-above2 .cmp-text { color: var(--above-tx); }
 .cmp-below1 .cmp-text, .cmp-below2 .cmp-text { color: var(--below-tx); }
+
+/* Phones: keep both utilization bars on screen without sideways scrolling */
+@media (max-width: 640px) {
+  .schools th:nth-child(2), .schools td:nth-child(2),
+  .schools th:nth-child(4), .schools td:nth-child(4) { display: none; }
+  .schools th, .schools td { padding: 8px 6px; }
+  .schools td.name { min-width: 0; font-size: 13px; }
+  th.bar-col { min-width: 0; width: 30%; white-space: normal; }
+  .ubar { gap: 6px; }
+  .ubar-track { min-width: 34px; }
+  .ubar-val { width: 34px; font-size: 13px; }
+  .schools { table-layout: fixed; width: 100%; }
+  .schools th { font-size: 10px; letter-spacing: 0; white-space: normal; }
+  .ubar-val { width: 30px; }
+  .schools th:nth-child(1) { width: 29%; }
+  .schools th:nth-child(3) { width: 22%; }
+}

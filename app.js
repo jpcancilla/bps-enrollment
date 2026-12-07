@@ -355,6 +355,9 @@
       const bpsCount = fac && fac.enrollment != null ? fac.enrollment : null;
       const students = bpsCount != null ? bpsCount : stateLatest;
       const proj = slope != null && students != null ? Math.max(0, Math.round(students + slope * PROJ_YEARS)) : null;
+      // Utilization counts only students in buildings with a listed capacity (Kennedy Academy's grade 12 building has none).
+      const rated = fac && fac.enrollment_rated != null ? fac.enrollment_rated : bpsCount;
+      const ratedShare = rated != null && bpsCount ? rated / bpsCount : 1;
       out.push({
         code: s.code, name: lastR.org_name.replace(/\s*\(District\)$/, ""), years: s.years, firstY, lastY,
         open: lastY === latestYear,
@@ -365,8 +368,9 @@
         capacity: fac && fac.capacity ? fac.capacity : null,
         util5: fac && fac.util5 != null ? fac.util5 : null,
         proj,
-        projUtil: fac && fac.capacity && proj != null ? proj / fac.capacity : null,
-        now: fac && fac.capacity && bpsCount != null ? bpsCount / fac.capacity : null,
+        projUtil: fac && fac.capacity && proj != null ? (proj * ratedShare) / fac.capacity : null,
+        now: fac && fac.capacity && rated != null ? rated / fac.capacity : null,
+        rated, ratedShare,
         swd: latest ? num(lastR, "swd_cnt") / latest : null,
         el: latest ? num(lastR, "el_cnt") / latest : null,
         grades: gradeSpan(lastR),
@@ -394,8 +398,8 @@
     const pool = openSchools().filter((s) => matchBands(s) && matchType(s) && matchUtil(s));
     const withCap = pool.filter((x) => x.capacity && x.latest != null);
     const seats = withCap.reduce((t, x) => t + x.capacity, 0);
-    const kids = withCap.reduce((t, x) => t + x.latest, 0);
-    const projKids = withCap.reduce((t, x) => t + (x.proj != null ? x.proj : x.latest), 0);
+    const kids = withCap.reduce((t, x) => t + x.rated, 0);
+    const projKids = withCap.reduce((t, x) => t + (x.proj != null ? x.proj * x.ratedShare : x.rated), 0);
     const nowU = seats ? kids / seats : null, projU = seats ? projKids / seats : null;
     const projYear = schoolYear(schoolLatestYear + PROJ_YEARS);
     const tile = (label, value, extra = "", cls = "") => `<div class="kpi ${cls}"><p class="label">${label}</p><p class="value">${value}</p>${extra}</div>`;
@@ -521,7 +525,7 @@
     $("detail-name").textContent = s.name;
     $("detail-sub").textContent = [`Grades ${s.grades}`, f && f.neighborhood, typeLabel(s.type) + (s.typeNote ? ` (${s.typeNote.toLowerCase()})` : ""),
       `${fmt.format(s.latest)} students (${s.bpsCount != null ? "BPS count" : "state count"})`, f && f.capacity ? `${fmt.format(f.capacity)} seats` : "no building record",
-      f && f.buildings.length > 1 ? `${f.buildings.length} buildings` : null].filter(Boolean).join(" · ");
+      f && f.buildings.length > 1 ? `${f.buildings.length} buildings` + (f.buildings.some((b) => !b.capacity) ? `, capacity listed for ${f.buildings.filter((b) => b.capacity).length}` : "") : null].filter(Boolean).join(" · ");
     const lvlName = f && f.level === "Secondary" ? "secondary avg" : f && f.level === "Elementary" ? "elementary avg" : "K–12 avg";
     $("detail-tiles").innerHTML =
       utilTile("Full now", s.now, "BPS’s October enrollment count ÷ building capacity") +
