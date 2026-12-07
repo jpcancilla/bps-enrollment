@@ -58,12 +58,12 @@
   let DIST_AVG = { swd: null, el: null };
   const matchUtil = (s) => utilSel.size === 0 || utilSel.has(utilBin(s));
   // Straight-line trend: least-squares slope over the school's reported years, added to its latest count.
-  function projectEnrollment(years) {
+  // Yearly trend (students per year) from the state's counts since 2020–21.
+  function trendSlope(years) {
     const pts = [...years.entries()].map(([y, r]) => [y, num(r, "total_cnt")]).filter(([, v]) => v != null).sort((a, b) => a[0] - b[0]);
     if (pts.length < 3) return null;
     const n = pts.length, mx = pts.reduce((t, p) => t + p[0], 0) / n, my = pts.reduce((t, p) => t + p[1], 0) / n;
-    const slope = pts.reduce((t, p) => t + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((t, p) => t + (p[0] - mx) ** 2, 0);
-    return Math.max(0, Math.round(pts[n - 1][1] + slope * PROJ_YEARS));
+    return pts.reduce((t, p) => t + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((t, p) => t + (p[0] - mx) ** 2, 0);
   }
   const bandText = (l) => (/^Grades/.test(l.label) ? l.label.toLowerCase() : l.label);
   const orList = (arr) => (arr.length <= 2 ? arr.join(" or ") : arr.slice(0, -1).join(", ") + " or " + arr[arr.length - 1]);
@@ -349,19 +349,24 @@
       const latest = num(lastR, "total_cnt"), base = num(firstR, "total_cnt");
       const typeInfo = schoolType(s.code, lastR);
       const fac = FAC.schools[s.code] || null;
-      const proj = lastY === latestYear ? projectEnrollment(s.years) : null;
+      const slope = lastY === latestYear ? trendSlope(s.years) : null;
+      // Explorer enrollment: BPS's own count from the facilities file; the state's count only where BPS has no building record.
+      const stateLatest = num(lastR, "total_cnt");
+      const bpsCount = fac && fac.enrollment != null ? fac.enrollment : null;
+      const students = bpsCount != null ? bpsCount : stateLatest;
+      const proj = slope != null && students != null ? Math.max(0, Math.round(students + slope * PROJ_YEARS)) : null;
       out.push({
         code: s.code, name: lastR.org_name.replace(/\s*\(District\)$/, ""), years: s.years, firstY, lastY,
         open: lastY === latestYear,
         isNew: firstY > SCHOOL_START,
-        base, latest,
-        chg: base ? latest / base - 1 : null,
+        base, latest: students, stateLatest, bpsCount,
+        chg: base ? stateLatest / base - 1 : null,
         fac,
         capacity: fac && fac.capacity ? fac.capacity : null,
         util5: fac && fac.util5 != null ? fac.util5 : null,
         proj,
         projUtil: fac && fac.capacity && proj != null ? proj / fac.capacity : null,
-        now: fac && fac.capacity && latest != null ? latest / fac.capacity : null,
+        now: fac && fac.capacity && bpsCount != null ? bpsCount / fac.capacity : null,
         swd: latest ? num(lastR, "swd_cnt") / latest : null,
         el: latest ? num(lastR, "el_cnt") / latest : null,
         grades: gradeSpan(lastR),
@@ -375,7 +380,9 @@
     return { list: out, latestYear };
   }
 
-  const openSchools = () => schools.filter((x) => x.open);
+  // The explorer lists schools in BPS's facilities file. Schools without a building record there have closed.
+  const openSchools = () => schools.filter((x) => x.open && x.fac);
+  const closingSchools = () => schools.filter((x) => x.open && !x.fac);
 
   function utilBar(u, projected) {
     if (u == null) return `<span class="muted">—</span>`;
@@ -407,8 +414,11 @@
         `If each school’s recent trend continues, ${withCap.filter((x) => x.projUtil != null && x.projUtil < 0.6).length} would be under 60% by ${projYear}.`
       : "No schools with building data match these filters.";
     const noData = pool.length - withCap.length;
-    $("exp-foot").textContent = (noData ? `${noData} matching ${noData === 1 ? "school has" : "schools have"} no BPS building record and ${noData === 1 ? "is" : "are"} left out of the totals. ` : "") +
-      `Schools that closed or merged since ${schoolYear(SCHOOL_START)} are not listed.`;
+    const closing = closingSchools().map((x) => x.name.replace(/ (Elementary|High) School$| School$/, "")).sort();
+    $("exp-foot").textContent = `Students are BPS’s October count from its facilities planning file. ` +
+      (noData ? `${noData} listed ${noData === 1 ? "school has" : "schools have"} no capacity on record and ${noData === 1 ? "is" : "are"} left out of the totals. ` : "") +
+      (closing.length ? `Not listed: ${andList(closing)}, which ${closing.length === 1 ? "has" : "have"} closed and ${closing.length === 1 ? "has" : "have"} no BPS building record, and other schools that closed or merged since ${schoolYear(SCHOOL_START)}.`
+        : `Schools that closed or merged since ${schoolYear(SCHOOL_START)} are not listed.`);
     $("th-proj").textContent = `${projYear} (proj.)`;
   }
 
@@ -510,11 +520,11 @@
     const years = [...s.years.keys()].sort((a, b) => a - b);
     $("detail-name").textContent = s.name;
     $("detail-sub").textContent = [`Grades ${s.grades}`, f && f.neighborhood, typeLabel(s.type) + (s.typeNote ? ` (${s.typeNote.toLowerCase()})` : ""),
-      `${fmt.format(s.latest)} students in ${schoolYear(s.lastY)}`, f && f.capacity ? `${fmt.format(f.capacity)} seats` : "no building record",
+      `${fmt.format(s.latest)} students (${s.bpsCount != null ? "BPS count" : "state count"})`, f && f.capacity ? `${fmt.format(f.capacity)} seats` : "no building record",
       f && f.buildings.length > 1 ? `${f.buildings.length} buildings` : null].filter(Boolean).join(" · ");
     const lvlName = f && f.level === "Secondary" ? "secondary avg" : f && f.level === "Elementary" ? "elementary avg" : "K–12 avg";
     $("detail-tiles").innerHTML =
-      utilTile("Full now", s.now, "This year’s enrollment ÷ building capacity") +
+      utilTile("Full now", s.now, "BPS’s October enrollment count ÷ building capacity") +
       utilTile("5-year average", s.util5, "BPS’s 5-year average utilization") +
       utilTile(`${schoolYear(schoolLatestYear + PROJ_YEARS)} (proj.)`, s.projUtil, "Projected enrollment ÷ capacity, if the recent trend continues") +
       besTile(f ? f.bes : null) +
@@ -525,7 +535,11 @@
         "Share of students living within 1 mile of the school (2 miles for secondary schools), from BPS’s facilities planning metrics, compared with the average for this school level");
     const allYears = s.proj != null ? [...years, ...Array.from({ length: PROJ_YEARS }, (_, i) => s.lastY + i + 1)] : years;
     const actual = allYears.map((y) => (s.years.has(y) ? num(s.years.get(y), "total_cnt") : null));
-    const ds = [line("Students", actual, t.s[0], { pointRadius: 3 })];
+    const ds = [line("Students (state count)", actual, t.s[0], { pointRadius: 3 })];
+    if (s.bpsCount != null) {
+      ds.push(line("BPS count", allYears.map((y) => (y === s.lastY ? s.bpsCount : null)), t.s[1],
+        { pointRadius: 5, pointStyle: "rectRot", showLine: false }));
+    }
     if (s.proj != null) {
       ds.push(line("Projected", allYears.map((y) => (y === s.lastY ? s.latest : y === s.lastY + PROJ_YEARS ? s.proj : null)), t.s[0],
         { borderDash: [5, 4], pointRadius: (c) => (c.dataIndex === allYears.length - 1 ? 3 : 0), spanGaps: true }));
@@ -579,9 +593,10 @@
       const { list, latestYear } = prepSchools(rows);
       schools = list;
       schoolLatestYear = latestYear;
-      const cur = schools.filter((x) => x.open);
+      // District averages count only schools in BPS's facilities file; schools without a building record have closed.
+      const cur = schools.filter((x) => x.open && x.fac);
       const latestRec = (x) => x.years.get(x.lastY);
-      const tot = cur.reduce((t, x) => t + (x.latest || 0), 0);
+      const tot = cur.reduce((t, x) => t + (x.stateLatest || 0), 0);
       DIST_AVG = {
         swd: tot ? cur.reduce((t, x) => t + (num(latestRec(x), "swd_cnt") || 0), 0) / tot : null,
         el: tot ? cur.reduce((t, x) => t + (num(latestRec(x), "el_cnt") || 0), 0) / tot : null,
