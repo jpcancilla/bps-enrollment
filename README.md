@@ -31,9 +31,9 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 
 - **Headline numbers** for whatever is selected: seats, students, empty seats, and how full the buildings are now and projected, plus how many schools are under 60% or over 100% full.
 - **Table:** school, grades, students, seats, and a color-coded "Fall 2026 Utilization" bar, with a mark at 100% of capacity. Orange is under 60%, blue 60–100%, purple over 100%.
-- **Filters** (choose more than one in each row; the rows work together):
-  - **Serves:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls.
-  - **Full now:** under 60%, 60–85%, 85–100%, over 100%.
+- **Filters** (choose more than one in each row; the rows work together). Open enrollment, special application and in-district charter are selected when the page opens, and the first school's profile opens with them.
+  - **Grades Served:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls.
+  - **% Students Assigned:** under 60%, 60–85%, 85–100%, over 100%.
   - **Type:** open enrollment, special application (including the three exam schools), in-district charter, and day school.
 - **Who serves students with disabilities?** A dot chart under the explorer: one dot per open school, placed by its share of students with disabilities (state count) and colored by school type, with each type's enrollment-weighted average. Selecting a dot opens the school's profile. Day schools are left out.
   A toggle switches the same chart to English language learners.

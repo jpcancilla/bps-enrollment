@@ -46,7 +46,8 @@
   // Multi-select filters: an empty set means "All". Within a filter, any selected option matches;
   // across the two filters, a school must match both.
   const levelSel = new Set();
-  const typeSel = new Set();
+  // Day schools are hidden by default; the other three types start selected.
+  const typeSel = new Set(["open", "special", "charter"]);
   const matchBands = (s) => levelSel.size === 0 || s.bands.some((b) => levelSel.has(b));
   const matchType = (s) => typeSel.size === 0 || typeSel.has(s.type);
   const utilSel = new Set();
@@ -749,6 +750,9 @@
       $("school-status").textContent = "";
       $("exp-body").hidden = false;
       renderSchoolTable();
+      // Open the first school's profile so its tiles show on arrival.
+      const first = document.querySelector("#t-schools-table tbody tr[data-code]");
+      if (first && !selectedCode) { selectedCode = first.dataset.code; renderSchoolTable(); renderSchoolDetail(); }
       renderSwarms();
       document.querySelectorAll("#swd-toggle button").forEach((b) => b.addEventListener("click", () => { swarmGroup = b.dataset.group; renderSwarms(); }));
       let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderSwarms, 150); });
