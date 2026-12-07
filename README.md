@@ -26,9 +26,8 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 | School explorer: do buildings fit their students? | Every open school, including in-district charters: seats vs. students, utilization now and in three years if its trend continues. Each school has a profile with color-coded utilization, building quality, special education space, and how its students compare with the district |
 | Who serves students with disabilities? | One dot per school, colored by type, with a toggle for English language learners |
 | **Enrollment history** (`trends.html`) | |
-| Three decades of enrollment | District total since 1994, with a 10-year view and a data table |
+| Three decades of enrollment: who is enrolled | Total enrollment, students with disabilities and English learners since 1994 (English learners dashed before the state's 2010–11 definition change), with a 10-year view and a data table |
 | Where the losses are: grade levels | Grade bands (K0–K1, K2–6, 7–8, 9–12) indexed to 2015–16 |
-| Who is enrolled | Total enrollment, students with disabilities and English learners over time |
 
 ### School explorer
 

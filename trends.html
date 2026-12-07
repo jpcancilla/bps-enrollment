@@ -36,15 +36,17 @@
     <section class="card" aria-labelledby="t-trend">
       <div class="card-head">
         <div>
-          <h2 id="t-trend">Three decades of enrollment</h2>
-          <p class="sub" id="trend-sub">Total students enrolled on October 1 each year, pre-K through grade 12.</p>
+          <h2 id="t-trend">Three decades of enrollment: who is enrolled</h2>
+          <p class="sub" id="trend-sub">Students enrolled on October 1 each year, pre-K through grade 12: all students, students with disabilities and English learners. Students can be in both groups.</p>
         </div>
         <div class="seg" role="group" aria-label="Time range">
           <button type="button" data-range="all" aria-pressed="true">Since 1994</button>
           <button type="button" data-range="10" aria-pressed="false">Last 10 years</button>
         </div>
       </div>
-      <div class="chart"><canvas id="c-trend" role="img" aria-label="Line chart of total BPS enrollment by year"></canvas></div>
+      <p class="callout" id="group-callout"></p>
+      <div class="chart"><canvas id="c-trend" role="img" aria-label="Line chart of total BPS enrollment, students with disabilities and English learners by year since 1994"></canvas></div>
+      <p class="note">Break in definitions: the state changed how it counts English learners in 2010–11, so that line is dashed before the change and the jump that year is not real growth.</p>
       <details class="table-toggle">
         <summary>View as table</summary>
         <div class="table-scroll"><table id="t-district"></table></div>
@@ -57,20 +59,13 @@
       <p class="callout" id="grade-callout"></p>
       <div class="chart"><canvas id="c-grades" role="img" aria-label="Line chart of enrollment index by grade band"></canvas></div>
     </section>
-    <section class="card" aria-labelledby="t-groups">
-      <h2 id="t-groups">Who is enrolled: a shrinking district with growing needs</h2>
-      <p class="sub">Number of students enrolled overall, with disabilities, and learning English. Students can be in both groups.</p>
-      <p class="callout" id="group-callout"></p>
-      <div class="chart"><canvas id="c-groups" role="img" aria-label="Line chart of total enrollment, students with disabilities and English learners by year"></canvas></div>
-      <p class="note">Break in definitions: the state changed how it counts English learners in 2011, so earlier years are not shown here.</p>
-    </section>
     <section class="card methods" id="about" aria-labelledby="t-methods">
       <h2 id="t-methods">About the data</h2>
       <ul>
         <li><strong>Source:</strong> Massachusetts Department of Elementary and Secondary Education (DESE), “Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations,” published on the state’s <a href="https://educationtocareer.data.mass.gov/" rel="noopener">Education-to-Career data hub</a>. Counts are as of October 1 of each school year.</li>
         <li><strong>Years:</strong> labeled by the spring year, so “2026” means the 2025–26 school year.</li>
         <li><strong>Scope:</strong> the Boston school district as reported by DESE (district code 00350000). Commonwealth charter schools in Boston are separate districts and are not included. Figures BPS publishes can run slightly higher because they may count in-district charter schools.</li>
-        <li><strong>Definitions change:</strong> the state changed how it counts English learners in 2011, so earlier years are left out of that chart; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is not shown.</li>
+        <li><strong>Definitions change:</strong> the state changed how it counts English learners in 2010–11, so the earlier years are dashed and not directly comparable; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is not shown.</li>
         <li><strong>Live data:</strong> district history is bundled with the site. School records load from the state’s API when the page opens, so they update when the state publishes a new year.</li>
       </ul>
       <p class="byline">Built by John Cancilla · <a href="https://www.linkedin.com/in/john-cancilla/" rel="noopener">LinkedIn</a> · <a href="https://github.com/jpcancilla/bps-enrollment" rel="noopener">View the code</a></p>

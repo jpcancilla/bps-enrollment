@@ -229,17 +229,38 @@
     if (!$("c-trend")) return;
     const t = theme();
     const latest = district[district.length - 1].year;
-    const rows = trendRange === "all" ? district : district.filter((r) => r.year >= latest - 10);
-    const opts = baseOptions(t, { legend: false });
-    opts.plugins.tooltip.callbacks.title = (items) => `${schoolYear(Number(items[0].label))} school year`;
     const full = trendRange === "all";
-    opts.scales.y.beginAtZero = full;
+    const rows = full ? district : district.filter((r) => r.year >= latest - 10);
+    const EL_BREAK = 2011; // the state changed its English learner definition in 2010–11
+    const first = rows[0], last = rows[rows.length - 1];
+    const elFirst = rows.find((r) => r.year >= EL_BREAK) || first;
+    const moved = (c) => (c < 0 ? `fell ${pct(-c)}` : c > 0 ? `rose ${pct(c)}` : "held steady");
+    const share = (r) => pct(r.swd / r.total);
+    $("group-callout").textContent =
+      `Since ${schoolYear(first.year)}, total enrollment ${moved(last.total / first.total - 1)} (${fmt.format(first.total)} → ${fmt.format(last.total)}), ` +
+      `while students with disabilities ${moved(last.swd / first.swd - 1)} (${fmt.format(first.swd)} → ${fmt.format(last.swd)}), ` +
+      `so their share of students went from ${share(first)} to ${share(last)}. ` +
+      `English learners ${moved(last.el / elFirst.el - 1)} since ${schoolYear(elFirst.year)} (${fmt.format(elFirst.el)} → ${fmt.format(last.el)})` +
+      (elFirst !== first ? `, the first year under the state’s current definition.` : `.`);
+    const opts = baseOptions(t, { legend: "direct", yMin: 0 });
+    opts.plugins.directLabels = { enabled: true, color: t.text };
+    opts.plugins.tooltip.callbacks.title = (items) => `${schoolYear(Number(items[0].label))} school year`;
+    opts.plugins.tooltip.callbacks.label = (c) => ` ${c.dataset.label}: ${fmt.format(c.parsed.y)}` +
+      (c.dataset.label === "English learners" && Number(c.label) < EL_BREAK ? " (earlier definition)" : "");
+    opts.scales.y.title = { display: true, text: "Students", color: t.text2 };
+    const years = rows.map((r) => r.year);
+    const dashBefore = { segment: { borderDash: (ctx) => (years[ctx.p1DataIndex] <= EL_BREAK ? [5, 4] : undefined) } };
+    const pts = full ? { pointRadius: 0, pointHoverRadius: 4 } : { pointRadius: 3 };
     draw("c-trend", {
       type: "line",
       data: {
-        labels: rows.map((r) => r.year),
-        datasets: [line("Total enrollment", rows.map((r) => r.total), t.s[0],
-          full ? { fill: { target: "origin" }, backgroundColor: t.s[0] + "1f" } : { pointRadius: 3 })],
+        labels: years,
+        datasets: [
+          line("Total enrollment", rows.map((r) => r.total), t.s[0],
+            Object.assign({}, pts, full ? { fill: { target: "origin" }, backgroundColor: t.s[0] + "1a" } : {})),
+          line("With disabilities", rows.map((r) => r.swd), t.s[2], pts),
+          line("English learners", rows.map((r) => r.el), t.s[1], Object.assign({}, pts, dashBefore)),
+        ],
       },
       options: opts,
     });
@@ -254,6 +275,7 @@
     ).join("");
     $("t-district").innerHTML = head + `<tbody>${body}</tbody>`;
   }
+
 
   function renderGrades() {
     if (!$("c-grades")) return;
@@ -279,6 +301,7 @@
       options: opts,
     });
   }
+
 
   function renderGroups() {
     if (!$("c-groups")) return;
