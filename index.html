@@ -43,19 +43,6 @@
       <p class="callout" id="grade-callout"></p>
       <div class="chart"><canvas id="c-grades" role="img" aria-label="Line chart of enrollment index by grade band"></canvas></div>
     </section>
-
-    <section class="card" aria-labelledby="t-types">
-      <h2 id="t-types">Where the losses are: school types</h2>
-      <p class="sub">Total enrollment in each type of school, indexed so 2020–21 = 100. Each year counts every school of that type that reported, so closures and mergers are included.</p>
-      <p class="callout" id="type-callout"></p>
-      <div id="type-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
-      <div class="chart"><canvas id="c-types" role="img" aria-label="Line chart of enrollment index by school type"></canvas></div>
-      <details class="table-toggle">
-        <summary>View as table</summary>
-        <div class="table-scroll"><table id="t-types-table"></table></div>
-      </details>
-    </section>
-
     <section class="card" aria-labelledby="t-groups">
       <h2 id="t-groups">Who is enrolled: a shrinking district with growing needs</h2>
       <p class="sub">Number of students enrolled overall, with disabilities, and learning English. Students can be in both groups.</p>
@@ -75,6 +62,7 @@
       <p class="filter-hint">Select one or more options in each row.</p>
       <div class="filter-row"><span class="filter-label">Serves</span><div class="chips" id="level-chips" role="group" aria-label="Filter by grade band served"></div></div>
       <div class="filter-row"><span class="filter-label">Type</span><div class="chips" id="type-chips" role="group" aria-label="Filter by school type"></div></div>
+      <div class="filter-row"><span class="filter-label">Utilization</span><div class="chips" id="util-chips" role="group" aria-label="Filter by building utilization"></div></div>
       <div id="school-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
       <div class="table-scroll schools-scroll">
         <table id="t-schools-table" class="schools" hidden>
@@ -86,6 +74,9 @@
               <th scope="col" data-sort="base" class="num" id="th-base">2021</th>
               <th scope="col" data-sort="latest" class="num" id="th-latest">Latest</th>
               <th scope="col" data-sort="chg" class="num" aria-sort="ascending">Change</th>
+              <th scope="col" data-sort="capacity" class="num">Capacity</th>
+              <th scope="col" data-sort="util5" class="num" title="Enrollment ÷ capacity, averaged over 5 years (BPS)">Util. 5-yr avg</th>
+              <th scope="col" data-sort="projUtil" class="num" id="th-proj" title="Projected enrollment ÷ capacity, if the school’s recent trend continues">Projected</th>
               <th scope="col" data-sort="swd" class="num">With disabilities</th>
               <th scope="col" data-sort="el" class="num">English learners</th>
             </tr>
@@ -101,7 +92,7 @@
         <p class="sub" id="detail-sub"></p>
         <div class="detail-grid">
           <div>
-            <h4>Total enrollment</h4>
+            <h4>Enrollment, projection and building capacity</h4>
             <div class="chart small"><canvas id="c-school" role="img" aria-label="Line chart of this school's enrollment"></canvas></div>
           </div>
           <div>
@@ -120,11 +111,13 @@
         <li><strong>Scope:</strong> the Boston school district as reported by DESE (district code 00350000). Commonwealth charter schools in Boston are separate districts and are not included. Figures BPS publishes can run slightly higher because they may count in-district charter schools.</li>
         <li><strong>Grade bands:</strong> the explorer uses the same bands as the grade-level chart (K0–K1, K2–6, 7–8, 9–12). A school counts under every band it enrolls students in, based on its latest year, so a PK–8 school appears under K0–K1, K2–6 and 7–8.</li>
         <li><strong>School types:</strong> special application schools are Boston Arts Academy, Madison Park and the three exam schools (labeled in the table). In-district (Horace Mann) charters are part of BPS but report to the state as their own districts, so the explorer adds them separately. Boston Day and Evening Academy, Boston Green Academy and Kennedy Academy are in-district charters that also require an application. Day schools are BPS’s separate special education day schools. All other schools are open enrollment. The full list is in <code>data/school_types.json</code>.</li>
+        <li><strong>Buildings:</strong> capacity, 5-year average utilization, Building Experience Score and continuum of services come from BPS’s <a href="https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data" rel="noopener">Long-Term Facilities Planning decision-making metrics</a> (updated November 2, 2026). The file lists buildings, so schools with more than one building are combined: capacity is added up and utilization is weighted by building size. Schools without a building record show “—”.</li>
+        <li><strong>Projections:</strong> each open school’s projected enrollment extends its straight-line trend since 2020–21 three years forward from its latest count, then divides by building capacity. It is a simple trend line, not a forecast: it does not account for closures, mergers, grade changes, new housing or assignment policy. Utilization (5-year average) is BPS’s own measure; projected utilization uses state enrollment counts, which can differ slightly from BPS’s.</li>
         <li><strong>School changes:</strong> schools that closed, merged or were renamed with a new state code appear as separate records. “Open schools only” shows schools that reported in the latest year.</li>
         <li><strong>Definitions change:</strong> English learner counts shift in 2011; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>
         <li><strong>Live data:</strong> district history is bundled with the site. School records load from the state’s API when the page opens, so they update when the state publishes a new year.</li>
       </ul>
-      <p class="byline">Built by <span id="author">John Cancilla</span> · <a href="https://github.com/jpcancilla/bps-enrollment" id="repo-link" rel="noopener">View the code</a></p>
+      <p class="byline">Built by <span id="author">John Cancilla</span> · <a href="https://www.linkedin.com/in/john-cancilla/" rel="noopener">LinkedIn</a> · <a href="https://github.com/jpcancilla/bps-enrollment" id="repo-link" rel="noopener">View the code</a></p>
     </section>
   </main>
 

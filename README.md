@@ -1,18 +1,19 @@
-# Boston Public Schools Enrollment Trends
+# Boston Public Schools Enrollment & Facilities Explorer
 
-An interactive web app that looks at three decades of Boston Public Schools (BPS) enrollment by grade level, student group and school, using Massachusetts open data.
+An interactive web app that puts three decades of Boston Public Schools (BPS) enrollment next to the buildings students learn in. It shows where enrollment is falling, which students are still enrolled, and how full each school building is now and may be in three years.
 
-**Live site:** `https://jpcancilla.github.io/bps-enrollment/`
+**Live site:** [jpcancilla.github.io/bps-enrollment](https://jpcancilla.github.io/bps-enrollment/)
 
 ## Why this project
 
-BPS is planning for a smaller district. Enrollment has fallen from about 63,800 students in 1997–98 to about 44,400 in 2025–26, and the district has voted to close more schools. Decisions about buildings, staffing and budgets depend on knowing **where** enrollment is falling and **who** is still enrolled. This tool puts that picture in one place.
+BPS is planning for a smaller district. Enrollment has fallen from about 63,800 students in 1997–98 to about 44,400 in 2025–26, and the district has voted to close more schools. Decisions about buildings, staffing and budgets depend on knowing **where** enrollment is falling, **who** is still enrolled, and **how well each building's size fits its students**. This tool combines state enrollment data with BPS's own facilities planning metrics to show that in one place.
 
-## Key findings (2025–26 data)
+## Key findings
 
-- **30% fewer students than in 1998**, and **17% fewer than ten years ago**.
-- **Elementary grades are shrinking fastest.** Grades 1–5 are down about 21% since 2015–16. Smaller elementary classes now mean smaller middle and high school classes later.
-- **Needs are not shrinking at the same rate.** Total enrollment fell 17% over the decade, but the number of students with disabilities went *up* about 3%. Their share rose from 19.7% to 24.4%. That matters for special education staffing, specialized classroom space and transportation.
+- **30% fewer students than in 1998, and 17% fewer than ten years ago** (53,530 in 2015–16 to 44,416 in 2025–26).
+- **The early grades are shrinking fastest.** K2 through grade 6 is down about 19% since 2015–16, more than any other grade band. Smaller elementary classes now mean smaller middle and high school classes later.
+- **Fewer students does not mean fewer students with disabilities.** While total enrollment fell 17%, the number of students with disabilities rose about 3% (10,555 to 10,832), which affects special education staffing, specialized classroom space and transportation.
+- **Too many seats in some buildings, too few in others.** BPS buildings have about 50,700 seats for about 44,600 students (roughly 88% full). Even so, 40 buildings averaged over 100% utilization in the last five years, while 9 averaged under 60%.
 
 ## What's in the app
 
@@ -20,20 +21,54 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 |---|---|
 | Headline figures | Current enrollment, 1-year and 10-year change, share of students with disabilities |
 | Three decades of enrollment | District total since 1994, with a 10-year view and a data table |
-| Where the losses are | Grade bands (Pre-K/K, 1–5, 6–8, 9–12) indexed to a common base year |
-| Who is enrolled | Shares of high-needs students, English learners and students with disabilities |
-| School explorer | Every school since 2015–16: searchable, sortable, with each school's trend |
+| Where the losses are: grade levels | Grade bands (K0–K1, K2–6, 7–8, 9–12) indexed to 2015–16 |
+| Who is enrolled | Total enrollment, students with disabilities and English learners over time |
+| School explorer | Every school since 2020–21, including in-district charters. Searchable and sortable, with capacity, 5-year utilization, projected utilization, and each school's enrollment trend against its building capacity |
+
+### School explorer filters
+
+All filters allow more than one choice and work together:
+
+- **Serves:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls, so a PK–8 school appears under three.
+- **Type:** open enrollment, special application (including the three exam schools), in-district charter, and day school.
+- **Utilization:** under 60%, 60–85%, 85–100%, over 100%, or no building data.
+
+The summary above the table updates with each selection, reporting enrollment change, enrollment within the selected grade bands, seats versus students, and projected utilization.
 
 ## Data
 
-- **Source:** Massachusetts DESE, *Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations* ([Education-to-Career data hub](https://educationtocareer.data.mass.gov/), dataset `t8td-gens`). Counts are as of October 1.
-- **District history** (1994–present) is stored in `data/district.json`.
-- **School records** load in the browser from the state's open data API, so new years show up automatically. To work offline, run `python scripts/refresh_data.py --schools` to save `data/schools.json`, which the app uses first if it's present.
-- **Caveats:** English learner definitions change in 2011. "High needs" begins in 2013 and drops in 2015 because the low-income measure changed. Low-income counts are missing from 2015 to 2021. Schools that closed, merged or got new state codes appear as separate records. Commonwealth charter schools are not included.
+| Data | Source | How it's used |
+|---|---|---|
+| District enrollment, 1994–present | Massachusetts DESE, *Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations* ([Education-to-Career data hub](https://educationtocareer.data.mass.gov/), dataset `t8td-gens`) | Stored in `data/district.json` |
+| School enrollment, 2020–21–present | Same DESE dataset, for BPS and its six in-district (Horace Mann) charter schools | Loaded live from the state's open data API when the page opens |
+| Building capacity, utilization, Building Experience Score, continuum of services | BPS Long-Term Facilities Planning [decision-making metrics](https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data), updated November 2, 2026 | Stored in `data/facilities.json`, matched to state school codes |
+| School types | BPS high school choice list (special application and exam schools), BPS school types page (in-district charters), BPS special education day schools | Stored in `data/school_types.json` and editable |
+
+### Methods and caveats
+
+- **Years** are labeled by the spring year, so "2026" means the 2025–26 school year. Counts are as of October 1.
+- **In-district charters** are part of BPS but report to the state as separate districts. The school explorer adds them back. District-level charts use the state's Boston district count, which does not include them.
+- **Buildings vs. schools:** the facilities file lists buildings. Schools with more than one building (Eliot, Kilmer, Roosevelt, Shaw-Taylor, Kennedy Academy) are combined: capacity is added up, and utilization and Building Experience Score are weighted by building capacity.
+- **Projected utilization** extends each open school's straight-line enrollment trend since 2020–21 three years forward from its latest count, then divides by building capacity. It is a trend line, not a forecast, and does not account for closures, mergers, grade reconfigurations, new housing or assignment policy.
+- **Matching gaps:** Frederick Elementary appears in the facilities file but not in the state's 2025–26 records. Clap, Community Academy, Dever, Excel High, Lyon High and Winthrop have state records but no building record, and Margarita Muñiz Academy has no listed capacity.
+- **Definitions change over time:** English learner counts shift in 2011, and low-income counts are missing from 2015 to 2021, when the state used a different measure.
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, with [Chart.js](https://www.chartjs.org/) (bundled in `vendor/`). There's no build step or server. It's hosted on GitHub Pages and supports light and dark modes and phone layouts.
+Plain HTML, CSS and JavaScript, with [Chart.js](https://www.chartjs.org/) bundled in `vendor/`. There's no build step or server. It's hosted on GitHub Pages and supports light and dark modes and phone layouts.
+
+## Project files
+
+```
+index.html               Page layout and text
+app.js                   Data loading, calculations, charts and filters
+styles.css               Styling, including dark mode
+data/district.json       District enrollment, 1994–present
+data/facilities.json     BPS building metrics, keyed by state school code
+data/school_types.json   School type lookup (edit to reclassify a school)
+scripts/refresh_data.py  Downloads fresh enrollment data from the state
+vendor/chart.umd.min.js  Chart.js
+```
 
 ## Run it locally
 
@@ -46,13 +81,16 @@ python -m http.server 8000
 
 ```bash
 python scripts/refresh_data.py            # district history
-python scripts/refresh_data.py --schools  # also cache school records
+python scripts/refresh_data.py --schools  # also save school records to data/schools.json
 ```
+
+If `data/schools.json` exists, the site uses it instead of calling the state's API.
 
 ## Roadmap
 
-- **v2:** Add building capacity and utilization (enrollment vs. seats) with a map by neighborhood.
-- **v3:** Add 5-year projections from grade progression and birth data, and compare them with the schools on the closure list.
+- Map of schools by neighborhood, colored by utilization
+- Building condition (Building Experience Score) compared with demand and utilization
+- Special education capacity: buildings that provide a continuum of services compared with where students with disabilities are enrolled
 
 ---
-Built by [Your Name] · [LinkedIn](https://www.linkedin.com/) · Data: Massachusetts DESE
+Built by John Cancilla · [LinkedIn](https://www.linkedin.com/in/john-cancilla/) · Data: Massachusetts DESE and Boston Public Schools
