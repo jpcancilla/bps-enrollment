@@ -211,9 +211,9 @@
       `<div class="kpi"><p class="label">${label}</p><p class="value ${cls}">${value}</p><p class="ctx">${ctx}</p></div>`;
     if (rated.length) {
       $("headline").textContent = `Boston has about ${round(seats - kids)} empty school seats, yet ${over} schools are over capacity`;
-      $("lede").textContent =
+      $("lede").innerHTML =
         `Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, but not evenly. Some buildings are packed while ${under} are less than 60% utilized. ` +
-        `Using BPS facilities planning data and three decades of state enrollment records, this site shows which school buildings fit their students, which don’t, and why.`;
+        `Using <a href="https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data" rel="noopener">BPS facilities planning data</a> and three decades of state enrollment records, this site shows which school buildings fit their students, which don’t, and why.`;
       $("kpis").innerHTML =
         kpi("Empty seats", fmt.format(seats - kids), `across ${rated.length} schools, fall 2026`) +
         kpi("Over capacity", fmt.format(over), `schools with more students than seats`) +
@@ -460,9 +460,9 @@
         `If each school’s recent trend continues, ${withCap.filter((x) => x.projUtil != null && x.projUtil < 0.6).length} would be under 60% by ${projYear}.`
       : "No schools with building data match these filters.";
     const noCap = pool.filter((x) => !(x.capacity > 0)).map((x) => x.name).sort();
-    $("exp-foot").textContent = `Students are BPS’s October count from its facilities planning file. ` +
+    $("exp-foot").innerHTML = `Students and seats come from <a href="https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data" rel="noopener">BPS’s Long-Term Facilities Planning data</a> (October enrollment snapshot). ` +
       `Recently closed schools, including Clap, Community Academy, Dever, Excel, Lyon and Winthrop, are not listed.` +
-      (noCap.length ? ` BPS has not provided the capacity of ${andList(noCap)}, so ${noCap.length === 1 ? "it is" : "they are"} left out of the totals.` : "");
+      (noCap.length ? ` BPS has not provided the capacity of ${escapeHtml(andList(noCap))}, so ${noCap.length === 1 ? "it is" : "they are"} left out of the totals.` : "");
   }
 
   function chip(attr, id, label, pressed, n) {
