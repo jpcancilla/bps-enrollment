@@ -23,17 +23,17 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 | Three decades of enrollment | District total since 1994, with a 10-year view and a data table |
 | Where the losses are: grade levels | Grade bands (K0–K1, K2–6, 7–8, 9–12) indexed to 2015–16 |
 | Who is enrolled | Total enrollment, students with disabilities and English learners over time |
-| School explorer | Every school since 2020–21, including in-district charters. Searchable and sortable, with capacity, 5-year utilization, projected utilization, and each school's enrollment trend against its building capacity |
+| School explorer: do buildings fit their students? | Every open school, including in-district charters: seats vs. students, how full each building is now, and how full it would be in three years if its trend continues. Each school has a profile with color-coded utilization, building quality, special education space, and how its students compare with the district |
 
-### School explorer filters
+### School explorer
 
-All filters allow more than one choice and work together:
-
-- **Serves:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls, so a PK–8 school appears under three.
-- **Type:** open enrollment, special application (including the three exam schools), in-district charter, and day school.
-- **Utilization:** under 60%, 60–85%, 85–100%, over 100%, or no building data.
-
-The summary above the table updates with each selection, reporting enrollment change, enrollment within the selected grade bands, seats versus students, and projected utilization.
+- **Headline numbers** for whatever is selected: seats, students, empty seats, and how full the buildings are now and projected, plus how many schools are under 60% or over 100% full.
+- **Table:** school, grades, students, seats, and color-coded bars for "full now" and the 2028–29 projection, with a mark at 100% of capacity. Orange is under 60%, blue 60–100%, purple over 100%.
+- **Filters** (choose more than one in each row; the rows work together):
+  - **Serves:** grade bands K0–K1, K2–6, 7–8 and 9–12. A school counts under every band it enrolls.
+  - **Full now:** under 60%, 60–85%, 85–100%, over 100%.
+  - **Type:** open enrollment, special application (including the three exam schools), in-district charter, and day school.
+- **School profile:** full now, BPS's 5-year average and projected utilization; Building Experience Score; whether the building can serve all students (BPS's continuum-of-services rating); and the shares of students with disabilities, multilingual learners and students living nearby, each compared with the district or school-level average. Next to it, a chart of enrollment against the building's seats, with the projection.
 
 ## Data
 
@@ -49,7 +49,7 @@ The summary above the table updates with each selection, reporting enrollment ch
 - **Years** are labeled by the spring year, so "2026" means the 2025–26 school year. Counts are as of October 1.
 - **In-district charters** are part of BPS but report to the state as separate districts. The school explorer adds them back. District-level charts use the state's Boston district count, which does not include them.
 - **Buildings vs. schools:** the facilities file lists buildings. Schools with more than one building (Eliot, Kilmer, Roosevelt, Shaw-Taylor, Kennedy Academy) are combined: capacity is added up, and utilization and Building Experience Score are weighted by building capacity.
-- **Projected utilization** extends each open school's straight-line enrollment trend since 2020–21 three years forward from its latest count, then divides by building capacity. It is a trend line, not a forecast, and does not account for closures, mergers, grade reconfigurations, new housing or assignment policy.
+- **Full now** divides each school's latest state enrollment count by its BPS building capacity. **Projected utilization** extends each open school's straight-line enrollment trend since 2020–21 three years forward from its latest count, then divides by building capacity. It is a trend line, not a forecast, and does not account for closures, mergers, grade reconfigurations, new housing or assignment policy.
 - **Matching gaps:** Frederick Elementary appears in the facilities file but not in the state's 2025–26 records. Clap, Community Academy, Dever, Excel High, Lyon High and Winthrop have state records but no building record, and Margarita Muñiz Academy has no listed capacity.
 - **Definitions change over time:** English learner counts shift in 2011, and low-income counts are missing from 2015 to 2021, when the state used a different measure.
 

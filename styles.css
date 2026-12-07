@@ -17,6 +17,15 @@
   --down: #b4322f;
   --up: #006c10;
   --row-hover: #f1f6fd;
+  --u-under: #e8590c; --u-under-bg: #fdf0e8; --u-under-bd: #f5c6a8; --u-under-tx: #a33b00;
+  --u-mid: #257de0; --u-mid-bg: #eef5fd; --u-mid-bd: #b9d6f6; --u-mid-tx: #1b4f8f;
+  --u-over: #4b2bb8; --u-over-bg: #f1eefc; --u-over-bd: #cbc1f3; --u-over-tx: #3a2290;
+  --track: #ebe9e4; --tick: #191919;
+  --bes: #0f8f7a; --bes-off: #cfe6e0; --bes-bg: #eaf6f3; --bes-bd: #aedbd0;
+  --yes: #0a8a1e; --yes-tx: #0f6b1f; --yes-bg: #e9f7ec; --yes-bd: #a9dcb3;
+  --no-bg: #f1f0ec; --no-bd: #d6d3cc;
+  --above1: #8f7be8; --above2: #4b2bb8; --above1-bg: #f1eefc; --above2-bg: #e4defa; --above-bd: #cbc1f3; --above-tx: #3a2290;
+  --below1: #7d8fa3; --below2: #3f5268; --below1-bg: #eef1f4; --below2-bg: #dde3ea; --below-bd: #bcc6d1; --below-tx: #2f3f51;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -38,6 +47,15 @@
     --down: #eb6263;
     --up: #3ccf55;
     --row-hover: #1f2a38;
+    --u-under: #f27a3a; --u-under-bg: #2e1d13; --u-under-bd: #6b3a1c; --u-under-tx: #f7a77a;
+    --u-mid: #4a9bf0; --u-mid-bg: #15233a; --u-mid-bd: #2b4c7a; --u-mid-tx: #9cc7f7;
+    --u-over: #9887ef; --u-over-bg: #221c3d; --u-over-bd: #4a3f86; --u-over-tx: #c3b8f7;
+    --track: #2e2e2e; --tick: #efefef;
+    --bes: #2fbfa3; --bes-off: #234a42; --bes-bg: #132a26; --bes-bd: #26544b;
+    --yes: #3ccf55; --yes-tx: #7fe08f; --yes-bg: #132a18; --yes-bd: #2a5a33;
+    --no-bg: #232323; --no-bd: #3a3a3a;
+    --above1: #9887ef; --above2: #b9acf7; --above1-bg: #221c3d; --above2-bg: #2d2554; --above-bd: #4a3f86; --above-tx: #c3b8f7;
+    --below1: #8d9fb3; --below2: #b5c3d2; --below1-bg: #1d232a; --below2-bg: #26303b; --below-bd: #3d4b5a; --below-tx: #c3cfdb;
   }
 }
 
@@ -127,3 +145,62 @@ th { font-size: 12px; color: var(--text-secondary); font-weight: 600; text-trans
 .chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface-1); font-weight: 600; }
 .chips .count { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 2px; }
 .filter-hint { font-size: 12px; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* ---------- school explorer ---------- */
+.exp-kpis { margin: 14px 0 8px; }
+.kpi .kpi-arrow { color: var(--text-secondary); font-weight: 500; }
+.kpi.tint-under { background: var(--u-under-bg); border-color: var(--u-under-bd); }
+.kpi.tint-mid { background: var(--u-mid-bg); border-color: var(--u-mid-bd); }
+.kpi.tint-over { background: var(--u-over-bg); border-color: var(--u-over-bd); }
+.kpi .ctx.tone-under, .kpi .ctx.tone-mid, .kpi .ctx.tone-over { font-weight: 600; margin-top: 6px; }
+.exp-line { font-size: 14px; color: var(--text-secondary); margin: 0 0 14px; }
+.muted { color: var(--text-secondary); }
+th.bar-col { min-width: 190px; }
+.ubar { display: flex; align-items: center; gap: 10px; }
+.ubar-track { position: relative; flex: 1; height: 10px; background: var(--track); border-radius: 5px; }
+.ubar-track.mini { height: 8px; flex: none; margin-top: 2px; }
+.ubar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.ubar-tick { position: absolute; left: 66.67%; top: -3px; bottom: -3px; width: 2px; background: var(--tick); }
+.ubar-val { width: 44px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.u-under { background: var(--u-under); } .u-mid { background: var(--u-mid); } .u-over { background: var(--u-over); }
+.ubar-fill.proj { background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.45) 4px 8px); }
+.tone-under { color: var(--u-under-tx); } .tone-mid { color: var(--u-mid-tx); } .tone-over { color: var(--u-over-tx); } .tone-yes { color: var(--yes-tx); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: 0; }
+.util-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--text-secondary); margin: 10px 0 4px; align-items: center; }
+.util-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.util-legend .sw { width: 14px; height: 10px; border-radius: 3px; }
+.util-legend .tick { width: 2px; height: 14px; background: var(--tick); }
+.schools td { vertical-align: middle; }
+
+.detail-head p.sub { margin: 4px 0 0; }
+.detail-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; margin-top: 14px; }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 600px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.tile p { margin: 0; }
+.t-label { font-size: 12px; color: var(--text-secondary); }
+.t-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; }
+.t-note { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+.tile.tint-under { background: var(--u-under-bg); border-color: var(--u-under-bd); }
+.tile.tint-mid { background: var(--u-mid-bg); border-color: var(--u-mid-bd); }
+.tile.tint-over { background: var(--u-over-bg); border-color: var(--u-over-bd); }
+.tile.tint-bes { background: var(--bes-bg); border-color: var(--bes-bd); }
+.tile.tint-bes .t-note { font-weight: 400; }
+.segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.segs span { height: 8px; border-radius: 3px; background: var(--bes-off); }
+.segs span.on { background: var(--bes); }
+.tile.tint-yes { background: var(--yes-bg); border-color: var(--yes-bd); }
+.tile.tint-yes svg { color: var(--yes); }
+.tile.tint-no { background: var(--no-bg); border-color: var(--no-bd); }
+.tile.tint-no svg { color: var(--text-secondary); }
+.cmp-line { position: relative; height: 12px; }
+.cmp-axis { position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--border); }
+.cmp-avg { position: absolute; top: 0; width: 2px; height: 12px; background: var(--text-secondary); }
+.cmp-dot { position: absolute; top: 1px; width: 10px; height: 10px; border-radius: 5px; background: var(--text-secondary); }
+.tile.cmp-above1 { background: var(--above1-bg); border-color: var(--above-bd); } .cmp-above1 .cmp-dot { background: var(--above1); }
+.tile.cmp-above2 { background: var(--above2-bg); border-color: var(--above-bd); } .cmp-above2 .cmp-dot { background: var(--above2); }
+.tile.cmp-below1 { background: var(--below1-bg); border-color: var(--below-bd); } .cmp-below1 .cmp-dot { background: var(--below1); }
+.tile.cmp-below2 { background: var(--below2-bg); border-color: var(--below-bd); } .cmp-below2 .cmp-dot { background: var(--below2); }
+.cmp-above1 .cmp-text, .cmp-above2 .cmp-text { color: var(--above-tx); }
+.cmp-below1 .cmp-text, .cmp-below2 .cmp-text { color: var(--below-tx); }

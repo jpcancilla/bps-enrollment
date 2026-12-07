@@ -31,8 +31,8 @@
   let district = [];
   let schools = [];
   let trendRange = "all";
-  let sortKey = "chg";
-  let sortDir = 1;
+  let sortKey = "now";
+  let sortDir = -1;
   let selectedCode = null;
   // Multi-select filters: an empty set means "All". Within a filter, any selected option matches;
   // across the two filters, a school must match both.
@@ -43,6 +43,7 @@
   const utilSel = new Set();
   let FAC = { schools: {} };
   const PROJ_YEARS = 3;
+  // "Full now" = this year's state enrollment ÷ BPS building capacity.
   const UTIL_BINS = [
     { id: "u60", label: "Under 60%", test: (u) => u != null && u < 0.6 },
     { id: "u85", label: "60–85%", test: (u) => u != null && u >= 0.6 && u < 0.85 },
@@ -50,7 +51,11 @@
     { id: "over", label: "Over 100%", test: (u) => u != null && u > 1 },
     { id: "none", label: "No building data", test: (u) => u == null },
   ];
-  const utilBin = (s) => UTIL_BINS.find((b) => b.test(s.util5)).id;
+  const utilBin = (s) => UTIL_BINS.find((b) => b.test(s.now)).id;
+  // Color groups for utilization: orange under 60%, blue 60–100%, purple over 100%.
+  const utilClass = (u) => (u == null ? "none" : u < 0.6 ? "under" : u <= 1 ? "mid" : "over");
+  const utilText = (u) => (u == null ? "No building data" : u < 0.6 ? "Under 60%" : u <= 1 ? "60–100%" : "Over 100%");
+  let DIST_AVG = { swd: null, el: null };
   const matchUtil = (s) => utilSel.size === 0 || utilSel.has(utilBin(s));
   // Straight-line trend: least-squares slope over the school's reported years, added to its latest count.
   function projectEnrollment(years) {
@@ -356,6 +361,7 @@
         util5: fac && fac.util5 != null ? fac.util5 : null,
         proj,
         projUtil: fac && fac.capacity && proj != null ? proj / fac.capacity : null,
+        now: fac && fac.capacity && latest != null ? latest / fac.capacity : null,
         swd: latest ? num(lastR, "swd_cnt") / latest : null,
         el: latest ? num(lastR, "el_cnt") / latest : null,
         grades: gradeSpan(lastR),
@@ -369,124 +375,129 @@
     return { list: out, latestYear };
   }
 
-  function buildingSentence(open) {
-    const withCap = open.filter((x) => x.capacity && x.latest != null);
-    if (!withCap.length) return "";
+  const openSchools = () => schools.filter((x) => x.open);
+
+  function utilBar(u, projected) {
+    if (u == null) return `<span class="muted">—</span>`;
+    const w = (Math.min(u, 1.5) / 1.5) * 100;
+    return `<div class="ubar"><div class="ubar-track"><div class="ubar-fill u-${utilClass(u)}${projected ? " proj" : ""}" style="width:${w.toFixed(1)}%"></div><div class="ubar-tick"></div></div><span class="ubar-val">${pct(u, 0)}</span></div>`;
+  }
+
+  function renderExplorerSummary() {
+    const pool = openSchools().filter((s) => matchBands(s) && matchType(s) && matchUtil(s));
+    const withCap = pool.filter((x) => x.capacity && x.latest != null);
     const seats = withCap.reduce((t, x) => t + x.capacity, 0);
     const kids = withCap.reduce((t, x) => t + x.latest, 0);
     const projKids = withCap.reduce((t, x) => t + (x.proj != null ? x.proj : x.latest), 0);
-    const empty = seats - kids;
-    const one = withCap.length === 1;
-    return `${one ? "Its building has" : `The ${withCap.length} with building data have`} ${fmt.format(seats)} seats for ${fmt.format(kids)} students ` +
-      `(${pct(kids / seats, 0)} full${empty > 0 ? `, about ${fmt.format(empty)} empty seats` : ""}). ` +
-      `If ${one ? "its" : "each school’s"} recent trend continues, ${one ? "it" : "they"} would be about ${pct(projKids / seats, 0)} full by ${schoolYear(schoolLatestYear + PROJ_YEARS)}.`;
-  }
-
-  function renderSchoolSummary() {
-    const latestYear = schoolLatestYear;
-    const pool = schools.filter((s) => matchBands(s) && matchType(s) && matchUtil(s));
-    const selBands = LEVELS.filter((l) => levelSel.has(l.id));
-    const selTypes = TYPE_ORDER.filter((id) => typeSel.has(id));
-    const adj = selTypes.length ? orList(selTypes.map((id) => TYPES.types[id].adj)) + " " : "";
-    const serving = selBands.length ? ` serving ${orList(selBands.map(bandText))}` : "";
-    const noun = `${adj}schools${serving}`;
-    const nounOne = `${adj}school${serving}`;
-    const lvl = selBands.length ? { keys: selBands.flatMap((l) => l.keys) } : null;
-    const both = pool.filter((s) => s.open && !s.isNew);
-    const lost = both.filter((s) => s.chg < 0).length;
-    const lost25 = both.filter((s) => s.chg <= -0.25).length;
-    const closed = pool.filter((s) => !s.open).length;
-    const sumOf = (arr, k) => arr.reduce((t, x) => t + (x[k] || 0), 0);
-    const baseSum = sumOf(both, "base"), latestSum = sumOf(both, "latest");
-    const bandSum = (s, y) => (lvl ? lvl.keys.reduce((t, k) => t + (num(s.years.get(y), k + "_cnt") || 0), 0) : 0);
-    const bandBase = both.reduce((t, x) => t + bandSum(x, x.firstY), 0);
-    const bandLatest = both.reduce((t, x) => t + bandSum(x, x.lastY), 0);
-    const bandName = andList(selBands.map(bandText));
-    $("th-base").textContent = `${SCHOOL_START}*`;
-    $("th-latest").textContent = String(latestYear);
-    $("th-proj").textContent = `Util. ${latestYear + PROJ_YEARS} (proj.)`;
-    $("school-sub").innerHTML =
-      `Every BPS school reported to the state since ${schoolYear(SCHOOL_START)}, including in-district charters. Select a school to see its trend. ` +
-      `<span class="note">*For schools that opened later, the first year they reported.</span>`;
-    if (!both.length) {
-      $("school-callout").textContent = `No ${noun} reported in both ${schoolYear(SCHOOL_START)} and ${schoolYear(latestYear)}.`;
-      return;
-    }
-    $("school-callout").textContent =
-      (both.length === 1
-        ? `The one ${nounOne} open in both ${schoolYear(SCHOOL_START)} and ${schoolYear(latestYear)} ${lost ? "enrolls fewer students now" : "has not lost students"}. `
-        : `Of ${both.length} ${noun} open in both ${schoolYear(SCHOOL_START)} and ${schoolYear(latestYear)}, ${lost} enroll fewer students now, ` +
-          `and ${lost25 === 0 ? "none have" : lost25 === 1 ? "1 has" : lost25 + " have"} lost a quarter or more. `) +
-      (lvl && bandBase
-        ? `${both.length === 1 ? "Its" : "Their"} ${bandName} enrollment went from ${fmt.format(bandBase)} to ${fmt.format(bandLatest)} (${signedPct(bandLatest / bandBase - 1)}); counting all grades, ${fmt.format(baseSum)} to ${fmt.format(latestSum)} (${signedPct(latestSum / baseSum - 1)}). `
-        : `${both.length === 1 ? "It went" : "Together they went"} from ${fmt.format(baseSum)} to ${fmt.format(latestSum)} students (${signedPct(latestSum / baseSum - 1)}). `) +
-      (closed ? `${closed} ${closed === 1 ? "record" : "records"} from that period no longer ${closed === 1 ? "appears" : "appear"}, through closures, mergers or new state codes. ` : "") +
-      buildingSentence(pool.filter((x) => x.open));
+    const nowU = seats ? kids / seats : null, projU = seats ? projKids / seats : null;
+    const projYear = schoolYear(schoolLatestYear + PROJ_YEARS);
+    const tile = (label, value, extra = "", cls = "") => `<div class="kpi ${cls}"><p class="label">${label}</p><p class="value">${value}</p>${extra}</div>`;
+    $("exp-kpis").innerHTML =
+      tile("Seats", seats ? fmt.format(seats) : "—") +
+      tile("Students", seats ? fmt.format(kids) : "—") +
+      tile(seats - kids >= 0 ? "Empty seats" : "Students over capacity", seats ? fmt.format(Math.abs(seats - kids)) : "—") +
+      tile(`Full, now → ${projYear}`,
+        nowU != null ? `${pct(nowU, 0)} <span class="kpi-arrow">→ ${pct(projU, 0)}</span>` : "—",
+        nowU != null ? `<div class="ubar-track mini"><div class="ubar-fill u-${utilClass(nowU)}" style="width:${((Math.min(nowU, 1.5) / 1.5) * 100).toFixed(1)}%"></div><div class="ubar-tick"></div></div>
+          <p class="ctx tone-${utilClass(nowU)}"><i class="dot u-${utilClass(nowU)}"></i>${utilText(nowU)} now · ${utilText(projU)} projected</p>` : "",
+        nowU != null ? `tint-${utilClass(nowU)}` : "");
+    const under = withCap.filter((x) => x.now < 0.6).length, over = withCap.filter((x) => x.now > 1).length;
+    $("exp-line").textContent = withCap.length
+      ? `Of ${withCap.length} ${withCap.length === 1 ? "school" : "schools"} with building data, ${under} ${under === 1 ? "is" : "are"} under 60% full and ${over} ${over === 1 ? "is" : "are"} over 100%. ` +
+        `If each school’s recent trend continues, ${withCap.filter((x) => x.projUtil != null && x.projUtil < 0.6).length} would be under 60% by ${projYear}.`
+      : "No schools with building data match these filters.";
+    const noData = pool.length - withCap.length;
+    $("exp-foot").textContent = (noData ? `${noData} matching ${noData === 1 ? "school has" : "schools have"} no BPS building record and ${noData === 1 ? "is" : "are"} left out of the totals. ` : "") +
+      `Schools that closed or merged since ${schoolYear(SCHOOL_START)} are not listed.`;
+    $("th-proj").textContent = `${projYear} (proj.)`;
   }
 
   function chip(attr, id, label, pressed, n) {
     return `<button type="button" data-${attr}="${id}" aria-pressed="${pressed}"${!pressed && n === 0 ? " disabled" : ""}>${label} <span class="count">${n}</span></button>`;
   }
 
-  function renderLevelChips(openOnly) {
-    const base = schools.filter((s) => (!openOnly || s.open) && matchType(s) && matchUtil(s));
+  function renderLevelChips() {
+    const base = openSchools().filter((s) => matchType(s) && matchUtil(s));
     $("level-chips").innerHTML =
       chip("level", "all", "All", levelSel.size === 0, base.length) +
       LEVELS.map((l) => chip("level", l.id, l.label, levelSel.has(l.id), base.filter((s) => s.bands.includes(l.id)).length)).join("");
   }
 
-  function renderTypeChips(openOnly) {
-    const base = schools.filter((s) => (!openOnly || s.open) && matchBands(s) && matchUtil(s));
+  function renderTypeChips() {
+    const base = openSchools().filter((s) => matchBands(s) && matchUtil(s));
     $("type-chips").innerHTML =
       chip("type", "all", "All", typeSel.size === 0, base.length) +
       TYPE_ORDER.filter((id) => TYPES.types[id]).map((id) => chip("type", id, typeLabel(id), typeSel.has(id), base.filter((s) => s.type === id).length)).join("");
   }
 
-  function renderUtilChips(openOnly) {
-    const base = schools.filter((s) => (!openOnly || s.open) && matchBands(s) && matchType(s));
+  function renderUtilChips() {
+    const base = openSchools().filter((s) => matchBands(s) && matchType(s));
     $("util-chips").innerHTML =
       chip("util", "all", "All", utilSel.size === 0, base.length) +
-      UTIL_BINS.map((b) => chip("util", b.id, b.label, utilSel.has(b.id), base.filter((s) => utilBin(s) === b.id).length)).join("");
+      UTIL_BINS.filter((b) => b.id !== "none").map((b) => chip("util", b.id, b.label, utilSel.has(b.id), base.filter((s) => utilBin(s) === b.id).length)).join("");
   }
 
   function renderSchoolTable() {
     const q = $("school-search").value.trim().toLowerCase();
-    const openOnly = $("open-only").checked;
-    renderLevelChips(openOnly);
-    renderTypeChips(openOnly);
-    renderUtilChips(openOnly);
-    renderSchoolSummary();
-    const rows = schools
-      .filter((s) => (!openOnly || s.open) && matchBands(s) && matchType(s) && matchUtil(s) && (!q || s.name.toLowerCase().includes(q)))
+    renderLevelChips();
+    renderTypeChips();
+    renderUtilChips();
+    renderExplorerSummary();
+    const rows = openSchools()
+      .filter((s) => matchBands(s) && matchType(s) && matchUtil(s) && (!q || s.name.toLowerCase().includes(q)))
       .sort((a, b) => {
         const va = a[sortKey], vb = b[sortKey];
+        if (va == null && vb == null) return 0;
         if (va == null) return 1;
         if (vb == null) return -1;
         return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * sortDir;
       });
     const tbody = document.querySelector("#t-schools-table tbody");
-    tbody.innerHTML = rows.map((s) => {
-      const tag = !s.open ? `<span class="tag">last reported ${s.lastY}</span>` : s.isNew ? `<span class="tag">since ${s.firstY}</span>` : "";
-      const cls = s.chg == null ? "" : s.chg < 0 ? "down" : "up";
-      return `<tr tabindex="0" data-code="${s.code}" class="${s.code === selectedCode ? "selected" : ""}">
-        <td class="name">${escapeHtml(s.name)}${tag}</td>
+    tbody.innerHTML = rows.map((s) => `<tr tabindex="0" data-code="${s.code}" class="${s.code === selectedCode ? "selected" : ""}">
+        <td class="name">${escapeHtml(s.name)}</td>
         <td>${s.grades}</td>
-        <td>${typeLabel(s.type)}${s.typeNote ? `<div class="subnote">${escapeHtml(s.typeNote)}</div>` : ""}</td>
-        <td class="num">${s.base != null ? fmt.format(s.base) : "—"}</td>
         <td class="num">${s.latest != null ? fmt.format(s.latest) : "—"}</td>
-        <td class="num ${cls}">${s.chg != null ? signedPct(s.chg, 0) : "—"}</td>
         <td class="num">${s.capacity != null ? fmt.format(s.capacity) : "—"}</td>
-        <td class="num">${s.util5 != null ? pct(s.util5, 0) : "—"}</td>
-        <td class="num">${s.projUtil != null ? pct(s.projUtil, 0) : "—"}</td>
-        <td class="num">${s.swd != null ? pct(s.swd, 0) : "—"}</td>
-        <td class="num">${s.el != null ? pct(s.el, 0) : "—"}</td>
-      </tr>`;
-    }).join("");
-    if (!rows.length) tbody.innerHTML = `<tr><td colspan="11">No schools match.</td></tr>`;
+        <td>${utilBar(s.now)}</td>
+        <td>${utilBar(s.projUtil, true)}</td>
+      </tr>`).join("");
+    if (!rows.length) tbody.innerHTML = `<tr><td colspan="6">No schools match.</td></tr>`;
     document.querySelectorAll("#t-schools-table th").forEach((th) => {
       th.removeAttribute("aria-sort");
       if (th.dataset.sort === sortKey) th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
     });
+  }
+
+  // ----- detail tiles -----
+  function utilTile(label, u, note) {
+    const c = utilClass(u);
+    return `<div class="tile tint-${c}"${note ? ` title="${escapeHtml(note)}"` : ""}><p class="t-label">${label}</p><p class="t-value">${u != null ? pct(u, 0) : "—"}</p>` +
+      (u != null ? `<div class="ubar-track mini"><div class="ubar-fill u-${c}" style="width:${((Math.min(u, 1.5) / 1.5) * 100).toFixed(1)}%"></div><div class="ubar-tick"></div></div>` : "") +
+      `<p class="t-note tone-${c}">${u != null ? `<i class="dot u-${c}"></i>` : ""}${utilText(u)}</p></div>`;
+  }
+  function besTile(bes) {
+    if (bes == null) return `<div class="tile"><p class="t-label">Building Experience</p><p class="t-value">—</p><p class="t-note">No score</p></div>`;
+    const filled = Math.round(bes);
+    const segs = [0, 1, 2, 3].map((i) => `<span class="${i < filled ? "on" : ""}"></span>`).join("");
+    const shown = Number.isInteger(bes) ? bes : bes.toFixed(1);
+    return `<div class="tile tint-bes" title="BPS Building Experience Score, 0–4: how well the building’s spaces support learning, wellness, staff and families, and its facility condition. It does not rate teaching or the school community."><p class="t-label">Building Experience</p><p class="t-value">${shown} / 4</p><div class="segs" role="img" aria-label="${shown} of 4">${segs}</div><p class="t-note">Scale 0–4</p></div>`;
+  }
+  function continuumTile(c) {
+    const title = "BPS’s continuum-of-services rating: the building has at least 2 classrooms per grade band and the space for inclusion, small-group and substantially separate settings.";
+    if (c == null) return `<div class="tile" title="${title}"><p class="t-label">Building can serve all students?</p><p class="t-value">—</p><p class="t-note">Not rated</p></div>`;
+    return c
+      ? `<div class="tile tint-yes" title="${title}"><p class="t-label">Building can serve all students?</p><p class="t-value tone-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Yes</p></div>`
+      : `<div class="tile tint-no" title="${title}"><p class="t-label">Building can serve all students?</p><p class="t-value"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>No</p></div>`;
+  }
+  function compareTile(label, v, avg, avgLabel, title) {
+    if (v == null || avg == null) return `<div class="tile"><p class="t-label">${label}</p><p class="t-value">—</p></div>`;
+    const d = (v - avg) * 100;
+    const cls = Math.abs(d) < 3 ? "near" : d > 0 ? (d > 10 ? "above2" : "above1") : (d < -10 ? "below2" : "below1");
+    const txt = Math.abs(d) < 3 ? `Near ${avgLabel} (${pct(avg, 0)})` : `${d > 0 ? "+" : "−"}${Math.round(Math.abs(d))} pts ${d > 0 ? "above" : "below"} ${avgLabel} (${pct(avg, 0)})`;
+    const pos = (x) => Math.max(0, Math.min(100, x * 100)).toFixed(1);
+    return `<div class="tile cmp-${cls}" title="${escapeHtml(title)}"><p class="t-label">${label}</p><p class="t-value">${pct(v, 0)}</p>` +
+      `<div class="cmp-line" role="img" aria-label="School ${pct(v, 0)}, ${avgLabel} ${pct(avg, 0)}"><span class="cmp-axis"></span><span class="cmp-avg" style="left:${pos(avg)}%"></span><span class="cmp-dot" style="left:calc(${pos(v)}% - 5px)"></span></div>` +
+      `<p class="t-note cmp-text">${txt}</p></div>`;
   }
 
   function renderSchoolDetail() {
@@ -495,20 +506,23 @@
     if (!s) { box.hidden = true; return; }
     box.hidden = false;
     const t = theme();
-    const years = [...s.years.keys()].sort((a, b) => a - b);
-    const recs = years.map((y) => s.years.get(y));
-    $("detail-name").textContent = s.name;
     const f = s.fac;
-    $("detail-sub").textContent =
-      `Grades ${s.grades} · ${fmt.format(s.latest)} students in ${schoolYear(s.lastY)}` +
-      (s.chg != null ? ` · ${signedPct(s.chg)} since ${schoolYear(s.firstY)}` : "") +
-      (s.open ? "" : " · no longer reported") +
-      (f ? ` · ${f.neighborhood}` +
-        (f.capacity ? ` · capacity ${fmt.format(f.capacity)}` : "") +
-        (f.util5 != null ? ` · ${pct(f.util5, 0)} utilized (5-year average)` : "") +
-        (f.bes != null ? ` · Building Experience Score ${f.bes}/4` : "") +
-        (f.continuum != null ? ` · ${f.continuum ? "provides" : "does not provide"} a continuum of services` : "") +
-        (f.buildings.length > 1 ? ` · ${f.buildings.length} buildings` : "") : " · no building data");
+    const years = [...s.years.keys()].sort((a, b) => a - b);
+    $("detail-name").textContent = s.name;
+    $("detail-sub").textContent = [`Grades ${s.grades}`, f && f.neighborhood, typeLabel(s.type) + (s.typeNote ? ` (${s.typeNote.toLowerCase()})` : ""),
+      `${fmt.format(s.latest)} students in ${schoolYear(s.lastY)}`, f && f.capacity ? `${fmt.format(f.capacity)} seats` : "no building record",
+      f && f.buildings.length > 1 ? `${f.buildings.length} buildings` : null].filter(Boolean).join(" · ");
+    const lvlName = f && f.level === "Secondary" ? "secondary avg" : f && f.level === "Elementary" ? "elementary avg" : "K–12 avg";
+    $("detail-tiles").innerHTML =
+      utilTile("Full now", s.now, "This year’s enrollment ÷ building capacity") +
+      utilTile("5-year average", s.util5, "BPS’s 5-year average utilization") +
+      utilTile(`${schoolYear(schoolLatestYear + PROJ_YEARS)} (proj.)`, s.projUtil, "Projected enrollment ÷ capacity, if the recent trend continues") +
+      besTile(f ? f.bes : null) +
+      continuumTile(f ? f.continuum : null) +
+      compareTile("Students with disabilities", s.swd, DIST_AVG.swd, "district", "Share of students with disabilities (state count), compared with the district-wide share") +
+      compareTile("Multilingual learners", s.el, DIST_AVG.el, "district", "Share of English learners (state count), compared with the district-wide share") +
+      compareTile("Students living nearby", f ? f.nearby : null, f && FAC.nearby_avg ? FAC.nearby_avg[f.level] : null, lvlName,
+        "Share of students living within 1 mile of the school (2 miles for secondary schools), from BPS’s facilities planning metrics, compared with the average for this school level");
     const allYears = s.proj != null ? [...years, ...Array.from({ length: PROJ_YEARS }, (_, i) => s.lastY + i + 1)] : years;
     const actual = allYears.map((y) => (s.years.has(y) ? num(s.years.get(y), "total_cnt") : null));
     const ds = [line("Students", actual, t.s[0], { pointRadius: 3 })];
@@ -516,25 +530,11 @@
       ds.push(line("Projected", allYears.map((y) => (y === s.lastY ? s.latest : y === s.lastY + PROJ_YEARS ? s.proj : null)), t.s[0],
         { borderDash: [5, 4], pointRadius: (c) => (c.dataIndex === allYears.length - 1 ? 3 : 0), spanGaps: true }));
     }
-    if (s.capacity) ds.push(line("Building capacity", allYears.map(() => s.capacity), t.text2, { borderDash: [2, 3], borderWidth: 1.5, pointRadius: 0 }));
+    if (s.capacity) ds.push(line("Seats", allYears.map(() => s.capacity), t.text2, { borderDash: [2, 3], borderWidth: 1.5, pointRadius: 0 }));
     const o1 = baseOptions(t, {});
     o1.scales.y.beginAtZero = true;
     o1.plugins.tooltip.filter = (c) => c.parsed.y != null;
     draw("c-school", { type: "line", data: { labels: allYears, datasets: ds }, options: o1 });
-    const o2 = baseOptions(t, { yFmt: (v) => pct(v, 0), yMin: 0 });
-    o2.plugins.tooltip.callbacks.label = (c) => ` ${c.dataset.label}: ${pct(c.parsed.y)}`;
-    const share = (k) => recs.map((r) => (num(r, "total_cnt") ? num(r, k) / num(r, "total_cnt") : null));
-    draw("c-school-groups", {
-      type: "line",
-      data: {
-        labels: years,
-        datasets: [
-          line("English learners", share("el_cnt"), t.s[1], { pointRadius: 3 }),
-          line("With disabilities", share("swd_cnt"), t.s[2], { pointRadius: 3 }),
-        ],
-      },
-      options: o2,
-    });
   }
 
   function escapeHtml(s) {
@@ -579,8 +579,15 @@
       const { list, latestYear } = prepSchools(rows);
       schools = list;
       schoolLatestYear = latestYear;
+      const cur = schools.filter((x) => x.open);
+      const latestRec = (x) => x.years.get(x.lastY);
+      const tot = cur.reduce((t, x) => t + (x.latest || 0), 0);
+      DIST_AVG = {
+        swd: tot ? cur.reduce((t, x) => t + (num(latestRec(x), "swd_cnt") || 0), 0) / tot : null,
+        el: tot ? cur.reduce((t, x) => t + (num(latestRec(x), "el_cnt") || 0), 0) / tot : null,
+      };
       $("school-status").textContent = "";
-      $("t-schools-table").hidden = false;
+      $("exp-body").hidden = false;
       renderSchoolTable();
     } catch (err) {
       console.error(err);
@@ -590,7 +597,6 @@
     }
 
     $("school-search").addEventListener("input", renderSchoolTable);
-    $("open-only").addEventListener("change", renderSchoolTable);
     const toggle = (set, id) => {
       if (id === "all") set.clear();
       else if (set.has(id)) set.delete(id);
@@ -615,7 +621,7 @@
     document.querySelectorAll("#t-schools-table th").forEach((th) =>
       th.addEventListener("click", () => {
         const k = th.dataset.sort;
-        if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = ["name", "gradeSort", "levelSort", "typeSort", "chg"].includes(k) ? 1 : -1; }
+        if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = ["name", "gradeSort"].includes(k) ? 1 : -1; }
         renderSchoolTable();
       }));
     const tbody = document.querySelector("#t-schools-table tbody");
