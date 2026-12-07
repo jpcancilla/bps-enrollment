@@ -196,6 +196,7 @@
   }
 
   function renderHeadline() {
+    if (!$("kpis")) return;
     const latest = district[district.length - 1];
     const peak = district.reduce((m, r) => (r.total > m.total ? r : m));
     const sincePeak = latest.total / peak.total - 1;
@@ -209,14 +210,14 @@
     const kpi = (label, value, ctx, cls = "") =>
       `<div class="kpi"><p class="label">${label}</p><p class="value ${cls}">${value}</p><p class="ctx">${ctx}</p></div>`;
     if (rated.length) {
-      $("headline").textContent = `BPS has about ${round(seats)} seats for ${round(kids)} students, but the seats aren’t where the students are`;
+      $("headline").textContent = `Boston has about ${round(seats - kids)} empty school seats, yet ${over} schools are over capacity`;
       $("lede").textContent =
-        `${over} school buildings are over capacity while ${under} are less than 60% full. Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, fastest in the elementary grades. ` +
-        `This site combines BPS facilities planning data with three decades of state enrollment records to show where buildings and students don’t fit, and why.`;
+        `Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, but not evenly. Some buildings are packed while ${under} are less than 60% utilized. ` +
+        `Using BPS facilities planning data and three decades of state enrollment records, this site shows which school buildings fit their students, which don’t, and why.`;
       $("kpis").innerHTML =
-        kpi("Empty seats", fmt.format(seats - kids), `fall 2026, across ${rated.length} school buildings`) +
-        kpi("Buildings over capacity", fmt.format(over), `more students than seats`) +
-        kpi("Buildings under 60% full", fmt.format(under), `fall 2026 utilization`) +
+        kpi("Empty seats", fmt.format(seats - kids), `across ${rated.length} schools, fall 2026`) +
+        kpi("Over capacity", fmt.format(over), `schools with more students than seats`) +
+        kpi("Under 60% utilized", fmt.format(under), `schools with large amounts of unused space`) +
         kpi(`Enrollment since ${schoolYear(peak.year)}`, signedPct(sincePeak, 0), `${fmt.format(peak.total)} → ${fmt.format(latest.total)} (state count, ${schoolYear(latest.year)})`, "down");
     } else {
       $("lede").textContent = `Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, from ${fmt.format(peak.total)} to ${fmt.format(latest.total)} in ${schoolYear(latest.year)}.`;
@@ -225,6 +226,7 @@
 
 
   function renderTrend() {
+    if (!$("c-trend")) return;
     const t = theme();
     const latest = district[district.length - 1].year;
     const rows = trendRange === "all" ? district : district.filter((r) => r.year >= latest - 10);
@@ -245,6 +247,7 @@
   }
 
   function renderDistrictTable() {
+    if (!$("t-district")) return;
     const head = `<thead><tr><th scope="col">School year</th><th scope="col" class="num">Total</th>${GRADE_LABELS.map((g) => `<th scope="col" class="num">${g}</th>`).join("")}<th scope="col" class="num">With disabilities</th><th scope="col" class="num">English learners</th></tr></thead>`;
     const body = district.slice().reverse().map((r) =>
       `<tr><td>${schoolYear(r.year)}</td><td class="num">${fmt.format(r.total)}</td>${GRADE_KEYS.map((g) => `<td class="num">${fmt.format(r[g])}</td>`).join("")}<td class="num">${r.swd != null ? fmt.format(r.swd) : "—"}</td><td class="num">${r.el != null ? fmt.format(r.el) : "—"}</td></tr>`
@@ -253,6 +256,7 @@
   }
 
   function renderGrades() {
+    if (!$("c-grades")) return;
     const t = theme();
     const start = district[district.length - 1].year - 10;
     const rows = district.filter((r) => r.year >= start);
@@ -277,6 +281,7 @@
   }
 
   function renderGroups() {
+    if (!$("c-groups")) return;
     const t = theme();
     const rows = district.filter((r) => r.year >= 2011);
     const first = rows.find((r) => r.year === district[district.length - 1].year - 10);
@@ -700,6 +705,7 @@
   ];
   let swarmGroup = "swd";
   const renderSwarms = () => {
+    if (!$("swd")) return;
     const cfg = SWARMS.find((c) => c.key === swarmGroup);
     $("t-swd").textContent = cfg.title;
     $("swd-sub").textContent = cfg.sub;
@@ -733,6 +739,7 @@
       b.addEventListener("click", () => { trendRange = b.dataset.range; renderTrend(); }));
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
     window.matchMedia("(max-width: 599px)").addEventListener("change", renderAll);
+    if (!$("explorer")) return; // the trends page has no explorer
 
     try {
       const { rows, source } = await loadSchools();

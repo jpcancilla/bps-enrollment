@@ -19,13 +19,16 @@ BPS is planning for a smaller district. Enrollment has fallen from about 63,800 
 
 ## What's in the app
 
-| Section | What it shows |
+| Page / section | What it shows |
 |---|---|
-| Headline figures | Current enrollment, 1-year and 10-year change, share of students with disabilities |
+| **Main page** (`index.html`) | |
+| Header | Empty seats, schools over capacity, schools under 60% utilized, enrollment change since the late 1990s |
+| School explorer: do buildings fit their students? | Every open school, including in-district charters: seats vs. students, utilization now and in three years if its trend continues. Each school has a profile with color-coded utilization, building quality, special education space, and how its students compare with the district |
+| Who serves students with disabilities? | One dot per school, colored by type, with a toggle for English language learners |
+| **Enrollment history** (`trends.html`) | |
 | Three decades of enrollment | District total since 1994, with a 10-year view and a data table |
 | Where the losses are: grade levels | Grade bands (K0–K1, K2–6, 7–8, 9–12) indexed to 2015–16 |
 | Who is enrolled | Total enrollment, students with disabilities and English learners over time |
-| School explorer: do buildings fit their students? | Every open school, including in-district charters: seats vs. students, how full each building is now, and how full it would be in three years if its trend continues. Each school has a profile with color-coded utilization, building quality, special education space, and how its students compare with the district |
 
 ### School explorer
 
@@ -66,7 +69,8 @@ Plain HTML, CSS and JavaScript, with [Chart.js](https://www.chartjs.org/) bundle
 ## Project files
 
 ```
-index.html               Page layout and text
+index.html               Main page: header, school explorer, dot chart
+trends.html              Enrollment history page (three decades of state data)
 app.js                   Data loading, calculations, charts and filters
 styles.css               Styling, including dark mode
 data/district.json       District enrollment, 1994–present

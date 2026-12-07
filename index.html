@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jpcancilla.github.io/bps-enrollment/">
   <meta property="og:title" content="Do Boston’s school buildings fit their students?">
-  <meta property="og:description" content="BPS has about 50,100 seats for 43,600 students, but the seats aren’t where the students are. An interactive look at every school building, by John Cancilla.">
+  <meta property="og:description" content="Boston has about 6,500 empty school seats, yet 37 schools are over capacity. An interactive look at every BPS school building, by John Cancilla.">
   <meta property="og:image" content="https://jpcancilla.github.io/bps-enrollment/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
@@ -23,7 +23,7 @@
       <h1 id="headline">Do Boston’s school buildings fit their students?</h1>
       <p class="lede" id="lede">Loading…</p>
       <p class="hero-by">An analysis by John Cancilla · <a href="https://www.linkedin.com/in/john-cancilla/" rel="noopener">LinkedIn</a></p>
-      <nav class="hero-nav" aria-label="Sections"><a href="#explorer">School explorer</a><a href="#trends">Enrollment trends</a><a href="#about">About the data</a></nav>
+      <nav class="hero-nav" aria-label="Sections"><a href="#explorer">School explorer</a><a href="trends.html">Enrollment history</a><a href="#about">About the data</a></nav>
     </div>
   </header>
 
@@ -105,42 +105,11 @@
       <p class="note" id="swd-note"></p>
     </section>
 
-    <div class="section-intro" id="trends">
-      <h2>Why it’s happening: three decades of enrollment decline</h2>
-      <p class="sub">Statewide records show where BPS has lost students and who is still enrolled. These charts use the state’s October 1 counts through 2025–26.</p>
-    </div>
-
-    <section class="card" aria-labelledby="t-trend">
-      <div class="card-head">
-        <div>
-          <h2 id="t-trend">Three decades of enrollment</h2>
-          <p class="sub" id="trend-sub">Total students enrolled on October 1 each year, pre-K through grade 12.</p>
-        </div>
-        <div class="seg" role="group" aria-label="Time range">
-          <button type="button" data-range="all" aria-pressed="true">Since 1994</button>
-          <button type="button" data-range="10" aria-pressed="false">Last 10 years</button>
-        </div>
-      </div>
-      <div class="chart"><canvas id="c-trend" role="img" aria-label="Line chart of total BPS enrollment by year"></canvas></div>
-      <details class="table-toggle">
-        <summary>View as table</summary>
-        <div class="table-scroll"><table id="t-district"></table></div>
-      </details>
-    </section>
-
-    <section class="card" aria-labelledby="t-grades">
-      <h2 id="t-grades">Where the losses are: grade levels</h2>
-      <p class="sub">Enrollment in each grade band, indexed so the starting year = 100. A line below 100 means fewer students than in that year. K0 and K1 are BPS’s two pre-K years and K2 is kindergarten.</p>
-      <p class="callout" id="grade-callout"></p>
-      <div class="chart"><canvas id="c-grades" role="img" aria-label="Line chart of enrollment index by grade band"></canvas></div>
-    </section>
-    <section class="card" aria-labelledby="t-groups">
-      <h2 id="t-groups">Who is enrolled: a shrinking district with growing needs</h2>
-      <p class="sub">Number of students enrolled overall, with disabilities, and learning English. Students can be in both groups.</p>
-      <p class="callout" id="group-callout"></p>
-      <div class="chart"><canvas id="c-groups" role="img" aria-label="Line chart of total enrollment, students with disabilities and English learners by year"></canvas></div>
-      <p class="note">Break in definitions: the state changed how it counts English learners in 2011, so earlier years are not shown here.</p>
-    </section>
+    <a class="next-card" href="trends.html">
+      <span class="next-eyebrow">Background</span>
+      <span class="next-title">Why buildings and students stopped fitting: three decades of enrollment decline →</span>
+      <span class="next-sub">Total enrollment since 1994, losses by grade level, and how the share of students with disabilities and English learners has changed.</span>
+    </a>
 
 
     <section class="card methods" id="about" aria-labelledby="t-methods">
@@ -149,12 +118,11 @@
         <li><strong>Source:</strong> Massachusetts Department of Elementary and Secondary Education (DESE), “Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations,” published on the state’s <a href="https://educationtocareer.data.mass.gov/" rel="noopener">Education-to-Career data hub</a>. Counts are as of October 1 of each school year.</li>
         <li><strong>Years:</strong> labeled by the spring year, so “2026” means the 2025–26 school year.</li>
         <li><strong>Scope:</strong> the Boston school district as reported by DESE (district code 00350000). Commonwealth charter schools in Boston are separate districts and are not included. Figures BPS publishes can run slightly higher because they may count in-district charter schools.</li>
-        <li><strong>Grade bands:</strong> the explorer uses the same bands as the grade-level chart (K0–K1, K2–6, 7–8, 9–12). A school counts under every band it enrolls students in, based on its latest year, so a PK–8 school appears under K0–K1, K2–6 and 7–8.</li>
+        <li><strong>Grade bands:</strong> the explorer groups grades into K0–K1 (pre-K), K2–6, 7–8 and 9–12. A school counts under every band it enrolls students in, based on its latest year, so a PK–8 school appears under K0–K1, K2–6 and 7–8.</li>
         <li><strong>School types:</strong> special application schools are Boston Arts Academy, Madison Park and the three exam schools (labeled in the table). In-district (Horace Mann) charters are part of BPS but report to the state as their own districts, so the explorer adds them separately. Boston Day and Evening Academy, Boston Green Academy and Kennedy Academy are in-district charters that also require an application. Day schools are BPS’s separate special education day schools. All other schools are open enrollment. The full list is in <code>data/school_types.json</code>.</li>
         <li><strong>Buildings:</strong> capacity, 5-year average utilization, Building Experience Score and continuum of services come from BPS’s <a href="https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data" rel="noopener">Long-Term Facilities Planning decision-making metrics</a> (updated November 2, 2026). The file lists buildings, so schools with more than one building are combined: capacity is added up and utilization is weighted by building size. Schools without a building record show “—”.</li>
-        <li><strong>Explorer enrollment and projections:</strong> the explorer’s student counts are BPS’s own October enrollment snapshot from the facilities planning file, and “Current utilization” divides that count by building capacity. Schools without a BPS building record have closed and are not listed. The projection starts from the BPS count and follows the school’s straight-line trend in the state’s yearly counts since 2020–21 for three years, then divides by capacity. It is a simple trend line, not a forecast: it does not account for closures, mergers, grade changes, new housing or assignment policy. The 5-year average in each school’s profile is BPS’s own utilization measure. The charts above the explorer use the state’s counts, which run slightly higher than BPS’s.</li><li><strong>School profiles:</strong> students with disabilities and multilingual learners (the state’s English learner count) are compared with the district-wide share across the schools listed in the explorer; “students living nearby” (within 1 mile, or 2 miles for secondary schools) is compared with the average for the school’s level. Gray means within 3 points of the average; lighter and stronger shades mean 3–10 and more than 10 points above (violet) or below (slate).</li>
+        <li><strong>Explorer enrollment and projections:</strong> the explorer’s student counts are BPS’s own October enrollment snapshot from the facilities planning file, and “Current utilization” divides that count by building capacity. Schools without a BPS building record have closed and are not listed. The projection starts from the BPS count and follows the school’s straight-line trend in the state’s yearly counts since 2020–21 for three years, then divides by capacity. It is a simple trend line, not a forecast: it does not account for closures, mergers, grade changes, new housing or assignment policy. The 5-year average in each school’s profile is BPS’s own utilization measure. The dot chart and the <a href="trends.html">enrollment history page</a> use the state’s counts, which run slightly higher than BPS’s.</li><li><strong>School profiles:</strong> students with disabilities and multilingual learners (the state’s English learner count) are compared with the district-wide share across the schools listed in the explorer; “students living nearby” (within 1 mile, or 2 miles for secondary schools) is compared with the average for the school’s level. Gray means within 3 points of the average; lighter and stronger shades mean 3–10 and more than 10 points above (violet) or below (slate).</li>
         <li><strong>School changes:</strong> the explorer lists schools that are open and in BPS’s facilities file. Schools that closed, merged or were renamed with a new state code since 2020–21, and the schools that have since closed (Clap, Community Academy, Dever, Excel High, Lyon High and Winthrop, which have no BPS building record), are left out of it and out of the district averages in school profiles.</li><li><strong>Students with disabilities and English learners by school type:</strong> each school’s share uses the state’s latest October count. Type averages weight schools by enrollment. Day schools are left out of the dot chart because nearly all of their students have disabilities.</li><li><strong>Scheduled closures:</strong> schools the Boston School Committee has voted to close are still listed, with a “Closing” tag. Lee Academy, Another Course to College and the Community Academy of Science and Health close in June 2027 (December 2025 vote); Charlestown High, East Boston Early Education Center and Greater Egleston High close in June 2028 (December 2026 vote). Their seats are counted in today’s totals but will not all remain available.</li>
-        <li><strong>Definitions change:</strong> English learner counts shift in 2011; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>
         <li><strong>Live data:</strong> district history is bundled with the site. School records load from the state’s API when the page opens, so they update when the state publishes a new year.</li>
       </ul>
       <p class="byline">Built by <span id="author">John Cancilla</span> · <a href="https://www.linkedin.com/in/john-cancilla/" rel="noopener">LinkedIn</a> · <a href="https://github.com/jpcancilla/bps-enrollment" id="repo-link" rel="noopener">View the code</a></p>
