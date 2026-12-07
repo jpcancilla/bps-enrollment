@@ -39,7 +39,7 @@
 
     <section class="card" aria-labelledby="t-grades">
       <h2 id="t-grades">Where the losses are: grade levels</h2>
-      <p class="sub">Enrollment in each grade band, indexed so the starting year = 100. A line below 100 means fewer students than in that year.</p>
+      <p class="sub">Enrollment in each grade band, indexed so the starting year = 100. A line below 100 means fewer students than in that year. K0 and K1 are BPS’s two pre-K years and K2 is kindergarten.</p>
       <p class="callout" id="grade-callout"></p>
       <div class="chart"><canvas id="c-grades" role="img" aria-label="Line chart of enrollment index by grade band"></canvas></div>
     </section>
@@ -61,7 +61,7 @@
         <input type="search" id="school-search" placeholder="Search schools…" aria-label="Search schools">
         <label class="check"><input type="checkbox" id="open-only" checked> Open schools only</label>
       </div>
-      <div class="filter-row"><span class="filter-label">Level</span><div class="chips" id="level-chips" role="group" aria-label="Filter by school level"></div></div>
+      <div class="filter-row"><span class="filter-label">Serves</span><div class="chips" id="level-chips" role="group" aria-label="Filter by grade band served"></div></div>
       <div class="filter-row"><span class="filter-label">Type</span><div class="chips" id="type-chips" role="group" aria-label="Filter by school type"></div></div>
       <div id="school-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
       <div class="table-scroll schools-scroll">
@@ -70,7 +70,7 @@
             <tr>
               <th scope="col" data-sort="name">School</th>
               <th scope="col" data-sort="gradeSort">Grades</th>
-              <th scope="col" data-sort="levelSort">Level</th>
+              <th scope="col" data-sort="levelSort">Grade bands</th>
               <th scope="col" data-sort="typeSort">Type</th>
               <th scope="col" data-sort="base" class="num" id="th-base">2021</th>
               <th scope="col" data-sort="latest" class="num" id="th-latest">Latest</th>
@@ -107,7 +107,7 @@
         <li><strong>Source:</strong> Massachusetts Department of Elementary and Secondary Education (DESE), “Enrollment: Grade, Race/Ethnicity, Gender, and Selected Populations,” published on the state’s <a href="https://educationtocareer.data.mass.gov/" rel="noopener">Education-to-Career data hub</a>. Counts are as of October 1 of each school year.</li>
         <li><strong>Years:</strong> labeled by the spring year, so “2026” means the 2025–26 school year.</li>
         <li><strong>Scope:</strong> the Boston school district as reported by DESE (district code 00350000). Commonwealth charter schools in Boston are separate districts and are not included. Figures BPS publishes can run slightly higher because they may count in-district charter schools.</li>
-        <li><strong>School levels:</strong> each school is grouped by the grades it enrolls in its latest year: early learning (ends by grade 1), elementary (ends by grade 6), K–8 (elementary through grade 7 or 8), middle (grades 4–8 range only), high school (starts at grade 6 or later and reaches grade 9+). Schools spanning elementary through high school, or reporting no grades, are “Other.”</li>
+        <li><strong>Grade bands:</strong> the explorer uses the same bands as the grade-level chart (K0–K1, K2–6, 7–8, 9–12). A school counts under every band it enrolls students in, based on its latest year, so a PK–8 school appears under K0–K1, K2–6 and 7–8.</li>
         <li><strong>School types:</strong> special application schools are Boston Arts Academy, Madison Park and the three exam schools (labeled in the table). In-district (Horace Mann) charters are part of BPS but report to the state as their own districts, so the explorer adds them separately. Boston Day and Evening Academy, Boston Green Academy and Kennedy Academy are in-district charters that also require an application. Day schools are BPS’s separate special education day schools. All other schools are open enrollment. The full list is in <code>data/school_types.json</code>.</li>
         <li><strong>School changes:</strong> schools that closed, merged or were renamed with a new state code appear as separate records. “Open schools only” shows schools that reported in the latest year.</li>
         <li><strong>Definitions change:</strong> English learner counts shift in 2011; “high needs” begins in 2013; low-income counts are missing for 2015–2021, when the state used a different measure, so that group is left out.</li>

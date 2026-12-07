@@ -11,10 +11,11 @@
   const SCHOOL_START = 2021;
   const GRADE_KEYS = ["pk", "k", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12"];
   const GRADE_LABELS = ["PK", "K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+  // BPS grade names: K0 and K1 are the two pre-K years (reported together by the state as PK); K2 is kindergarten.
   const BANDS = [
-    { label: "Pre-K & K", keys: ["pk", "k"] },
-    { label: "Grades 1–5", keys: ["g1", "g2", "g3", "g4", "g5"] },
-    { label: "Grades 6–8", keys: ["g6", "g7", "g8"] },
+    { label: "K0–K1", keys: ["pk"] },
+    { label: "K2–6", keys: ["k", "g1", "g2", "g3", "g4", "g5", "g6"] },
+    { label: "Grades 7–8", keys: ["g7", "g8"] },
     { label: "Grades 9–12", keys: ["g9", "g10", "g11", "g12"] },
   ];
 
@@ -40,17 +41,16 @@
   const typeLabel = (id) => (TYPES.types[id] || {}).label || id;
   let schoolLatestYear = null;
 
-  // School levels, assigned from the grades a school enrolls in its latest reported year.
-  // Grade numbers: PK = -1, K = 0, 1..12.
-  const LEVELS = [
-    { id: "early", label: "Early learning", plural: "early learning centers", one: "early learning center", test: (lo, hi) => hi <= 1 },
-    { id: "elem", label: "Elementary", plural: "elementary schools", one: "elementary school", test: (lo, hi) => lo <= 3 && hi <= 6 },
-    { id: "k8", label: "K–8", plural: "K–8 schools", one: "K–8 school", test: (lo, hi) => lo <= 3 && hi <= 8 },
-    { id: "middle", label: "Middle", plural: "middle schools", one: "middle school", test: (lo, hi) => lo >= 4 && hi <= 8 },
-    { id: "high", label: "High school", plural: "high schools", one: "high school", test: (lo, hi) => lo >= 6 && hi >= 9 },
-    { id: "other", label: "Other", plural: "other schools (K–12, ungraded or special programs)", one: "other school (K–12, ungraded or special program)", test: () => true },
-  ];
-  const levelLabel = (id) => (LEVELS.find((l) => l.id === id) || {}).label || "Other";
+  // School grade bands: the same bands as the grade-level chart. A school belongs to every band
+  // it enrolls students in (latest reported year), so a PK–8 school counts under K0–K1, K2–6 and 7–8.
+  const LEVELS = BANDS.map((b, i) => ({
+    id: "b" + i,
+    label: b.label,
+    keys: b.keys,
+    plural: `schools serving ${/^Grades/.test(b.label) ? b.label.toLowerCase() : b.label}`,
+    one: `school serving ${/^Grades/.test(b.label) ? b.label.toLowerCase() : b.label}`,
+  }));
+  const shortBand = (label) => label.replace(/^Grades /, "");
 
   // ---------- theme ----------
   function css(name) {
@@ -207,7 +207,7 @@
     });
     const worst = series.reduce((m, s) => (s.last / s.base < m.last / m.base ? s : m));
     $("grade-callout").textContent =
-      `Since ${schoolYear(start)}, ${worst.label.toLowerCase()} lost the most ground (${signedPct(worst.last / worst.base - 1)}, ` +
+      `Since ${schoolYear(start)}, ${/^Grades/.test(worst.label) ? worst.label.toLowerCase() : worst.label} lost the most ground (${signedPct(worst.last / worst.base - 1)}, ` +
       `${fmt.format(worst.base)} → ${fmt.format(worst.last)} students). Smaller elementary classes today mean smaller middle and high school classes later.`;
     const opts = baseOptions(t, { legend: "direct", yFmt: (v) => Math.round(v) });
     opts.plugins.directLabels = { enabled: true, color: t.text };
@@ -271,10 +271,8 @@
     const present = GRADE_KEYS.map((g, i) => (num(r, g + "_cnt") > 0 ? i - 1 : null)).filter((i) => i !== null);
     return present.length ? [present[0], present[present.length - 1]] : null;
   }
-  function schoolLevel(r) {
-    const range = gradeRange(r);
-    if (!range) return "other";
-    return LEVELS.find((l) => l.test(range[0], range[1])).id;
+  function schoolBands(r) {
+    return LEVELS.filter((l) => l.keys.some((k) => num(r, k + "_cnt") > 0)).map((l) => l.id);
   }
 
   function schoolType(code, r) {
@@ -316,8 +314,8 @@
         el: latest ? num(lastR, "el_cnt") / latest : null,
         grades: gradeSpan(lastR),
         gradeSort: (() => { const g = gradeRange(lastR); return g ? (g[0] + 1) * 100 + g[1] + 1 : 9999; })(),
-        level: schoolLevel(lastR),
-        levelSort: LEVELS.findIndex((l) => l.id === schoolLevel(lastR)),
+        bands: schoolBands(lastR),
+        levelSort: (() => { const b = schoolBands(lastR); return b.length ? LEVELS.findIndex((l) => l.id === b[0]) * 10 + b.length : 99; })(),
         ...typeInfo,
       });
       if (typeInfo.displayName) out[out.length - 1].name = typeInfo.displayName;
@@ -327,7 +325,7 @@
 
   function renderSchoolSummary() {
     const latestYear = schoolLatestYear;
-    const pool = schools.filter((s) => (levelFilter === "all" || s.level === levelFilter) && (typeFilter === "all" || s.type === typeFilter));
+    const pool = schools.filter((s) => (levelFilter === "all" || s.bands.includes(levelFilter)) && (typeFilter === "all" || s.type === typeFilter));
     const lvl = LEVELS.find((l) => l.id === levelFilter);
     const adj = typeFilter === "all" ? "" : TYPES.types[typeFilter].adj + " ";
     const noun = adj + (lvl ? lvl.plural : "schools");
@@ -338,6 +336,10 @@
     const closed = pool.filter((s) => !s.open).length;
     const sumOf = (arr, k) => arr.reduce((t, x) => t + (x[k] || 0), 0);
     const baseSum = sumOf(both, "base"), latestSum = sumOf(both, "latest");
+    const bandSum = (s, y) => (lvl ? lvl.keys.reduce((t, k) => t + (num(s.years.get(y), k + "_cnt") || 0), 0) : 0);
+    const bandBase = both.reduce((t, x) => t + bandSum(x, x.firstY), 0);
+    const bandLatest = both.reduce((t, x) => t + bandSum(x, x.lastY), 0);
+    const bandName = lvl ? (/^Grades/.test(lvl.label) ? lvl.label.toLowerCase() : lvl.label) : "";
     $("th-base").textContent = `${SCHOOL_START}*`;
     $("th-latest").textContent = String(latestYear);
     $("school-sub").innerHTML =
@@ -352,13 +354,15 @@
         ? `The one ${nounOne} open in both ${schoolYear(SCHOOL_START)} and ${schoolYear(latestYear)} ${lost ? "enrolls fewer students now" : "has not lost students"}. `
         : `Of ${both.length} ${noun} open in both ${schoolYear(SCHOOL_START)} and ${schoolYear(latestYear)}, ${lost} enroll fewer students now, ` +
           `and ${lost25 === 0 ? "none have" : lost25 === 1 ? "1 has" : lost25 + " have"} lost a quarter or more. `) +
-      `${both.length === 1 ? "It went" : "Together they went"} from ${fmt.format(baseSum)} to ${fmt.format(latestSum)} students (${signedPct(latestSum / baseSum - 1)}). ` +
+      (lvl && bandBase
+        ? `${both.length === 1 ? "Its" : "Their"} ${bandName} enrollment went from ${fmt.format(bandBase)} to ${fmt.format(bandLatest)} (${signedPct(bandLatest / bandBase - 1)}); counting all grades, ${fmt.format(baseSum)} to ${fmt.format(latestSum)} (${signedPct(latestSum / baseSum - 1)}). `
+        : `${both.length === 1 ? "It went" : "Together they went"} from ${fmt.format(baseSum)} to ${fmt.format(latestSum)} students (${signedPct(latestSum / baseSum - 1)}). `) +
       (closed ? `${closed} ${closed === 1 ? "record" : "records"} from that period no longer ${closed === 1 ? "appears" : "appear"}, through closures, mergers or new state codes.` : "");
   }
 
   function renderLevelChips(openOnly) {
     const base = schools.filter((s) => (!openOnly || s.open) && (typeFilter === "all" || s.type === typeFilter));
-    const count = (id) => (id === "all" ? base.length : base.filter((s) => s.level === id).length);
+    const count = (id) => (id === "all" ? base.length : base.filter((s) => s.bands.includes(id)).length);
     const opts = [{ id: "all", label: "All" }, ...LEVELS].filter((l) => l.id === "all" || count(l.id) > 0);
     if (!opts.some((o) => o.id === levelFilter)) levelFilter = "all";
     $("level-chips").innerHTML = opts.map((l) =>
@@ -367,7 +371,7 @@
   }
 
   function renderTypeChips(openOnly) {
-    const base = schools.filter((s) => (!openOnly || s.open) && (levelFilter === "all" || s.level === levelFilter));
+    const base = schools.filter((s) => (!openOnly || s.open) && (levelFilter === "all" || s.bands.includes(levelFilter)));
     const count = (id) => (id === "all" ? base.length : base.filter((s) => s.type === id).length);
     const ids = ["all", ...TYPE_ORDER.filter((id) => TYPES.types[id])];
     $("type-chips").innerHTML = ids.map((id) =>
@@ -382,7 +386,7 @@
     renderTypeChips(openOnly);
     renderSchoolSummary();
     const rows = schools
-      .filter((s) => (!openOnly || s.open) && (levelFilter === "all" || s.level === levelFilter) && (typeFilter === "all" || s.type === typeFilter) && (!q || s.name.toLowerCase().includes(q)))
+      .filter((s) => (!openOnly || s.open) && (levelFilter === "all" || s.bands.includes(levelFilter)) && (typeFilter === "all" || s.type === typeFilter) && (!q || s.name.toLowerCase().includes(q)))
       .sort((a, b) => {
         const va = a[sortKey], vb = b[sortKey];
         if (va == null) return 1;
@@ -396,7 +400,7 @@
       return `<tr tabindex="0" data-code="${s.code}" class="${s.code === selectedCode ? "selected" : ""}">
         <td class="name">${escapeHtml(s.name)}${tag}</td>
         <td>${s.grades}</td>
-        <td>${levelLabel(s.level)}</td>
+        <td>${s.bands.length ? s.bands.map((id) => shortBand(LEVELS.find((l) => l.id === id).label)).join(" · ") : "—"}</td>
         <td>${typeLabel(s.type)}${s.typeNote ? `<div class="subnote">${escapeHtml(s.typeNote)}</div>` : ""}</td>
         <td class="num">${s.base != null ? fmt.format(s.base) : "—"}</td>
         <td class="num">${s.latest != null ? fmt.format(s.latest) : "—"}</td>
