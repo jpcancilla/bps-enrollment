@@ -226,9 +226,11 @@
     const first = rows.find((r) => r.year === district[district.length - 1].year - 10);
     const last = rows[rows.length - 1];
     const swdChg = last.swd / first.swd - 1, totChg = last.total / first.total - 1;
+    const genEd = (r) => r.total - r.el - r.swd;
     $("group-callout").textContent =
       `Total enrollment changed ${signedPct(totChg)} since ${schoolYear(first.year)}, while the number of students with disabilities changed ${signedPct(swdChg)} ` +
-      `(${fmt.format(first.swd)} → ${fmt.format(last.swd)}). Fewer students overall does not mean proportionally less special education demand.`;
+      `(${fmt.format(first.swd)} → ${fmt.format(last.swd)}). Fewer students overall does not mean proportionally less special education demand. ` +
+      `The minimum count of general education students fell from ${fmt.format(genEd(first))} to ${fmt.format(genEd(last))} (${signedPct(genEd(last) / genEd(first) - 1)}), well beyond the drop in total enrollment.`;
     const opts = baseOptions(t, { legend: "direct", yFmt: (v) => pct(v, 0), yMin: 0 });
     opts.plugins.directLabels = { enabled: true, color: t.text };
     opts.plugins.tooltip.callbacks.label = (c) => ` ${c.dataset.label}: ${pct(c.parsed.y)}`;
@@ -240,6 +242,7 @@
           line("High needs", rows.map((r) => (r.hn ? r.hn / r.total : null)), t.s[0]),
           line("English learners", rows.map((r) => r.el / r.total), t.s[1]),
           line("With disabilities", rows.map((r) => r.swd / r.total), t.s[2]),
+          line("General ed. (min.)", rows.map((r) => (r.total - r.el - r.swd) / r.total), t.s[3], { borderDash: [6, 4] }),
         ],
       },
       options: opts,
