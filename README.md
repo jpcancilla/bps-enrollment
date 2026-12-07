@@ -2,7 +2,7 @@
 
 An interactive web app that looks at three decades of Boston Public Schools (BPS) enrollment by grade level, student group and school, using Massachusetts open data.
 
-**Live site:** `https://<your-username>.github.io/bps-enrollment/`
+**Live site:** `https://jpcancilla.github.io/bps-enrollment/`
 
 ## Why this project
 
