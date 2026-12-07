@@ -583,9 +583,9 @@
 
   // ---------- students with disabilities: one dot per school ----------
   const SWD_TYPES = [
-    { id: "open", name: "Open enrollment", color: "--type-open" },
-    { id: "charter", name: "In-district charter", color: "--type-charter" },
-    { id: "special", name: "Special application", color: "--type-special" },
+    { id: "open", name: "Open enrollment", color: "--type-open", fallback: "#1b64be" },
+    { id: "charter", name: "In-district charter", color: "--type-charter", fallback: "#0f8a7e" },
+    { id: "special", name: "Special application", color: "--type-special", fallback: "#c46a0a" },
   ];
   const EXAM_CODES = ["00350560", "00350545", "00350575"];
   function renderSwarm(cfg) {
@@ -604,7 +604,7 @@
     const all = share(pool);
     const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
     $(cfg.id + "-legend").innerHTML = SWD_TYPES.filter((t) => count[t.id]).map((t) =>
-      `<span><span class="dot" style="background:${css(t.color)}"></span><strong>${t.name}</strong> · ${count[t.id]} ${count[t.id] === 1 ? "school" : "schools"} · avg ${pct(avg[t.id])}</span>`).join("");
+      `<span><span class="dot" style="background:${(css(t.color) || t.fallback)}"></span><strong>${t.name}</strong> · ${count[t.id]} ${count[t.id] === 1 ? "school" : "schools"} · avg ${pct(avg[t.id])}</span>`).join("");
     $(cfg.id + "-all").textContent = `All schools shown: ${pct(all)}`;
     const days = schools.filter((x) => x.open && x.fac && x.type === "day");
     $(cfg.id + "-note").textContent = `State enrollment counts, ${year}. Special application includes the three exam schools, Boston Arts Academy and Madison Park. ` +
@@ -634,7 +634,7 @@
     const off = -top + labelH + 6, swarmH = bot - top + 2 * labelH + 12;
     const axisY = swarmH + 2, H = axisY + 34;
     const t = theme();
-    const color = (id) => css(SWD_TYPES.find((k) => k.id === id).color);
+    const color = (id) => { const k = SWD_TYPES.find((v) => v.id === id); return css(k.color) || k.fallback; };
 
     // Labels for the extremes (desktop only).
     const labels = [];
