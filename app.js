@@ -34,8 +34,15 @@
   let sortKey = "chg";
   let sortDir = 1;
   let selectedCode = null;
-  let levelFilter = "all";
-  let typeFilter = "all";
+  // Multi-select filters: an empty set means "All". Within a filter, any selected option matches;
+  // across the two filters, a school must match both.
+  const levelSel = new Set();
+  const typeSel = new Set();
+  const matchBands = (s) => levelSel.size === 0 || s.bands.some((b) => levelSel.has(b));
+  const matchType = (s) => typeSel.size === 0 || typeSel.has(s.type);
+  const bandText = (l) => (/^Grades/.test(l.label) ? l.label.toLowerCase() : l.label);
+  const orList = (arr) => (arr.length <= 2 ? arr.join(" or ") : arr.slice(0, -1).join(", ") + " or " + arr[arr.length - 1]);
+  const andList = (arr) => (arr.length <= 2 ? arr.join(" and ") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1]);
   let TYPES = { types: { open: { label: "Open enrollment", adj: "open-enrollment" } }, charter_districts: {}, schools: {} };
   const TYPE_ORDER = ["open", "special", "charter", "day"];
   const typeLabel = (id) => (TYPES.types[id] || {}).label || id;
@@ -50,7 +57,6 @@
     plural: `schools serving ${/^Grades/.test(b.label) ? b.label.toLowerCase() : b.label}`,
     one: `school serving ${/^Grades/.test(b.label) ? b.label.toLowerCase() : b.label}`,
   }));
-  const shortBand = (label) => label.replace(/^Grades /, "");
 
   // ---------- theme ----------
   function css(name) {
@@ -72,7 +78,7 @@
       maintainAspectRatio: false,
       animation: false,
       interaction: { mode: "index", intersect: false },
-      layout: { padding: { right: legend === "direct" ? 122 : 8 } },
+      layout: { padding: { right: legend === "direct" ? 140 : 8 } },
       plugins: {
         legend: legend === false ? { display: false } : {
           display: true, position: "top", align: "start",
@@ -101,26 +107,37 @@
     id: "directLabels",
     afterDatasetsDraw(chart, _a, opts) {
       if (!opts || !opts.enabled || window.innerWidth < 600) return;
-      const { ctx } = chart;
-      const placed = [];
+      const { ctx, chartArea } = chart;
+      const gap = 15;
+      // Collect each visible series' last point, then spread the labels so none overlap.
+      const items = [];
       chart.data.datasets.forEach((ds, i) => {
         const meta = chart.getDatasetMeta(i);
         if (meta.hidden) return;
         const pts = meta.data.filter((p, j) => ds.data[j] != null);
         const last = pts[pts.length - 1];
-        if (!last) return;
-        let y = last.y;
-        placed.forEach((py) => { if (Math.abs(py - y) < 14) y = py + (y >= py ? 14 : -14); });
-        placed.push(y);
-        ctx.save();
-        ctx.fillStyle = ds.borderColor;
-        ctx.fillRect(last.x + 6, y - 1, 8, 2);
-        ctx.fillStyle = opts.color;
-        ctx.font = "12px -apple-system, Segoe UI, Roboto, sans-serif";
-        ctx.textBaseline = "middle";
-        ctx.fillText(ds.label, last.x + 18, y);
-        ctx.restore();
+        if (last) items.push({ ds, x: last.x, y: last.y, ly: last.y });
       });
+      items.sort((a, b) => a.y - b.y);
+      for (let k = 1; k < items.length; k++) items[k].ly = Math.max(items[k].ly, items[k - 1].ly + gap);
+      const overflow = items.length ? items[items.length - 1].ly - (chartArea.bottom + 6) : 0;
+      if (overflow > 0) items.forEach((it) => (it.ly -= overflow));
+      for (let k = items.length - 2; k >= 0; k--) items[k].ly = Math.min(items[k].ly, items[k + 1].ly - gap);
+      ctx.save();
+      ctx.font = "12px -apple-system, Segoe UI, Roboto, sans-serif";
+      ctx.textBaseline = "middle";
+      items.forEach((it) => {
+        ctx.strokeStyle = it.ds.borderColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(it.x + 4, it.y);
+        ctx.lineTo(it.x + 10, it.ly);
+        ctx.lineTo(it.x + 14, it.ly);
+        ctx.stroke();
+        ctx.fillStyle = opts.color;
+        ctx.fillText(it.ds.label, it.x + 18, it.ly);
+      });
+      ctx.restore();
     },
   };
   Chart.register(directLabels);
@@ -194,6 +211,47 @@
       `<tr><td>${schoolYear(r.year)}</td><td class="num">${fmt.format(r.total)}</td>${GRADE_KEYS.map((g) => `<td class="num">${fmt.format(r[g])}</td>`).join("")}<td class="num">${r.swd != null ? fmt.format(r.swd) : "—"}</td><td class="num">${r.el != null ? fmt.format(r.el) : "—"}</td></tr>`
     ).join("");
     $("t-district").innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
+  function renderTypes() {
+    if (!schools.length) return;
+    const t = theme();
+    const years = [];
+    for (let y = SCHOOL_START; y <= schoolLatestYear; y++) years.push(y);
+    const ids = TYPE_ORDER.filter((id) => TYPES.types[id]);
+    const totals = Object.fromEntries(ids.map((id) => [id, years.map(() => 0)]));
+    const counts = Object.fromEntries(ids.map((id) => [id, years.map(() => 0)]));
+    schools.forEach((sc) => sc.years.forEach((r, y) => {
+      const i = years.indexOf(y);
+      if (i >= 0 && totals[sc.type]) { totals[sc.type][i] += num(r, "total_cnt") || 0; counts[sc.type][i] += 1; }
+    }));
+    const series = ids.filter((id) => totals[id][0] > 0).map((id) => ({
+      id, label: typeLabel(id), vals: totals[id],
+      idx: totals[id].map((v) => (v / totals[id][0]) * 100),
+    }));
+    const last = years.length - 1;
+    const chg = (sr) => sr.vals[last] / sr.vals[0] - 1;
+    const worst = series.reduce((m, sr) => (chg(sr) < chg(m) ? sr : m));
+    const best = series.reduce((m, sr) => (chg(sr) > chg(m) ? sr : m));
+    $("type-callout").textContent =
+      `Since ${schoolYear(SCHOOL_START)}, ${worst.label.toLowerCase()} schools lost the most ground ` +
+      `(${signedPct(chg(worst))}, ${fmt.format(worst.vals[0])} → ${fmt.format(worst.vals[last])} students). ` +
+      `${best.label} schools changed the least (${signedPct(chg(best))}, ${fmt.format(best.vals[0])} → ${fmt.format(best.vals[last])}).` +
+      (worst.vals[0] < 1000 ? ` ${worst.label} schools serve few students, so a change of a few dozen moves their line a lot.` : "");
+    const opts = baseOptions(t, { legend: "direct", yFmt: (v) => Math.round(v) });
+    opts.plugins.directLabels = { enabled: true, color: t.text };
+    opts.plugins.tooltip.callbacks.label = (c) => ` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} (${fmt.format(series[c.datasetIndex].vals[c.dataIndex])} students)`;
+    opts.scales.y.title = { display: true, text: `Index (${SCHOOL_START} = 100)`, color: t.text2 };
+    draw("c-types", {
+      type: "line",
+      data: { labels: years, datasets: series.map((sr) => line(sr.label, sr.idx, t.s[ids.indexOf(sr.id)], { pointRadius: 3 })) },
+      options: opts,
+    });
+    $("t-types-table").innerHTML =
+      `<thead><tr><th scope="col">School type</th>${years.map((y) => `<th scope="col" class="num">${schoolYear(y)}</th>`).join("")}<th scope="col" class="num">Change</th></tr></thead><tbody>` +
+      series.map((sr) => `<tr><td>${sr.label}</td>${sr.vals.map((v, i) => `<td class="num">${fmt.format(v)}<div class="subnote">${counts[sr.id][i]} schools</div></td>`).join("")}<td class="num">${signedPct(chg(sr))}</td></tr>`).join("") +
+      `</tbody>`;
+    $("type-status").textContent = "";
   }
 
   function renderGrades() {
@@ -325,11 +383,14 @@
 
   function renderSchoolSummary() {
     const latestYear = schoolLatestYear;
-    const pool = schools.filter((s) => (levelFilter === "all" || s.bands.includes(levelFilter)) && (typeFilter === "all" || s.type === typeFilter));
-    const lvl = LEVELS.find((l) => l.id === levelFilter);
-    const adj = typeFilter === "all" ? "" : TYPES.types[typeFilter].adj + " ";
-    const noun = adj + (lvl ? lvl.plural : "schools");
-    const nounOne = adj + (lvl ? lvl.one : "school");
+    const pool = schools.filter((s) => matchBands(s) && matchType(s));
+    const selBands = LEVELS.filter((l) => levelSel.has(l.id));
+    const selTypes = TYPE_ORDER.filter((id) => typeSel.has(id));
+    const adj = selTypes.length ? orList(selTypes.map((id) => TYPES.types[id].adj)) + " " : "";
+    const serving = selBands.length ? ` serving ${orList(selBands.map(bandText))}` : "";
+    const noun = `${adj}schools${serving}`;
+    const nounOne = `${adj}school${serving}`;
+    const lvl = selBands.length ? { keys: selBands.flatMap((l) => l.keys) } : null;
     const both = pool.filter((s) => s.open && !s.isNew);
     const lost = both.filter((s) => s.chg < 0).length;
     const lost25 = both.filter((s) => s.chg <= -0.25).length;
@@ -339,7 +400,7 @@
     const bandSum = (s, y) => (lvl ? lvl.keys.reduce((t, k) => t + (num(s.years.get(y), k + "_cnt") || 0), 0) : 0);
     const bandBase = both.reduce((t, x) => t + bandSum(x, x.firstY), 0);
     const bandLatest = both.reduce((t, x) => t + bandSum(x, x.lastY), 0);
-    const bandName = lvl ? (/^Grades/.test(lvl.label) ? lvl.label.toLowerCase() : lvl.label) : "";
+    const bandName = andList(selBands.map(bandText));
     $("th-base").textContent = `${SCHOOL_START}*`;
     $("th-latest").textContent = String(latestYear);
     $("school-sub").innerHTML =
@@ -360,23 +421,22 @@
       (closed ? `${closed} ${closed === 1 ? "record" : "records"} from that period no longer ${closed === 1 ? "appears" : "appear"}, through closures, mergers or new state codes.` : "");
   }
 
+  function chip(attr, id, label, pressed, n) {
+    return `<button type="button" data-${attr}="${id}" aria-pressed="${pressed}"${!pressed && n === 0 ? " disabled" : ""}>${label} <span class="count">${n}</span></button>`;
+  }
+
   function renderLevelChips(openOnly) {
-    const base = schools.filter((s) => (!openOnly || s.open) && (typeFilter === "all" || s.type === typeFilter));
-    const count = (id) => (id === "all" ? base.length : base.filter((s) => s.bands.includes(id)).length);
-    const opts = [{ id: "all", label: "All" }, ...LEVELS].filter((l) => l.id === "all" || count(l.id) > 0);
-    if (!opts.some((o) => o.id === levelFilter)) levelFilter = "all";
-    $("level-chips").innerHTML = opts.map((l) =>
-      `<button type="button" data-level="${l.id}" aria-pressed="${l.id === levelFilter}">${l.label} <span class="count">${count(l.id)}</span></button>`
-    ).join("");
+    const base = schools.filter((s) => (!openOnly || s.open) && matchType(s));
+    $("level-chips").innerHTML =
+      chip("level", "all", "All", levelSel.size === 0, base.length) +
+      LEVELS.map((l) => chip("level", l.id, l.label, levelSel.has(l.id), base.filter((s) => s.bands.includes(l.id)).length)).join("");
   }
 
   function renderTypeChips(openOnly) {
-    const base = schools.filter((s) => (!openOnly || s.open) && (levelFilter === "all" || s.bands.includes(levelFilter)));
-    const count = (id) => (id === "all" ? base.length : base.filter((s) => s.type === id).length);
-    const ids = ["all", ...TYPE_ORDER.filter((id) => TYPES.types[id])];
-    $("type-chips").innerHTML = ids.map((id) =>
-      `<button type="button" data-type="${id}" aria-pressed="${id === typeFilter}"${id !== typeFilter && count(id) === 0 ? " disabled" : ""}>${id === "all" ? "All" : typeLabel(id)} <span class="count">${count(id)}</span></button>`
-    ).join("");
+    const base = schools.filter((s) => (!openOnly || s.open) && matchBands(s));
+    $("type-chips").innerHTML =
+      chip("type", "all", "All", typeSel.size === 0, base.length) +
+      TYPE_ORDER.filter((id) => TYPES.types[id]).map((id) => chip("type", id, typeLabel(id), typeSel.has(id), base.filter((s) => s.type === id).length)).join("");
   }
 
   function renderSchoolTable() {
@@ -386,7 +446,7 @@
     renderTypeChips(openOnly);
     renderSchoolSummary();
     const rows = schools
-      .filter((s) => (!openOnly || s.open) && (levelFilter === "all" || s.bands.includes(levelFilter)) && (typeFilter === "all" || s.type === typeFilter) && (!q || s.name.toLowerCase().includes(q)))
+      .filter((s) => (!openOnly || s.open) && matchBands(s) && matchType(s) && (!q || s.name.toLowerCase().includes(q)))
       .sort((a, b) => {
         const va = a[sortKey], vb = b[sortKey];
         if (va == null) return 1;
@@ -400,7 +460,6 @@
       return `<tr tabindex="0" data-code="${s.code}" class="${s.code === selectedCode ? "selected" : ""}">
         <td class="name">${escapeHtml(s.name)}${tag}</td>
         <td>${s.grades}</td>
-        <td>${s.bands.length ? s.bands.map((id) => shortBand(LEVELS.find((l) => l.id === id).label)).join(" · ") : "—"}</td>
         <td>${typeLabel(s.type)}${s.typeNote ? `<div class="subnote">${escapeHtml(s.typeNote)}</div>` : ""}</td>
         <td class="num">${s.base != null ? fmt.format(s.base) : "—"}</td>
         <td class="num">${s.latest != null ? fmt.format(s.latest) : "—"}</td>
@@ -409,7 +468,7 @@
         <td class="num">${s.el != null ? pct(s.el, 0) : "—"}</td>
       </tr>`;
     }).join("");
-    if (!rows.length) tbody.innerHTML = `<tr><td colspan="9">No schools match.</td></tr>`;
+    if (!rows.length) tbody.innerHTML = `<tr><td colspan="8">No schools match.</td></tr>`;
     document.querySelectorAll("#t-schools-table th").forEach((th) => {
       th.removeAttribute("aria-sort");
       if (th.dataset.sort === sortKey) th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
@@ -468,6 +527,7 @@
     renderTrend();
     renderGrades();
     renderGroups();
+    renderTypes();
     if (selectedCode) renderSchoolDetail();
   }
 
@@ -492,11 +552,13 @@
       const { list, latestYear } = prepSchools(rows);
       schools = list;
       schoolLatestYear = latestYear;
+      renderTypes();
       $("school-status").textContent = "";
       $("t-schools-table").hidden = false;
       renderSchoolTable();
     } catch (err) {
       console.error(err);
+      $("type-status").textContent = "School data couldn’t be loaded from the state’s open data portal right now, so this chart is unavailable. Try refreshing in a moment.";
       $("school-status").innerHTML =
         `School data couldn’t be loaded from the state’s open data portal right now. ` +
         `<a href="https://educationtocareer.data.mass.gov/" rel="noopener">The source is here</a>; try refreshing in a moment.`;
@@ -504,17 +566,21 @@
 
     $("school-search").addEventListener("input", renderSchoolTable);
     $("open-only").addEventListener("change", renderSchoolTable);
+    const toggle = (set, id) => {
+      if (id === "all") set.clear();
+      else if (set.has(id)) set.delete(id);
+      else set.add(id);
+      renderSchoolTable();
+    };
     $("type-chips").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-type]");
       if (!b || b.disabled) return;
-      typeFilter = b.dataset.type;
-      renderSchoolTable();
+      toggle(typeSel, b.dataset.type);
     });
     $("level-chips").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-level]");
-      if (!b) return;
-      levelFilter = b.dataset.level;
-      renderSchoolTable();
+      if (!b || b.disabled) return;
+      toggle(levelSel, b.dataset.level);
     });
     document.querySelectorAll("#t-schools-table th").forEach((th) =>
       th.addEventListener("click", () => {

@@ -44,6 +44,18 @@
       <div class="chart"><canvas id="c-grades" role="img" aria-label="Line chart of enrollment index by grade band"></canvas></div>
     </section>
 
+    <section class="card" aria-labelledby="t-types">
+      <h2 id="t-types">Where the losses are: school types</h2>
+      <p class="sub">Total enrollment in each type of school, indexed so 2020–21 = 100. Each year counts every school of that type that reported, so closures and mergers are included.</p>
+      <p class="callout" id="type-callout"></p>
+      <div id="type-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
+      <div class="chart"><canvas id="c-types" role="img" aria-label="Line chart of enrollment index by school type"></canvas></div>
+      <details class="table-toggle">
+        <summary>View as table</summary>
+        <div class="table-scroll"><table id="t-types-table"></table></div>
+      </details>
+    </section>
+
     <section class="card" aria-labelledby="t-groups">
       <h2 id="t-groups">Who is enrolled: a shrinking district with growing needs</h2>
       <p class="sub">Share of all students in each group. Students can belong to more than one group.</p>
@@ -61,6 +73,7 @@
         <input type="search" id="school-search" placeholder="Search schools…" aria-label="Search schools">
         <label class="check"><input type="checkbox" id="open-only" checked> Open schools only</label>
       </div>
+      <p class="filter-hint">Select one or more options in each row.</p>
       <div class="filter-row"><span class="filter-label">Serves</span><div class="chips" id="level-chips" role="group" aria-label="Filter by grade band served"></div></div>
       <div class="filter-row"><span class="filter-label">Type</span><div class="chips" id="type-chips" role="group" aria-label="Filter by school type"></div></div>
       <div id="school-status" class="status" role="status">Loading school data from the state’s open data portal…</div>
@@ -70,7 +83,6 @@
             <tr>
               <th scope="col" data-sort="name">School</th>
               <th scope="col" data-sort="gradeSort">Grades</th>
-              <th scope="col" data-sort="levelSort">Grade bands</th>
               <th scope="col" data-sort="typeSort">Type</th>
               <th scope="col" data-sort="base" class="num" id="th-base">2021</th>
               <th scope="col" data-sort="latest" class="num" id="th-latest">Latest</th>
