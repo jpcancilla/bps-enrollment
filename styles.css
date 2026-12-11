@@ -207,21 +207,22 @@ th.bar-col { min-width: 220px; }
 .cmp-above1 .cmp-text, .cmp-above2 .cmp-text { color: var(--above-tx); }
 .cmp-below1 .cmp-text, .cmp-below2 .cmp-text { color: var(--below-tx); }
 
-/* Phones: keep both utilization bars on screen without sideways scrolling */
+/* Phones: school, utilization, % SWD and % ML; grades, students and seats are in the profile */
 @media (max-width: 640px) {
   .schools th:nth-child(2), .schools td:nth-child(2),
+  .schools th:nth-child(3), .schools td:nth-child(3),
   .schools th:nth-child(4), .schools td:nth-child(4) { display: none; }
-  .schools th, .schools td { padding: 8px 6px; }
+  .schools th, .schools td { padding: 8px 5px; }
   .schools td.name { min-width: 0; font-size: 13px; }
   th.bar-col { min-width: 0; width: 30%; white-space: normal; }
   .ubar { gap: 6px; }
-  .ubar-track { min-width: 34px; }
-  .ubar-val { width: 34px; font-size: 13px; }
+  .ubar-track { min-width: 30px; }
+  .ubar-val { width: 30px; font-size: 13px; }
   .schools { table-layout: fixed; width: 100%; }
   .schools th { font-size: 10px; letter-spacing: 0; white-space: normal; }
-  .ubar-val { width: 30px; }
-  .schools th:nth-child(1) { width: 42%; }
-  .schools th:nth-child(3) { width: 22%; }
+  .schools th:nth-child(1) { width: 38%; }
+  .schools th.pct-col { width: 16%; }
+  .pchip { min-width: 0; padding: 2px 4px; font-size: 12px; }
 }
 
 /* header byline, section menu, section intro */
@@ -270,3 +271,11 @@ section[id], .section-intro { scroll-margin-top: 16px; }
 
 .hero-note { font-size: 13px; line-height: 1.5; opacity: .85; margin: 6px 0 0; max-width: 62ch; }
 .hero-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* % SWD and % ML in the explorer table */
+th.pct-col { width: 76px; }
+.pchip { display: inline-block; min-width: 42px; padding: 2px 7px; border-radius: 6px; font-weight: 600; text-align: center; border: 1px solid var(--border); background: var(--surface-2, transparent); color: var(--text-primary); }
+.pchip.cmp-above1 { background: var(--above1-bg); border-color: var(--above-bd); color: var(--above-tx); }
+.pchip.cmp-above2 { background: var(--above2-bg); border-color: var(--above2); color: var(--above-tx); }
+.pchip.cmp-below1 { background: var(--below1-bg); border-color: var(--below-bd); color: var(--below-tx); }
+.pchip.cmp-below2 { background: var(--below2-bg); border-color: var(--below1); color: var(--below-tx); }

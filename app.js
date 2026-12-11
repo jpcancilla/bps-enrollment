@@ -479,6 +479,16 @@
       UTIL_BINS.filter((b) => b.id !== "none").map((b) => chip("util", b.id, b.label, utilSel.has(b.id), base.filter((s) => utilBin(s) === b.id).length)).join("");
   }
 
+  // A share in the table, shaded by distance from the district (same bands as the profile tiles).
+  function pctChip(v, avg, noun) {
+    if (v == null) return "—";
+    if (avg == null) return pct(v, 0);
+    const d = (v - avg) * 100;
+    const cls = Math.abs(d) < 3 ? "near" : d > 0 ? (d > 10 ? "above2" : "above1") : (d < -10 ? "below2" : "below1");
+    const how = Math.abs(d) < 3 ? "near" : `${Math.round(Math.abs(d))} points ${d > 0 ? "above" : "below"}`;
+    return `<span class="pchip cmp-${cls}" title="${pct(v, 0)} ${noun}, ${how} the district (${pct(avg, 0)})">${pct(v, 0)}</span>`;
+  }
+
   function renderSchoolTable() {
     const q = $("school-search").value.trim().toLowerCase();
     renderLevelChips();
@@ -501,8 +511,10 @@
         <td class="num">${s.latest != null ? fmt.format(s.latest) : "—"}</td>
         <td class="num">${s.capacity != null ? fmt.format(s.capacity) : "—"}</td>
         <td>${utilBar(s.now)}</td>
+        <td class="num">${pctChip(s.swd, DIST_AVG.swd, "students with disabilities")}</td>
+        <td class="num">${pctChip(s.el, DIST_AVG.el, "multilingual learners")}</td>
       </tr>`).join("");
-    if (!rows.length) tbody.innerHTML = `<tr><td colspan="5">No schools match.</td></tr>`;
+    if (!rows.length) tbody.innerHTML = `<tr><td colspan="7">No schools match.</td></tr>`;
     document.querySelectorAll("#t-schools-table th").forEach((th) => {
       th.removeAttribute("aria-sort");
       if (th.dataset.sort === sortKey) th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
