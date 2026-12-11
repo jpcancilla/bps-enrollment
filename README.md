@@ -1,4 +1,4 @@
-# Do Boston's school buildings fit their students?
+# Are Boston's schools serving all students equitably?
 
 **Boston Public Schools Enrollment & Facilities Explorer**
 

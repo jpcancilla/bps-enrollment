@@ -197,33 +197,22 @@
 
   function renderHeadline() {
     if (!$("kpis")) return;
+    // The headline and summary are fixed text in index.html; these figures update with the data.
     const latest = district[district.length - 1];
+    const first = district[0];
     const peak = district.reduce((m, r) => (r.total > m.total ? r : m));
     const sincePeak = latest.total / peak.total - 1;
-    // Building figures: BPS facilities file, students in buildings with a listed capacity.
-    const rated = Object.values(FAC.schools || {}).filter((v) => v.capacity && v.enrollment_rated != null);
-    const seats = rated.reduce((t, v) => t + v.capacity, 0);
-    const kids = rated.reduce((t, v) => t + v.enrollment_rated, 0);
-    const over = rated.filter((v) => v.enrollment_rated / v.capacity > 1).length;
-    const under = rated.filter((v) => v.enrollment_rated / v.capacity < 0.6).length;
-    const round = (n) => fmt.format(Math.round(n / 100) * 100);
+    const share = (r, k) => Math.round((r[k] / r.total) * 100) + "%";
+    const all = Object.values(FAC.schools || {});
+    const canServe = all.filter((v) => v.continuum === 1).length;
     const kpi = (label, value, ctx, cls = "") =>
       `<div class="kpi"><p class="label">${label}</p><p class="value ${cls}">${value}</p><p class="ctx">${ctx}</p></div>`;
-    if (rated.length) {
-      $("headline").textContent = `Boston has about ${round(seats - kids)} empty school seats, yet ${over} schools are over capacity`;
-      $("lede").innerHTML =
-        `Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, but not evenly. Some buildings are packed while ${under} are less than 60% utilized. ` +
-        `Using <a href="https://www.bostonpublicschools.org/about-bps/capital-planning/ltfp/data" rel="noopener">BPS facilities planning data</a> and three decades of state enrollment records, this site shows which school buildings fit their students, which don’t, and why.`;
-      $("kpis").innerHTML =
-        kpi("Empty seats", fmt.format(seats - kids), `across ${rated.length} schools, fall 2026`) +
-        kpi("Over capacity", fmt.format(over), `schools with more students than seats`) +
-        kpi("Under 60% utilized", fmt.format(under), `schools with large amounts of unused space`) +
-        kpi(`Enrollment since ${schoolYear(peak.year)}`, signedPct(sincePeak, 0), `${fmt.format(peak.total)} → ${fmt.format(latest.total)} (state count, ${schoolYear(latest.year)})`, "down");
-    } else {
-      $("lede").textContent = `Enrollment has fallen ${Math.round(Math.abs(sincePeak) * 100)}% since ${schoolYear(peak.year)}, from ${fmt.format(peak.total)} to ${fmt.format(latest.total)} in ${schoolYear(latest.year)}.`;
-    }
+    $("kpis").innerHTML =
+      kpi("Students with disabilities", share(latest, "swd"), `of enrollment in ${schoolYear(latest.year)}, up from ${share(first, "swd")} in ${schoolYear(first.year)}`) +
+      kpi("English learners", share(latest, "el"), `${fmt.format(latest.el)} students in ${schoolYear(latest.year)}`) +
+      (all.length ? kpi("Buildings rated to serve all students", `${canServe} of ${all.length}`, `have space for inclusion, small-group and separate settings`) : "") +
+      kpi(`Enrollment since ${schoolYear(peak.year)}`, signedPct(sincePeak, 0), `${fmt.format(peak.total)} → ${fmt.format(latest.total)} (state count, ${schoolYear(latest.year)})`, "down");
   }
-
 
   function renderTrend() {
     if (!$("c-trend")) return;
